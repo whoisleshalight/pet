@@ -1,0 +1,139 @@
+.select {
+  --select-background: #f7f7f7;
+  --select-focus-background: #eee;
+  --select-menu-background: #f7f7f7;
+  --select-option-active-background: #e7e7e7;
+  --select-color: #000;
+  --select-placeholder-color: #767676;
+  --select-padding: 18px;
+  --select-menu-gap: 8px;
+  --select-duration: 220ms;
+
+  position: relative;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  color: var(--select-color);
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  inline-size: 100%;
+  min-block-size: 68px;
+  padding: var(--select-padding);
+  border-radius: 0;
+  outline: none;
+  background: var(--select-background);
+  text-align: start;
+  transition:
+    background-color var(--select-duration) ease,
+    box-shadow var(--select-duration) ease;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--select-focus-background);
+  }
+
+  &:focus-visible {
+    box-shadow: inset 0 -2px 0 var(--select-color);
+  }
+}
+
+.value,
+.placeholder {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.placeholder {
+  color: var(--select-placeholder-color);
+}
+
+.chevron {
+  flex-shrink: 0;
+  inline-size: 16px;
+  block-size: 16px;
+  transition: transform var(--select-duration) ease;
+}
+
+.menu {
+  position: absolute;
+  inset-block-start: calc(100% + var(--select-menu-gap));
+  inset-inline: 0;
+  z-index: 1;
+  max-block-size: 260px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  background: var(--select-menu-background);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--select-duration) ease,
+    transform var(--select-duration) ease,
+    visibility 0s linear var(--select-duration);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 48px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+
+  &[data-active='true'] {
+    background: var(--select-option-active-background);
+  }
+}
+
+.checkmark {
+  flex-shrink: 0;
+  inline-size: 18px;
+  block-size: 18px;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.option[aria-selected='true'] .checkmark {
+  opacity: 1;
+}
+
+.select[data-open='true'] {
+  z-index: 10;
+
+  .trigger {
+    background: var(--select-focus-background);
+  }
+
+  .chevron {
+    transform: rotate(180deg);
+  }
+
+  .menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .chevron,
+  .menu,
+  .option,
+  .checkmark {
+    transition: none;
+  }
+}

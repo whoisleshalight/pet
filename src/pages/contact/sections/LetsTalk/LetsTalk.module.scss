@@ -1,0 +1,259 @@
+@use '../../../../styles/variables' as *;
+
+.letsTalk {
+  --section-padding-block: 0px;
+
+  padding-block-start: 200px;
+  padding-block-end: 40px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: stretch;
+}
+
+.sidebar {
+  min-inline-size: 0;
+  padding-inline-end: 40px;
+}
+
+.sidebarContent {
+  position: sticky;
+  inset-block-start: calc(100svh - 220px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 64px;
+}
+
+.sidebarDescription {
+  max-inline-size: 220px;
+  color: #757575;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.joinLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-block-size: 44px;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 200ms ease;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+
+  &:focus-visible {
+    outline: none;
+    text-decoration-color: currentColor;
+  }
+}
+
+.joinArrow {
+  flex-shrink: 0;
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+.content {
+  min-inline-size: 0;
+}
+
+.title {
+  margin-block-end: 120px;
+  font-size: clamp(80px, 12.5vw, 200px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 80px;
+  min-inline-size: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.sentence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 6px;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.textInput,
+.messageInput {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border-radius: 0;
+  outline: none;
+  padding: 18px;
+  color: $colorInk;
+  background: #f7f7f7;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.6;
+  transition:
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+
+  &:hover {
+    background: #f1f1f1;
+  }
+
+  &:focus {
+    background: #eee;
+    box-shadow: inset 0 -2px 0 $colorInk;
+  }
+}
+
+.textInput,
+.messageInput {
+  &::placeholder {
+    color: #767676;
+    opacity: 1;
+  }
+}
+
+.textInput {
+  flex: 0 1 440px;
+  inline-size: 440px;
+}
+
+.messageInput {
+  flex: 0 0 100%;
+  inline-size: 100%;
+  min-block-size: 240px;
+  resize: vertical;
+}
+
+.budgetInput,
+.timeframeInput {
+  flex: 0 1 auto;
+}
+
+.budgetInput {
+  inline-size: 240px;
+}
+
+.timeframeInput {
+  inline-size: 480px;
+}
+
+.closing {
+  display: grid;
+  gap: 32px;
+}
+
+.legalNotice {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.legalText {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.submitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  inline-size: 200px;
+  min-block-size: 48px;
+  padding: 8px 18px;
+  color: $colorPaper;
+  background: $colorInk;
+  opacity: 1;
+  cursor: default;
+}
+
+.submitArrow {
+  flex-shrink: 0;
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+@media (max-width: 1199px) {
+  .letsTalk {
+    padding-block-start: 160px;
+    padding-block-end: 0;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .title {
+    margin-block-end: 80px;
+    font-size: clamp(80px, 13.5vw, 160px);
+  }
+
+  .form {
+    gap: 72px;
+  }
+
+  .sentence {
+    row-gap: 16px;
+  }
+}
+
+@media (max-width: $mobileBreakpoint) {
+  .container {
+    --container-padding-inline: 20px;
+  }
+
+  .letsTalk {
+    padding-block-start: 40px;
+  }
+
+  .title {
+    margin-block-end: 64px;
+    font-size: clamp(64px, 17vw, 112px);
+  }
+
+  .form {
+    gap: 64px;
+  }
+
+  .textInput,
+  .messageInput,
+  .budgetInput,
+  .timeframeInput {
+    flex: 0 1 95%;
+    inline-size: 95%;
+  }
+
+  .submitButton {
+    inline-size: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textInput,
+  .messageInput {
+    transition: none;
+  }
+}
