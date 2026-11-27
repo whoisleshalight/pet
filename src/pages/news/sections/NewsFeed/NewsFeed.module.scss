@@ -1,6 +1,7 @@
 @use '../../../../styles/variables' as *;
 
 .newsFeed {
+	--news-columns: 3;
 	--news-gap: 40px;
 	--news-padding: 40px;
 
@@ -12,14 +13,18 @@
 
 .gallery {
 	position: relative;
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	align-items: start;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
 	column-gap: var(--news-gap);
 	row-gap: 100px;
 }
 
 .card {
+	flex: 0 0 calc(
+		(100% - (var(--news-columns) - 1) * var(--news-gap)) /
+		var(--news-columns)
+	);
 	min-inline-size: 0;
 }
 
@@ -61,7 +66,8 @@
 }
 
 .cardText {
-	display: grid;
+	display: flex;
+	flex-direction: column;
 	gap: 12px;
 	padding-top: 40px;
 }
@@ -161,14 +167,18 @@
 }
 
 @media (max-width: 1199px) {
+	.newsFeed {
+		--news-columns: 2;
+	}
+
 	.gallery {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 		row-gap: 72px;
 	}
 }
 
 @media (max-width: $mobileBreakpoint) {
 	.newsFeed {
+		--news-columns: 1;
 		--news-padding: 20px;
 
 		padding-top: 40px;
@@ -176,7 +186,6 @@
 	}
 
 	.gallery {
-		grid-template-columns: minmax(0, 1fr);
 		row-gap: 64px;
 	}
 

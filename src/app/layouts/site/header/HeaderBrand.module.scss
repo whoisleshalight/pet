@@ -1,9 +1,7 @@
 @use '../../../../styles/variables' as *;
 
 .siteHeaderBrand {
-	grid-area: brand;
-	justify-self: start;
-	align-self: start;
+	align-self: flex-start;
 	min-width: 0;
 	max-width: 100%;
 	overflow: hidden;

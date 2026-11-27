@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { routePaths } from '../../../../../../app/router/routePaths'
 import { Image } from '../../../../../../components/ui/Image'
 import type { StudioNote } from '../../studioNoteItems'
+import newsImageStyles from '../../../../../../features/news/NewsImage.module.scss'
 import styles from './StudioNoteCard.module.scss'
 
 interface StudioNoteCardProps {
@@ -19,13 +20,13 @@ export function StudioNoteCard({ note }: StudioNoteCardProps) {
         <div className={styles.imageFrame} data-cursor-label="Read">
           <Image
             fill
-            className={styles.noteImage}
+            className={`${styles.noteImage} ${newsImageStyles.image}`}
+            data-news-image={note.id}
             src={note.image}
             width={771}
             height={1024}
             alt={note.imageAlt}
             decoding="async"
-            style={{ objectPosition: note.imagePosition }}
           />
           <span className={styles.imageArrow} aria-hidden="true">
             ↗

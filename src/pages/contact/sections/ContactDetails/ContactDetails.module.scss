@@ -5,7 +5,6 @@
 	min-inline-size: 0;
 }
 
-
 .imageFrame {
 	position: relative;
 	min-inline-size: 0;
@@ -13,7 +12,6 @@
 	aspect-ratio: 16 / 8;
 	overflow: hidden;
 	background: #d9d6c9;
-	// border-radius: 40px;
 }
 
 .image {
@@ -37,12 +35,14 @@
 }
 
 .contactList {
-	display: grid;
+	display: flex;
+	flex-direction: column;
 	gap: 56px;
 }
 
 .contactGroup {
-	display: grid;
+	display: flex;
+	flex-direction: column;
 	min-inline-size: 0;
 	gap: 16px;
 }
@@ -84,7 +84,8 @@
 }
 
 .address {
-	display: grid;
+	display: flex;
+	flex-direction: column;
 	font-style: normal;
 }
 
@@ -97,7 +98,8 @@
 
 @media (max-width: 1199px) {
 	.scene {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: 64px;
 	}
 

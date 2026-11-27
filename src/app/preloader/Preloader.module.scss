@@ -1,5 +1,9 @@
 @use '../../styles/variables' as *;
 
+.scrollLocked {
+	overflow: hidden;
+}
+
 .preloader {
 	position: fixed;
 	inset: 0;
@@ -16,8 +20,9 @@
 .panel {
 	position: absolute;
 	inset: 0;
-	display: grid;
-	place-items: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	color: $colorInk;
 	background: $colorPaper;
 	clip-path: inset(0% 0% 0% 0%);

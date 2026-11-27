@@ -1,6 +1,7 @@
 @use '../../../../../../styles/variables' as *;
 
 .note {
+  flex: 1;
   min-inline-size: 0;
 }
 
@@ -110,6 +111,10 @@
 }
 
 @media (max-width: $mobileBreakpoint) {
+  .note {
+    flex: none;
+  }
+
   .noteLink {
     gap: 24px;
   }

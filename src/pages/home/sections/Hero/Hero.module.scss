@@ -7,7 +7,6 @@
 .showreel {
 	// The video and letters share one layer to preserve the blending effect.
 	position: relative;
-	display: grid;
 	container-type: inline-size;
 	inline-size: 100%;
 	isolation: isolate;
@@ -18,8 +17,6 @@
 }
 
 .wordmark {
-	grid-area: 1 / 1;
-	align-self: start;
 	display: flex;
 	font-size: 35cqw;
 	font-weight: 700;

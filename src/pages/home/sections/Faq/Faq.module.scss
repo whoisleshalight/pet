@@ -1,8 +1,13 @@
 @use '../../../../styles/variables' as *;
 
 .layout {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  display: flex;
+}
+
+.introductionColumn {
+  // Keep the flex width outside the spacer that ScrollTrigger creates for the pin.
+  flex: 0 0 calc(100% * 5 / 12);
+  min-inline-size: 0;
 }
 
 .introduction {
@@ -11,6 +16,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 80px;
+  inline-size: 100%;
   block-size: calc(100svh - 2 * var(--section-padding-block));
   min-block-size: calc(560px - 2 * var(--section-padding-block));
   padding-inline-end: 40px;
@@ -49,6 +55,7 @@
 }
 
 .content {
+  flex: 1;
   min-inline-size: 0;
 }
 
@@ -84,7 +91,7 @@
 
 @media (max-width: 1199px) {
   .layout {
-    grid-template-columns: minmax(0, 1fr);
+    flex-direction: column;
     gap: 80px;
   }
 
@@ -95,11 +102,16 @@
     padding: 0;
   }
 
+  .introductionColumn {
+    flex: none;
+  }
+
   .about {
     gap: 20px;
   }
 
   .content {
+    flex: none;
     padding: 0;
   }
 

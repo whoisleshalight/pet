@@ -34,22 +34,24 @@ export function Faq() {
       aria-labelledby={headingId}
     >
       <Container className={styles.layout}>
-        <div className={styles.introduction}>
-          <h2 id={headingId} className={styles.title}>
-            Questions, answered.
-          </h2>
+        <div className={styles.introductionColumn}>
+          <div className={styles.introduction}>
+            <h2 id={headingId} className={styles.title}>
+              Questions, answered.
+            </h2>
 
-          <div className={styles.about}>
-            <p className={styles.description}>
-              Learn more about the people and principles behind the work.
-            </p>
-            <ArrowLink
-              to={routePaths.about}
-              className={styles.link}
-              arrowDirection="upRight"
-            >
-              About us
-            </ArrowLink>
+            <div className={styles.about}>
+              <p className={styles.description}>
+                Learn more about the people and principles behind the work.
+              </p>
+              <ArrowLink
+                to={routePaths.about}
+                className={styles.link}
+                arrowDirection="upRight"
+              >
+                About us
+              </ArrowLink>
+            </div>
           </div>
         </div>
 

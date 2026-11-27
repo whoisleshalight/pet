@@ -5,13 +5,15 @@
 }
 
 .sequence {
-	display: grid;
+	display: flex;
+	flex-direction: column;
 	gap: 24px;
 }
 
 .introduction {
-	display: grid;
-	justify-items: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 	gap: 24px;
 }
 
@@ -25,28 +27,88 @@
 }
 
 .logoStage {
-	display: grid;
-	align-items: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: stretch;
 }
 
-.logoGrid {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
+.logoList {
+	--partner-columns: 4;
+
+	display: flex;
+	flex-wrap: wrap;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
 .logoCell {
-	display: grid;
-	place-items: center;
+	flex: 0 0 calc(100% / var(--partner-columns));
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	min-inline-size: 0;
 	block-size: 25svh;
+
+	// Optical sizing balances wordmarks and compact symbols at each breakpoint.
+	&[data-partner='rounded-wordmark'] {
+		--logo-size: 50%;
+		--logo-mobile-size: 70%;
+	}
+
+	&[data-partner='foundation'] {
+		--logo-size: 65%;
+		--logo-mobile-size: 75%;
+	}
+
+	&[data-partner='loop-wordmark'] {
+		--logo-size: 50%;
+		--logo-mobile-size: 65%;
+	}
+
+	&[data-partner='circular-mark'],
+	&[data-partner='interlocking-mark'] {
+		--logo-size: 35%;
+		--logo-mobile-size: 45%;
+	}
+
+	&[data-partner='spiral-mark'],
+	&[data-partner='petal-mark'] {
+		--logo-size: 35%;
+		--logo-mobile-size: 50%;
+	}
+
+	&[data-partner='handwritten-wordmark'] {
+		--logo-size: 45%;
+		--logo-mobile-size: 65%;
+	}
+
+	&[data-partner='ipsum-wordmark'] {
+		--logo-size: 45%;
+		--logo-mobile-size: 70%;
+	}
+
+	&[data-partner='striped-wordmark'] {
+		--logo-size: 40%;
+		--logo-mobile-size: 65%;
+	}
+
+	&[data-partner='rainbow-wordmark'] {
+		--logo-size: 40%;
+		--logo-mobile-size: 55%;
+	}
+
+	&[data-partner='ribbon-mark'] {
+		--logo-size: 32%;
+		--logo-mobile-size: 40%;
+	}
 }
 
 .logoViewport {
-	display: grid;
-	place-items: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	inline-size: 100%;
 	max-inline-size: 320px;
 	block-size: 100%;
@@ -61,8 +123,9 @@
 }
 
 .logoFrame {
-	display: grid;
-	place-items: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 .imageFrame {
@@ -84,21 +147,16 @@
 @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
 	.sequence {
 		// Both layers stay in normal flow; the logo stage defines the scroll distance.
+		display: grid;
 		grid-template-areas: 'stage';
 		gap: 0;
 	}
 
 	.introduction {
 		grid-area: stage;
-		grid-template-rows: auto 1fr auto;
 		align-self: start;
 		gap: 0;
 		block-size: 100vh;
-	}
-
-	.title {
-		grid-row: 1;
-		align-self: start;
 	}
 
 	.logoStage {
@@ -118,6 +176,10 @@
 		block-size: 90vh;
 		border-radius: 40px;
 		margin-block-start: 0;
+	}
+
+	.teamImage {
+		block-size: calc(100% + 300px);
 	}
 }
 
@@ -150,8 +212,8 @@
 		letter-spacing: -0.04em;
 	}
 
-	.logoGrid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+	.logoList {
+		--partner-columns: 3;
 	}
 
 	.logoCell {
@@ -175,8 +237,8 @@
 		gap: 0;
 	}
 
-	.logoGrid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+	.logoList {
+		--partner-columns: 2;
 	}
 
 	.logoCell {

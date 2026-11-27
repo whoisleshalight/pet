@@ -70,12 +70,11 @@ export function usePartnersAnimation(
             },
           )
 
-          gsap.set(teamImage, { height: 'calc(100% + 300px)' })
           gsap.fromTo(
             teamImage,
             { y: 0 },
             {
-              y: -300,
+              y: () => imageFrame.clientHeight - teamImage.offsetHeight,
               ease: 'none',
               scrollTrigger: {
                 trigger: imageFrame,

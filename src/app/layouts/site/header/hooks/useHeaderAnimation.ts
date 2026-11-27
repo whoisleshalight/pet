@@ -67,7 +67,7 @@ export function useHeaderAnimation({
         words.forEach((word, wordIndex) => {
           entrance.fromTo(
             gsap.utils.selector(word)(`.${introductionStyles.siteHeaderLetterReveal}`),
-            { yPercent: 120, rotation: 6, transformOrigin: '0% 100%' },
+            { yPercent: 120, rotation: 6 },
             {
               yPercent: 0,
               rotation: 0,

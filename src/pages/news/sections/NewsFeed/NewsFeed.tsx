@@ -4,6 +4,7 @@ import { routePaths } from '../../../../app/router/routePaths'
 import { Image } from '../../../../components/ui/Image'
 import { newsItems } from '../../../../features/news/newsItems'
 import { useNewsFeedAnimation } from './hooks/useNewsFeedAnimation'
+import newsImageStyles from '../../../../features/news/NewsImage.module.scss'
 import styles from './NewsFeed.module.scss'
 
 export function NewsFeed() {
@@ -22,8 +23,6 @@ export function NewsFeed() {
       className={styles.newsFeed}
       aria-labelledby={headingId}
     >
-
-
       <div ref={galleryReference} className={styles.gallery}>
         {newsItems.map((newsItem, itemIndex) => {
           return (
@@ -39,14 +38,14 @@ export function NewsFeed() {
               >
                 <div className={styles.imageFrame} data-cursor-label="Read">
                   <Image
-                    className={styles.image}
+                    className={`${styles.image} ${newsImageStyles.image}`}
+                    data-news-image={newsItem.slug}
                     src={newsItem.image}
                     width={newsItem.imageWidth}
                     height={newsItem.imageHeight}
                     alt={newsItem.imageAlt}
                     priority={itemIndex < 3}
                     decoding="async"
-                    style={{ objectPosition: newsItem.imagePosition }}
                   />
                   <svg
                     className={styles.imageArrow}

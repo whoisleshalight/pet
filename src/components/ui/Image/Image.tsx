@@ -1,5 +1,5 @@
 import { useCallback, useContext, useState } from 'react'
-import type { ComponentPropsWithRef, CSSProperties } from 'react'
+import type { ComponentPropsWithRef } from 'react'
 import { DeferredResourcesContext } from '../../../app/preloader/DeferredResourcesContext'
 import styles from './Image.module.scss'
 
@@ -34,12 +34,6 @@ export function Image({
   const status = settledImage?.sourceKey === sourceKey
     ? settledImage.status
     : 'loading'
-  const frameStyle: CSSProperties = {}
-
-  // Cropped images use their section's frame geometry instead of their source ratio.
-  if (!fill && !frameClassName && Number(width) > 0 && Number(height) > 0) {
-    frameStyle.aspectRatio = `${width} / ${height}`
-  }
 
   const handleImageReference = useCallback((image: HTMLImageElement | null) => {
     if (typeof ref === 'function') {
@@ -60,7 +54,6 @@ export function Image({
   return (
     <span
       className={`${styles.frame}${fill ? ` ${styles.fill}` : ''}${frameClassName ? ` ${frameClassName}` : ''}`}
-      style={frameStyle}
       data-image-state={status}
       aria-busy={status === 'loading'}
     >

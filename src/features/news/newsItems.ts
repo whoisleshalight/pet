@@ -20,7 +20,6 @@ export interface NewsItem {
   imageAlt: string
   imageWidth: number
   imageHeight: number
-  imagePosition?: string
   paragraphs: readonly string[]
 }
 
@@ -35,7 +34,6 @@ export const newsItems: readonly NewsItem[] = [
     imageAlt: 'A woman in profile wearing a sculptural white paper garment.',
     imageWidth: 771,
     imageHeight: 1024,
-    imagePosition: '63.9% 28.8%',
     paragraphs: [
       'A useful interface can still leave us cold. The emotional character of a design comes from smaller choices: the space around a sentence, the weight of a heading, the pace of a transition. Together, these decisions tell us how to feel before we have finished reading.',
       'We begin with a clear purpose, then look for the details that make it recognisable. Each element should support that purpose. When structure and expression agree, the experience feels confident without needing to explain itself.',

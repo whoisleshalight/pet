@@ -1,5 +1,4 @@
 import { useId, useRef } from 'react'
-import type { CSSProperties } from 'react'
 import { Container } from '../../../../components/ui/Container'
 import { Image } from '../../../../components/ui/Image'
 import { Section } from '../../../../components/ui/Section'
@@ -8,11 +7,6 @@ import { partners } from './partnerData'
 import teamImage from './assets/partners-team-1920.webp'
 import teamImageSmall from './assets/partners-team-960.webp'
 import styles from './Partners.module.scss'
-
-interface PartnerLogoStyle extends CSSProperties {
-  '--logo-size': string
-  '--logo-mobile-size': string
-}
 
 export function Partners() {
   const headingId = useId()
@@ -35,18 +29,13 @@ export function Partners() {
           </div>
 
           <div className={styles.logoStage}>
-            <ul className={styles.logoGrid} aria-label="Our partners">
+            <ul className={styles.logoList} aria-label="Our partners">
               {partners.map((partner) => {
-                const logoStyle: PartnerLogoStyle = {
-                  '--logo-size': `${partner.size}%`,
-                  '--logo-mobile-size': `${partner.mobileSize}%`,
-                }
-
                 return (
                   <li
                     key={partner.id}
                     className={styles.logoCell}
-                    style={logoStyle}
+                    data-partner={partner.id}
                   >
                     <div className={styles.logoViewport}>
                       <Image

@@ -10,10 +10,9 @@
 }
 
 .siteHeaderContainer {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	grid-template-areas: 'brand navigation';
-	align-items: start;
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
 	column-gap: $pageGutter;
 	padding-top: $pageMargin;
 	padding-bottom: $pageMargin;
@@ -24,8 +23,6 @@
 }
 
 .siteHeaderNavigation {
-	grid-area: navigation;
-	justify-self: end;
 	font-size: 18px;
 	line-height: 1.2;
 }
@@ -41,7 +38,6 @@
 }
 
 .siteHeaderLinks a {
-	font-size: inherit;
 	font-weight: 500;
 	font-size: 26px;
 }
@@ -51,6 +47,8 @@
 }
 
 .siteHeaderExpanded .siteHeaderContainer {
+	// The title, compact brand, and moving navigation share the first row.
+	display: grid;
 	grid-template-columns: repeat(12, minmax(0, 1fr));
 	grid-template-areas:
 		'title title title title title title title title title title title title'
@@ -60,6 +58,7 @@
 
 .siteHeaderExpanded .siteHeaderNavigation {
 	grid-area: title;
+	justify-self: end;
 	align-self: end;
 	transform: translateY(calc(100% + #{$pageGutter}));
 }
@@ -70,38 +69,28 @@
 	}
 
 	.siteHeaderExpanded .siteHeaderContainer {
-		grid-template-columns: minmax(0, 1fr) auto;
-		grid-template-areas:
-			'title title'
-			'. navigation'
-			'description description';
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
 	}
 
 	.siteHeaderExpanded .siteHeaderNavigation {
-		grid-area: navigation;
-		align-self: start;
+		align-self: flex-end;
 		transform: none;
 	}
 }
 
 @media (max-width: $mobileBreakpoint) {
 	.siteHeaderContainer {
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas:
-			'brand'
-			'navigation';
+		flex-direction: column;
 		row-gap: 16px;
 	}
 
-	.siteHeaderExpanded .siteHeaderContainer {
-		grid-template-areas:
-			'title'
-			'navigation'
-			'description';
+	.siteHeaderExpanded .siteHeaderNavigation {
+		align-self: flex-start;
 	}
 
 	.siteHeaderNavigation {
-		justify-self: start;
 		min-width: 0;
 	}
 

@@ -9,7 +9,6 @@ export interface StudioNote {
   description: string
   image: string
   imageAlt: string
-  imagePosition: string
 }
 
 export const studioNoteItems: StudioNote[] = [
@@ -22,7 +21,6 @@ export const studioNoteItems: StudioNote[] = [
       'How clarity and emotion come together to give a design its own voice.',
     image: logicOfEmotionImage,
     imageAlt: 'Profile portrait of a woman in a sculptural white paper garment.',
-    imagePosition: '63.9% 28.8%',
   },
   {
     id: 'precision-over-perfection',
@@ -33,6 +31,5 @@ export const studioNoteItems: StudioNote[] = [
       'A closer look at the details that matter, and the decisions that make a design work.',
     image: precisionOverPerfectionImage,
     imageAlt: 'Close-up of white serif typography on a black printed surface.',
-    imagePosition: 'center',
   },
 ]

@@ -4,6 +4,7 @@ import { ArrowLink } from '../../components/ui/ArrowLink'
 import { Image } from '../../components/ui/Image'
 import { newsItems } from '../../features/news/newsItems'
 import { NotFoundPage } from '../not-found/NotFoundPage'
+import newsImageStyles from '../../features/news/NewsImage.module.scss'
 import styles from './ArticlePage.module.scss'
 
 export function ArticlePage() {
@@ -29,13 +30,14 @@ export function ArticlePage() {
 
       <div className={styles.content}>
         <Image
-          className={styles.image}
+          frameClassName={styles.imageFrame}
+          className={`${styles.image} ${newsImageStyles.image}`}
+          data-news-image={article.slug}
           src={article.image}
           width={article.imageWidth}
           height={article.imageHeight}
           alt={article.imageAlt}
           priority
-          style={{ objectPosition: article.imagePosition }}
         />
         <div className={styles.body}>
           {article.paragraphs.map((paragraph) => {

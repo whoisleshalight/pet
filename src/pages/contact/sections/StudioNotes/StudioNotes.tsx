@@ -32,7 +32,7 @@ export function StudioNotes() {
             News
           </h2>
 
-          <div className={styles.notesGrid}>
+          <div className={styles.notesList}>
             {studioNoteItems.map((note) => {
               return <StudioNoteCard key={note.id} note={note} />
             })}

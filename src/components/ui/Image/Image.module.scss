@@ -11,6 +11,13 @@
   block-size: 100%;
 }
 
+.image {
+  display: block;
+  inline-size: 100%;
+  // Native width and height attributes reserve the ratio before the source loads.
+  block-size: auto;
+}
+
 .frame[data-image-state='loaded']:has(> .image) {
   background: transparent;
 }
@@ -28,8 +35,9 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
 }
 
@@ -50,8 +58,9 @@
 .errorMessage {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 16px;
   color: #454545;
   font-size: 14px;

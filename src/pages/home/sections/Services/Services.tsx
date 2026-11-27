@@ -36,42 +36,44 @@ export function Services() {
       aria-labelledby={headingId}
     >
       <Container className={styles.layout}>
-        <div className={styles.introduction}>
-          <div className={styles.headingContainer}>
-            <h2
-              id={headingId}
-              className={styles.title}
-              aria-label="Our Services"
-            >
-              {['Our', 'Services'].map((word, wordIndex) => {
-                return (
-                  <Fragment key={word}>
-                    {wordIndex > 0 && ' '}
-                    <span className={styles.titleWord} aria-hidden="true">
-                      {Array.from(word).map((letter, letterIndex) => {
-                        return (
-                          <span
-                            key={`${word}-${letterIndex}`}
-                            className={styles.titleLetter}
-                          >
-                            {letter}
-                          </span>
-                        )
-                      })}
-                    </span>
-                  </Fragment>
-                )
-              })}
-            </h2>
+        <div className={styles.introductionColumn}>
+          <div className={styles.introduction}>
+            <div className={styles.headingContainer}>
+              <h2
+                id={headingId}
+                className={styles.title}
+                aria-label="Our Services"
+              >
+                {['Our', 'Services'].map((word, wordIndex) => {
+                  return (
+                    <Fragment key={word}>
+                      {wordIndex > 0 && ' '}
+                      <span className={styles.titleWord} aria-hidden="true">
+                        {Array.from(word).map((letter, letterIndex) => {
+                          return (
+                            <span
+                              key={`${word}-${letterIndex}`}
+                              className={styles.titleLetter}
+                            >
+                              {letter}
+                            </span>
+                          )
+                        })}
+                      </span>
+                    </Fragment>
+                  )
+                })}
+              </h2>
+            </div>
+
+            <p className={styles.introductionCopy}>
+              <ServiceWords text="If you’re looking for clarity in design, let’s build it together." />
+            </p>
+
+            <ArrowLink className={styles.contactLink} to={routePaths.contact}>
+              Get Started
+            </ArrowLink>
           </div>
-
-          <p className={styles.introductionCopy}>
-            <ServiceWords text="If you’re looking for clarity in design, let’s build it together." />
-          </p>
-
-          <ArrowLink className={styles.contactLink} to={routePaths.contact}>
-            Get Started
-          </ArrowLink>
         </div>
 
         <ol className={styles.serviceList}>

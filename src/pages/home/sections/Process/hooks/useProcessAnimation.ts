@@ -69,7 +69,6 @@ export function useProcessAnimation(
             if (fill) {
               reveal.from(fill, {
                 scaleX: 0,
-                transformOrigin: 'left center',
                 duration: 0.9,
                 ease: 'power3.inOut',
               })

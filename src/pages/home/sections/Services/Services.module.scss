@@ -1,7 +1,11 @@
 .layout {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: start;
+  display: flex;
+}
+
+.introductionColumn {
+  // Keep the flex width outside the spacer that ScrollTrigger creates for the pin.
+  flex: 0 0 calc(100% * 5 / 12);
+  min-inline-size: 0;
 }
 
 .introduction {
@@ -9,6 +13,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 40px;
+  inline-size: 100%;
   min-inline-size: 0;
   block-size: calc(100svh - 2 * var(--section-padding-block));
   min-block-size: calc(560px - 2 * var(--section-padding-block));
@@ -63,6 +68,7 @@
 }
 
 .serviceList {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 180px;
@@ -73,13 +79,14 @@
 }
 
 .service {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 6fr);
-  align-items: start;
+  display: flex;
+  align-items: flex-start;
   min-inline-size: 0;
 }
 
 .serviceIndex {
+  flex: 0 0 calc(100% / 7);
+  min-inline-size: 0;
   overflow: clip;
   padding-inline: 20px;
   color: #eee;
@@ -96,6 +103,7 @@
 }
 
 .serviceBody {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -139,8 +147,8 @@
 }
 
 @media (min-width: 810px) and (max-width: 1199px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  .introductionColumn {
+    flex-basis: calc(100% / 3);
   }
 
   .introduction {
@@ -156,11 +164,8 @@
     gap: 160px;
   }
 
-  .service {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  }
-
   .serviceIndex {
+    flex-basis: 25%;
     padding-inline: 0;
     text-align: center;
   }
@@ -184,7 +189,8 @@
 
 @media (max-width: 809px) {
   .layout {
-    grid-template-columns: minmax(0, 1fr);
+    flex-direction: column;
+    align-items: stretch;
     gap: 64px;
   }
 
@@ -193,6 +199,10 @@
     block-size: auto;
     min-block-size: 0;
     padding: 0;
+  }
+
+  .introductionColumn {
+    flex: none;
   }
 
   .headingContainer {
@@ -205,16 +215,19 @@
   }
 
   .serviceList {
+    flex: none;
     gap: 120px;
     padding: 0;
   }
 
   .service {
-    grid-template-columns: minmax(0, 1fr);
+    flex-direction: column;
+    align-items: stretch;
     gap: 20px;
   }
 
   .serviceIndex {
+    flex: none;
     padding: 0;
     text-align: start;
   }
@@ -225,6 +238,7 @@
   }
 
   .serviceBody {
+    flex: none;
     gap: 40px;
     padding: 0;
   }

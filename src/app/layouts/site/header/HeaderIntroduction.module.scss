@@ -36,6 +36,10 @@
 	display: block;
 }
 
+.siteHeaderLetterReveal {
+	transform-origin: 0% 100%;
+}
+
 .siteHeaderDescription {
 	grid-area: description;
 	min-height: 0;
@@ -47,6 +51,12 @@
 
 .siteHeaderDescriptionContent span {
 	display: block;
+}
+
+@media (max-width: $tabletBreakpoint) {
+	.siteHeaderDescription {
+		order: 1;
+	}
 }
 
 @media (max-width: $mobileBreakpoint) {

@@ -16,11 +16,15 @@ export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
   const counterReference = useRef<HTMLSpanElement>(null)
 
   useGSAP(() => {
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const body = document.body
+    const wasScrollLocked = body.classList.contains(styles.scrollLocked)
+
+    body.classList.add(styles.scrollLocked)
 
     return () => {
-      document.body.style.overflow = previousOverflow
+      if (!wasScrollLocked) {
+        body.classList.remove(styles.scrollLocked)
+      }
     }
   }, [])
 

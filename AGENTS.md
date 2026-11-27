@@ -657,7 +657,10 @@ Avoid unnecessary mixins.
 * Use `clamp()` when useful.
 * Avoid unnecessary fixed widths.
 * Avoid horizontal overflow.
-* Use Grid and Flexbox appropriately.
+* Use Flexbox as the default layout system for rows, columns, wrapping lists, and centering.
+* Use CSS Grid only when two-dimensional alignment or shared in-flow layers materially simplify the layout, such as a timeline with aligned tracks.
+* Do not use Grid for simple vertical stacks, two-column layouts, or centering a single element.
+* Preserve responsive proportions, content order, and animation behavior when replacing Grid with Flexbox.
 * Use logical CSS properties where beneficial.
 
 ## Global Styles

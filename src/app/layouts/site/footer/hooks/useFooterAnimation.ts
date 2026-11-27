@@ -28,12 +28,10 @@ export function useFooterAnimation(
 
           gsap.set(blinds, {
             scaleY: 1,
-            transformOrigin: 'center bottom',
           })
 
           gsap.to(blinds, {
             scaleY: 0,
-            // duration: 0.9,
             stagger: 0.2,
             ease: 'none',
             scrollTrigger: {
