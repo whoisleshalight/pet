@@ -39,6 +39,7 @@ export function SiteLayout() {
               title?: string;
               headerVariant?: HeaderVariant;
               isFullscreen?: boolean;
+              showFooter?: boolean;
           }
         | undefined;
     const pageTitle = currentPage?.title ?? "Portfolio";
@@ -48,7 +49,8 @@ export function SiteLayout() {
         subscribeToFullscreenViewport,
         getFullscreenViewportSnapshot,
     );
-    const shouldShowFooter = !isFullscreenPage || !isFullscreenViewport;
+    const shouldShowFooter = (currentPage?.showFooter ?? true) &&
+        (!isFullscreenPage || !isFullscreenViewport);
 
     usePageTransition(mainContentReference);
 

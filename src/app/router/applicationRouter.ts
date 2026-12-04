@@ -68,7 +68,7 @@ export const applicationRouter = createBrowserRouter([
       },
       {
         path: '*',
-        handle: { title: 'Page not found' },
+        handle: { title: 'Page not found', showFooter: false },
         lazy: async () => {
           const { NotFoundPage } =
             await import('../../pages/not-found/NotFoundPage')
