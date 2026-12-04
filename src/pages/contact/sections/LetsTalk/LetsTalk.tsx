@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
+import { routePaths } from '../../../../app/router/routePaths'
 import { Container } from '../../../../components/ui/Container'
 import { Section } from '../../../../components/ui/Section'
 import { Select } from '../../../../components/ui/Select'
@@ -146,8 +148,20 @@ export function LetsTalk() {
                 <p>Looking forward to your reply!</p>
                 <p className={styles.legalNotice}>
                   By submitting, you agree to our{' '}
-                  <span className={styles.legalText}>Terms</span> and{' '}
-                  <span className={styles.legalText}>Privacy Policy.</span>
+                  <Link
+                    className={styles.legalText}
+                    to={routePaths.termsOfService}
+                    viewTransition
+                  >
+                    Terms
+                  </Link> and{' '}
+                  <Link
+                    className={styles.legalText}
+                    to={routePaths.privacyPolicy}
+                    viewTransition
+                  >
+                    Privacy Policy
+                  </Link>.
                 </p>
               </div>
 

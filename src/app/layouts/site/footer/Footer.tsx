@@ -18,7 +18,10 @@ const navigationLinks = [
   { label: 'Contact', path: routePaths.contact },
 ]
 const socialLinks = ['Upwork', 'Fiverr', 'WhatsApp', 'Telegram']
-const legalLinks = ['Privacy Policy', 'Terms of Service']
+const legalLinks = [
+  { label: 'Privacy Policy', path: routePaths.privacyPolicy },
+  { label: 'Terms of Service', path: routePaths.termsOfService },
+]
 const brandBlinds = Array.from({ length: 6 }, (_, index) => index)
 
 function preventPlaceholderNavigation(event: MouseEvent<HTMLAnchorElement>) {
@@ -115,17 +118,16 @@ export function Footer() {
           <nav className={styles.linkGroup} aria-label="Legal links">
             <h2 className={styles.groupTitle}>Legal</h2>
             <ul className={styles.linkList}>
-              {legalLinks.map((label) => {
+              {legalLinks.map((legalLink) => {
                 return (
-                  <li key={label}>
-                    <a
-                      href="#"
+                  <li key={legalLink.path}>
+                    <NavLink
+                      to={legalLink.path}
+                      viewTransition={legalLink.path !== pathname}
                       className={styles.footerLink}
-                      aria-disabled="true"
-                      onClick={preventPlaceholderNavigation}
                     >
-                      {label}
-                    </a>
+                      {legalLink.label}
+                    </NavLink>
                   </li>
                 )
               })}

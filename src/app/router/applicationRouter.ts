@@ -67,6 +67,24 @@ export const applicationRouter = createBrowserRouter([
         },
       },
       {
+        path: routePaths.privacyPolicy,
+        handle: { title: 'Privacy Policy' },
+        lazy: async () => {
+          const { PrivacyPolicyPage } =
+            await import('../../pages/legal/PrivacyPolicyPage')
+          return { Component: PrivacyPolicyPage }
+        },
+      },
+      {
+        path: routePaths.termsOfService,
+        handle: { title: 'Terms of Service' },
+        lazy: async () => {
+          const { TermsOfServicePage } =
+            await import('../../pages/legal/TermsOfServicePage')
+          return { Component: TermsOfServicePage }
+        },
+      },
+      {
         path: '*',
         handle: { title: 'Page not found', showFooter: false },
         lazy: async () => {
