@@ -33,6 +33,8 @@ export function Services() {
   return (
     <Section
       ref={sectionReference}
+      id="services"
+      className={styles.services}
       aria-labelledby={headingId}
     >
       <Container className={styles.layout}>
@@ -42,9 +44,9 @@ export function Services() {
               <h2
                 id={headingId}
                 className={styles.title}
-                aria-label="Our Services"
+                aria-label="My Services"
               >
-                {['Our', 'Services'].map((word, wordIndex) => {
+                {['My', 'Services'].map((word, wordIndex) => {
                   return (
                     <Fragment key={word}>
                       {wordIndex > 0 && ' '}
@@ -67,11 +69,11 @@ export function Services() {
             </div>
 
             <p className={styles.introductionCopy}>
-              <ServiceWords text="If you’re looking for clarity in design, let’s build it together." />
+              <ServiceWords text="From the first idea to a live website, I handle the full cycle. Let’s build yours." />
             </p>
 
             <ArrowLink className={styles.contactLink} to={routePaths.contact}>
-              Get Started
+              Start a Project
             </ArrowLink>
           </div>
         </div>

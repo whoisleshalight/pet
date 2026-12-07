@@ -65,7 +65,7 @@ export function Footer() {
               })}
             </span>
           </div>
-          <p className={styles.year}>© {currentYear}</p>
+          {/* <p className={styles.year}>© {currentYear}</p> */}
         </div>
 
         <div className={styles.columns}>

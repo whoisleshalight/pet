@@ -20,8 +20,8 @@ export function useServicesAnimation(
 
       mediaQueries.add(
         {
-          isDesktop: '(min-width: 1200px)',
-          canPin: '(min-width: 810px) and (min-height: 600px)',
+          isDesktop: '(min-width: 1025px)',
+          canPin: '(min-width: 1025px) and (min-height: 600px)',
           reducedMotion: '(prefers-reduced-motion: reduce)',
         },
         (context) => {

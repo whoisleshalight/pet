@@ -7,55 +7,55 @@ interface ServiceItem {
 
 export const serviceItems: readonly ServiceItem[] = [
   {
-    id: 'brand-identity',
+    id: 'full-cycle-websites',
     index: 'A',
     description:
-      'We create identity systems that bring clarity and distinction to brands — thoughtful visuals, cohesive structure, and design that lasts.',
+      'I build websites from scratch, handling the full cycle — from planning and design to development, launch, and ongoing support.',
     capabilities: [
-      'Brand Strategy',
-      'Visual Identity System',
-      'Logo & Mark Development',
-      'Typography & Color System',
-      'Guidelines & Asset Library',
+      'Structure & Design',
+      'React & TypeScript',
+      'Responsive Development',
+      'CMS Integration',
+      'Launch & Support',
     ],
   },
   {
-    id: 'digital-experiences',
+    id: 'wordpress-development',
     index: 'B',
     description:
-      'We design intuitive, expressive digital experiences shaped by strong visual direction and seamless interaction across all screens.',
+      'I build custom WordPress websites that give your content a home and your team the tools to manage it, from flexible pages to everyday updates.',
     capabilities: [
-      'Website & Platform Design',
-      'Interaction & Motion Guidelines',
-      'UI Systems',
-      'Component Libraries',
-      'Responsive Layouts',
+      'Custom WordPress Themes',
+      'CMS Integration',
+      'Flexible Content',
+      'Theme Customization',
+      'Website Migration',
     ],
   },
   {
-    id: 'creative-direction',
+    id: 'motion-and-interaction',
     index: 'C',
     description:
-      'We guide ideas from concept to execution, shaping visual and narrative direction for consistent expression across every touchpoint.',
+      'I bring websites to life with purposeful motion, from subtle interface feedback to scroll-driven experiences that make your work stand out.',
     capabilities: [
-      'Visual Direction',
-      'Campaign Concepts',
-      'Art Direction for Photo & Film',
-      'Tone & Narrative Guidance',
-      'Style Frameworks',
+      'GSAP Animation',
+      'ScrollTrigger',
+      'Microinteractions',
+      'Page Transitions',
+      'Reduced Motion Support',
     ],
   },
   {
-    id: 'strategy-and-consulting',
+    id: 'optimization-and-support',
     index: 'D',
     description:
-      'We help teams make confident decisions by defining direction, sharpening positioning, and building the foundation for meaningful growth.',
+      'I help existing websites move forward by finding performance bottlenecks, fixing interface issues, and keeping the code ready for what comes next.',
     capabilities: [
-      'Brand Positioning',
-      'Market & Audience Insights',
-      'Naming & Messaging',
-      'Design Audits',
-      'Roadmaps & Recommendations',
+      'Performance Audits',
+      'Core Web Vitals',
+      'Accessibility Improvements',
+      'Code Refactoring',
+      'Ongoing Support',
     ],
   },
 ]
