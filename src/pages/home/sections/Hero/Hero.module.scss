@@ -1,43 +1,103 @@
 @use '../../../../styles/variables' as *;
 
 .hero {
-	overflow: clip;
-}
+	--section-padding-block: 0px;
+	--hero-unit: max(12px, 1.111111vw);
+	--hero-background: #fff;
 
-.showreel {
-	// The video and letters share one layer to preserve the blending effect.
 	position: relative;
-	container-type: inline-size;
-	inline-size: 100%;
+	block-size: 100svh;
+	overflow: clip;
 	isolation: isolate;
-	background: $colorPaper;
-	color: $colorInk;
-	pointer-events: none;
-	user-select: none;
+	background: var(--hero-background);
 }
 
-.wordmark {
-	display: flex;
-	font-size: 35cqw;
-	font-weight: 700;
-	line-height: 77%;
-	letter-spacing: -0.06em;
-	white-space: nowrap;
-	transform: rotate(-4deg);
-}
+.container {
+	--container-padding-inline: 4%;
 
-.brandLetter {
-	display: block;
-}
-
-.backgroundVideo {
-	position: absolute;
-	inset: 0;
+	position: relative;
 	z-index: 1;
-	display: block;
-	inline-size: 100%;
-	block-size: 100%;
-	object-fit: cover;
-	mix-blend-mode: lighten;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-between;
+	gap: calc(2.5 * var(--hero-unit));
+	min-block-size: 100%;
+	padding-block: 16% 3%;
+	color: var(--hero-background);
+	mix-blend-mode: difference;
 }
 
+.description {
+	--description-step: calc(13.875 * var(--hero-unit));
+
+	display: flex;
+	flex-direction: column;
+	gap: calc(0.75 * var(--hero-unit));
+	max-inline-size: 100%;
+	font-size: var(--hero-unit);
+	font-weight: 500;
+	line-height: 1.1;
+}
+
+.introduction {
+	max-inline-size: calc(17.375 * var(--hero-unit));
+}
+
+.instructions {
+	max-inline-size: calc(16.0625 * var(--hero-unit));
+	margin-inline-start: var(--description-step);
+}
+
+.note {
+	margin-inline-start: calc(2 * var(--description-step));
+}
+
+@media (max-width: $tabletBreakpoint) {
+	.hero {
+		--hero-unit: 16px;
+	}
+
+	.container {
+		--container-padding-inline: calc(2 * var(--hero-unit));
+
+		padding-block: calc(8.5 * var(--hero-unit)) calc(3 * var(--hero-unit));
+	}
+
+	.description {
+		--description-step: calc(12.5 * var(--hero-unit));
+	}
+}
+
+@media (max-width: 640px) and (max-aspect-ratio: 1) {
+	.container {
+		--container-padding-inline: var(--hero-unit);
+
+		padding-block: calc(6.5 * var(--hero-unit)) calc(2 * var(--hero-unit));
+	}
+
+	.description {
+		--description-step: calc(6.625 * var(--hero-unit));
+	}
+
+	.introduction {
+		max-inline-size: calc(14.75 * var(--hero-unit));
+	}
+
+	.instructions {
+		max-inline-size: calc(14.375 * var(--hero-unit));
+	}
+}
+
+@media (max-width: 389px) {
+	.hero {
+		--hero-unit: max(12px, 4.10256vw);
+	}
+}
+
+@media (forced-colors: active) {
+	.container {
+		color: CanvasText;
+		mix-blend-mode: normal;
+	}
+}

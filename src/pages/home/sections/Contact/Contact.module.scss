@@ -1,0 +1,232 @@
+@use '../../../../styles/variables' as *;
+
+.contact {
+	--contact-unit: max(12px, 1.111111vw);
+
+	position: relative;
+	block-size: 100svh;
+	min-block-size: calc(35 * var(--contact-unit));
+	margin-block-start: calc(2 * var(--contact-unit));
+	overflow: clip;
+	isolation: isolate;
+	background: #fff;
+}
+
+.content {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: calc(3.25 * var(--contact-unit));
+	block-size: 100%;
+	min-block-size: inherit;
+	padding-inline: calc(4 * var(--contact-unit));
+	pointer-events: none;
+}
+
+.words {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: calc(2.5 * var(--contact-unit));
+	inline-size: 100%;
+}
+
+.title {
+	inline-size: min(calc(48.125 * var(--contact-unit)), 100%);
+	margin: 0;
+	color: #fff;
+	font-size: calc(6.25 * var(--contact-unit));
+	font-weight: 500;
+	line-height: 0.9;
+	text-align: center;
+	mix-blend-mode: difference;
+}
+
+.bracket {
+	white-space: nowrap;
+}
+
+.marquee {
+	position: relative;
+	display: inline-block;
+	clip-path: inset(-0.5em 0);
+}
+
+.marqueeSizer {
+	visibility: hidden;
+}
+
+.marqueeTrack {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	display: flex;
+	inline-size: max-content;
+	white-space: nowrap;
+}
+
+.marqueeWord {
+	flex: 0 0 auto;
+	padding-inline-end: 0.25em;
+}
+
+.description {
+	inline-size: min(calc(25.4375 * var(--contact-unit)), 100%);
+	margin: 0;
+	color: #1d1d1f;
+	font-size: var(--contact-unit);
+	font-weight: 500;
+	line-height: 1.1;
+	text-align: center;
+}
+
+.actions {
+	display: flex;
+	gap: calc(0.75 * var(--contact-unit));
+	max-inline-size: 100%;
+	pointer-events: auto;
+}
+
+.actionLink {
+	display: inline-flex;
+	flex: 1 1 0;
+	align-items: center;
+	justify-content: center;
+	block-size: calc(3.25 * var(--contact-unit));
+	padding-inline: calc(1.75 * var(--contact-unit));
+	border: 1px solid transparent;
+	border-radius: 999px;
+	font-size: var(--contact-unit);
+	font-weight: 500;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.actionLink:focus-visible {
+	outline: 2px solid #1d1d1f;
+	outline-offset: 3px;
+}
+
+.primaryLink {
+	color: #fff;
+	background: #1d1d1f;
+}
+
+.primaryLink:hover {
+	background: #000;
+}
+
+.secondaryLink {
+	border-color: rgb(29 29 31 / 0.1);
+	color: #1d1d1f;
+	background: rgb(255 255 255 / 0.5);
+	backdrop-filter: blur(calc(0.625 * var(--contact-unit)));
+}
+
+.secondaryLink:hover {
+	background: rgb(225 225 228 / 0.7);
+}
+
+.actionContent {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: calc(0.625 * var(--contact-unit));
+}
+
+.actionLabel,
+.leadingArrow,
+.trailingArrow {
+	display: inline-block;
+	transition:
+		transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+		opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.leadingArrow,
+.trailingArrow {
+	font-size: calc(0.9375 * var(--contact-unit));
+}
+
+.leadingArrow {
+	position: absolute;
+	inset-inline-start: 0;
+	opacity: 0;
+	transform: translateX(-12px);
+}
+
+.actionLink:is(:hover, :focus-visible) .leadingArrow {
+	opacity: 1;
+	transform: translateX(0);
+}
+
+.actionLink:is(:hover, :focus-visible) .actionLabel {
+	transform: translateX(calc(1.25 * var(--contact-unit)));
+}
+
+.actionLink:is(:hover, :focus-visible) .trailingArrow {
+	opacity: 0;
+	transform: translateX(12px);
+}
+
+@media (max-width: $tabletBreakpoint) {
+	.contact {
+		--contact-unit: 16px;
+	}
+
+	.content {
+		padding-inline: calc(2 * var(--contact-unit));
+	}
+
+	.title {
+		font-size: calc(5 * var(--contact-unit));
+	}
+}
+
+@media (max-width: 640px) {
+	.title {
+		font-size: calc(3.5 * var(--contact-unit));
+	}
+}
+
+@media (max-width: 640px) and (max-aspect-ratio: 1) {
+	.content {
+		padding-inline: var(--contact-unit);
+	}
+}
+
+@media (max-width: 460px) {
+	.actions {
+		flex-direction: column;
+	}
+
+	.actionLink {
+		flex: 0 0 auto;
+	}
+}
+
+@media (max-width: 389px) {
+	.contact {
+		--contact-unit: max(12px, 4.10256vw);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.actionLink,
+	.actionLabel,
+	.leadingArrow,
+	.trailingArrow {
+		transition: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.title {
+		color: CanvasText;
+		mix-blend-mode: normal;
+	}
+}

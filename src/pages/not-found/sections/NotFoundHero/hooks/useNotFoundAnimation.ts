@@ -39,13 +39,13 @@ export function useNotFoundAnimation(
           opacity: 1,
           duration: 0.6,
           ease: 'power3.out',
-        }, 'revealDigits+=0.4')
+        }, 'revealDigits+=0.7')
         .to(homeLink, {
           y: 0,
           opacity: 1,
           duration: 0.6,
           ease: 'power3.out',
-        }, 'revealDigits+=0.5')
+        }, 'revealDigits+=0.8')
 
       const gradientTimeline = gsap.timeline({
         scrollTrigger: {

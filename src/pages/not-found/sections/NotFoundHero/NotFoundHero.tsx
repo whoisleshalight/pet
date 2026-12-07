@@ -4,7 +4,6 @@ import { ArrowLink } from '../../../../components/ui/ArrowLink'
 import { Container } from '../../../../components/ui/Container'
 import { Section } from '../../../../components/ui/Section'
 import { useNotFoundAnimation } from './hooks/useNotFoundAnimation'
-import { useScannerLineAnimation } from './hooks/useScannerLineAnimation'
 import styles from './NotFoundHero.module.scss'
 
 const digitReels = [
@@ -17,13 +16,8 @@ export function NotFoundHero() {
   const titleIdentifier = useId()
   const descriptionIdentifier = useId()
   const sectionReference = useRef<HTMLElement>(null)
-  const scannerReference = useRef<HTMLDivElement>(null)
 
   useNotFoundAnimation(sectionReference)
-  useScannerLineAnimation({
-    sectionReference,
-    scannerReference,
-  })
 
   return (
     <Section
@@ -77,10 +71,6 @@ export function NotFoundHero() {
           </ArrowLink>
         </div>
       </Container>
-      <div ref={scannerReference} className={styles.scanner} aria-hidden="true">
-        <span className={styles.scannerTrail} />
-        <span className={styles.scannerLine} />
-      </div>
     </Section>
   )
 }
