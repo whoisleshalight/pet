@@ -18,14 +18,6 @@ export const applicationRouter = createBrowserRouter([
         },
       },
       {
-        path: routePaths.about,
-        handle: { title: 'About' },
-        lazy: async () => {
-          const { AboutPage } = await import('../../pages/about/AboutPage')
-          return { Component: AboutPage }
-        },
-      },
-      {
         path: routePaths.news,
         handle: { title: 'News', isFullscreen: true },
         lazy: async () => {

@@ -40,18 +40,6 @@ export function Faq() {
               Questions, answered.
             </h2>
 
-            <div className={styles.about}>
-              <p className={styles.description}>
-                Learn more about the people and principles behind the work.
-              </p>
-              <ArrowLink
-                to={routePaths.about}
-                className={styles.link}
-                arrowDirection="upRight"
-              >
-                About us
-              </ArrowLink>
-            </div>
           </div>
         </div>
 

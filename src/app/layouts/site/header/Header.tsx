@@ -10,7 +10,6 @@ import styles from './Header.module.scss'
 
 const navigationItems = [
   { label: 'Projects', path: routePaths.projects },
-  { label: 'About', path: routePaths.about },
   { label: 'News', path: routePaths.news },
   { label: 'Contact', path: routePaths.contact },
 ]
