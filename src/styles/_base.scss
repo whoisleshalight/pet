@@ -2,6 +2,14 @@
 @use '_reset';
 
 @font-face {
+	font-family: 'Inter Tight';
+	src: url('/fonts/inter-tight-variable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
 	font-family: 'Neue Montreal';
 	src: url('/fonts/neue-montreal-book.woff2') format('woff2');
 	font-weight: 400;

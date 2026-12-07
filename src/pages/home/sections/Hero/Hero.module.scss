@@ -4,7 +4,6 @@
 	--section-padding-block: 0px;
 	--hero-unit: max(12px, 1.111111vw);
 	--hero-background: #fff;
-
 	position: relative;
 	block-size: 100svh;
 	overflow: clip;
@@ -12,46 +11,6 @@
 	background: var(--hero-background);
 }
 
-.container {
-	--container-padding-inline: 4%;
-
-	position: relative;
-	z-index: 1;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: space-between;
-	gap: calc(2.5 * var(--hero-unit));
-	min-block-size: 100%;
-	padding-block: 16% 3%;
-	color: var(--hero-background);
-	mix-blend-mode: difference;
-}
-
-.description {
-	--description-step: calc(13.875 * var(--hero-unit));
-
-	display: flex;
-	flex-direction: column;
-	gap: calc(0.75 * var(--hero-unit));
-	max-inline-size: 100%;
-	font-size: var(--hero-unit);
-	font-weight: 500;
-	line-height: 1.1;
-}
-
-.introduction {
-	max-inline-size: calc(17.375 * var(--hero-unit));
-}
-
-.instructions {
-	max-inline-size: calc(16.0625 * var(--hero-unit));
-	margin-inline-start: var(--description-step);
-}
-
-.note {
-	margin-inline-start: calc(2 * var(--description-step));
-}
 
 @media (max-width: $tabletBreakpoint) {
 	.hero {
