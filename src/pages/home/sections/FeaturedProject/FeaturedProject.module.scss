@@ -35,13 +35,15 @@
 }
 
 .tickerRow {
-	overflow: hidden;
+	min-inline-size: 0;
+	// The section clips horizontal travel; letters need room to enter vertically.
+	overflow: visible;
 }
 
 .tickerTrack {
+	position: relative;
 	display: flex;
 	inline-size: max-content;
-	animation: marquee 50s linear infinite;
 }
 
 .tickerGroup {
@@ -59,15 +61,16 @@
 }
 
 .muted {
-	color: #f7f7f7;
+	color: #000;
 }
 
 .dark {
 	color: $colorInk;
 }
 
-.dark .tickerTrack {
-	animation-direction: reverse;
+.tickerCharacter {
+	display: inline-block;
+	transform-origin: 50% 0%;
 }
 
 .projectCard {
@@ -77,7 +80,7 @@
 	aspect-ratio: 16 / 9;
 	overflow: hidden;
 	background: #c2dce5;
-	border-radius: 40px;
+	// border-radius: 40px;
 }
 
 .projectCard:focus-visible {
@@ -99,34 +102,7 @@
 	transition: transform 700ms cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-.projectCaption {
-	position: absolute;
-	inset-inline: 24px;
-	inset-block-end: 24px;
-	overflow: hidden;
-	text-align: center;
-}
 
-.projectName {
-	display: block;
-	color: #fff;
-	font-size: clamp(28px, 2.8vw, 48px);
-	font-weight: 700;
-	text-transform: uppercase;
-	line-height: 1.2;
-	letter-spacing: -0.04em;
-	text-shadow: 0 2px 16px rgb(0 0 0 / 35%);
-}
-
-@keyframes marquee {
-	from {
-		transform: translateX(0);
-	}
-
-	to {
-		transform: translateX(-50%);
-	}
-}
 
 .projectCard .projectImage {
 	transition: all 1s;
@@ -143,26 +119,14 @@
 		inline-size: 100%;
 	}
 
-	.projectName {
-		font-size: clamp(28px, 9vw, 48px);
-		transform: none;
-	}
 
 	.tickers {
 		display: none;
-	}
-
-	.tickerTrack {
-		animation: none;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.projectMedia {
 		inset-block: 0;
-	}
-
-	.tickerTrack {
-		animation: none;
 	}
 }

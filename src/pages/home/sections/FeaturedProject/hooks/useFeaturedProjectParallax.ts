@@ -19,7 +19,7 @@ export function useFeaturedProjectParallax(
       mediaQueries.add('(prefers-reduced-motion: no-preference)', () => {
         // Keep the image covering the card at both ends of its scroll travel.
         const getTravelDistance = () => {
-          return Math.max(0, (media.offsetHeight - card.offsetHeight) / 2)
+          return Math.max(0, (media.offsetHeight - card.offsetHeight) / 4)
         }
 
         gsap.fromTo(
@@ -27,7 +27,7 @@ export function useFeaturedProjectParallax(
           { y: getTravelDistance, scale: 1 },
           {
             y: () => -getTravelDistance(),
-            scale: 1.1,
+				 // scale: 1.1,
             ease: 'none',
             scrollTrigger: {
               trigger: card,

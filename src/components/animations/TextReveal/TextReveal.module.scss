@@ -1,0 +1,13 @@
+.line {
+  overflow: visible;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.character {
+  display: inline-block;
+  transform-origin: 50% 0%;
+}

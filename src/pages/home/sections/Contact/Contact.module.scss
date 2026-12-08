@@ -6,7 +6,6 @@
 	position: relative;
 	block-size: 100svh;
 	min-block-size: calc(35 * var(--contact-unit));
-	margin-block-start: calc(2 * var(--contact-unit));
 	overflow: clip;
 	isolation: isolate;
 	background: #fff;
@@ -216,6 +215,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.actionLink,
 	.actionLabel,
 	.leadingArrow,

@@ -1,6 +1,6 @@
 import { Hero } from './sections/Hero'
 import { FeaturedProject } from './sections/FeaturedProject'
-import { Services } from './sections/Services'
+// import { Services } from './sections/Services'
 import { Partners } from './sections/Partners'
 import { Process } from './sections/Process'
 // import { Faq } from './sections/Faq'
@@ -12,12 +12,12 @@ export function HomePage() {
     <div className={styles.homePage}>
       <Hero />
       <FeaturedProject />
-		  <Services />
-		        <Process />
-
+		  {/* <Services /> */}
+		<Process />
       <Partners />
       {/* <Faq /> */}
-      <Contact />
+      <Contact  />
     </div>
   )
 }
+
