@@ -1,4 +1,4 @@
-@use '../../../../styles/variables' as *;
+﻿@use '../../../../styles/variables' as *;
 
 .process {
 	--process-step-columns: 4;
@@ -7,6 +7,7 @@
 	--timeline-row-height: clamp(48px, 4.2vw, 64px);
 	--timeline-row-gap: 12px;
 	--section-padding-block: clamp(64px, 6.945vw, 120px);
+	padding-bottom: 0;
 }
 
 .processContainer {
@@ -243,10 +244,7 @@
 
 .step {
 	position: relative;
-	flex: 0 0 calc(
-		(100% - (var(--process-step-columns) - 1) * var(--process-step-gap)) /
-		var(--process-step-columns)
-	);
+	flex: 0 0 calc((100% - (var(--process-step-columns) - 1) * var(--process-step-gap)) / var(--process-step-columns));
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;

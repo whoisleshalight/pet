@@ -32,7 +32,8 @@ export function useFeaturedProjectTickers(
             track.querySelectorAll<HTMLElement>('[data-ticker-character]'),
           )
           const movesRight = row.dataset.tickerDirection === 'right'
-          const initialVerticalOffset = row.dataset.tickerRevealFrom === 'bottom' ? 50 : -50
+          const revealsFromBottom = row.dataset.tickerRevealFrom === 'bottom'
+          const initialVerticalOffset = revealsFromBottom ? 50 : -50
           const motion = { progress: 0 }
           let groupWidth = 0
           let rowWidth = 0
@@ -40,7 +41,13 @@ export function useFeaturedProjectTickers(
           // Register initial styles in the GSAP context so media changes and
           // StrictMode cleanup also restore styles written by quickSetter.
           gsap.set(track, { x: 0 })
-          gsap.set(characters, { xPercent: 0, yPercent: 0, scaleY: 1, opacity: 1 })
+          gsap.set(characters, {
+            xPercent: 0,
+            yPercent: 0,
+            scaleY: 1,
+            opacity: 1,
+            transformOrigin: revealsFromBottom ? '50% 0%' : '50% 100%',
+          })
 
           const setTrackPosition = gsap.quickSetter(track, 'x', 'px')
           const letterAnimations = characters.map((character) => {

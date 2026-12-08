@@ -3,6 +3,7 @@ import { Container } from '../../../../components/ui/Container'
 import { Image } from '../../../../components/ui/Image'
 import { Section } from '../../../../components/ui/Section'
 import { usePartnersAnimation } from './hooks/usePartnersAnimation'
+import { usePartnersTitleAnimation } from './hooks/usePartnersTitleAnimation'
 import { partners } from './partnerData'
 import teamImage from './assets/partners-team-1920.webp'
 import teamImageSmall from './assets/partners-team-960.webp'
@@ -11,7 +12,9 @@ import styles from './Partners.module.scss'
 export function Partners() {
   const headingId = useId()
   const sectionReference = useRef<HTMLElement>(null)
+  const titleReference = useRef<HTMLHeadingElement>(null)
 
+  usePartnersTitleAnimation(titleReference)
   usePartnersAnimation(sectionReference)
 
   return (
@@ -23,7 +26,7 @@ export function Partners() {
       <Container>
         <div className={styles.sequence}>
           <div className={styles.introduction}>
-            <h2 id={headingId} className={styles.title}>
+            <h2 ref={titleReference} id={headingId} className={styles.title}>
               Our Partners
             </h2>
           </div>
