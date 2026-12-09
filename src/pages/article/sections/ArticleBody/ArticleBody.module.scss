@@ -1,0 +1,84 @@
+@use '../../../../styles/variables' as *;
+
+.body {
+  gap: var(--article-section-gap);
+}
+
+.textRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.paragraphs {
+  display: flex;
+  flex: 0 1 52ch;
+  flex-direction: column;
+  gap: 32px;
+  min-inline-size: 0;
+  color: #414141;
+  font-size: clamp(16px, 1.12vw, 18px);
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.sectionMarker {
+  flex: 0 0 35%;
+  color: #eee;
+  font-size: clamp(36px, 3.889vw, 72px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.quote {
+  inline-size: calc(100% * 5 / 6);
+  min-inline-size: 0;
+  margin-inline: auto;
+  font-size: clamp(36px, 3.889vw, 72px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.author {
+  color: #767676;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: $tabletBreakpoint) {
+  .quote {
+    inline-size: 100%;
+  }
+
+  .sectionMarker {
+    flex-basis: 20%;
+  }
+}
+
+@media (max-width: $mobileBreakpoint) {
+  .textRow {
+    flex-direction: column-reverse;
+    gap: 24px;
+  }
+
+  .paragraphs,
+  .sectionMarker {
+    flex: none;
+  }
+
+  .paragraphs {
+    gap: 24px;
+  }
+
+  .sectionMarker {
+    font-size: 32px;
+  }
+
+  .quote {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+}

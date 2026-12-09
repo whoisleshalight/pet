@@ -1,0 +1,51 @@
+@use '../../../styles/variables' as *;
+
+.pillLink {
+  --pill-link-unit: max(12px, 1.111111vw);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: calc(0.625 * var(--pill-link-unit));
+  min-block-size: calc(3.25 * var(--pill-link-unit));
+  max-inline-size: 100%;
+  padding-inline: calc(1.75 * var(--pill-link-unit));
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: $colorPaper;
+  background: #1d1d1f;
+  font-size: var(--pill-link-unit);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    background: #000;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #1d1d1f;
+    outline-offset: 3px;
+  }
+}
+
+.arrow {
+  flex-shrink: 0;
+  inline-size: var(--pill-link-unit);
+  block-size: var(--pill-link-unit);
+}
+
+@media (max-width: $tabletBreakpoint) {
+  .pillLink {
+    --pill-link-unit: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillLink {
+    transition: none;
+  }
+}

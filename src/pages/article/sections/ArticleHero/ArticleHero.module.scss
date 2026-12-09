@@ -1,0 +1,74 @@
+@use '../../../../styles/variables' as *;
+
+.introduction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.date {
+  display: block;
+  margin-block-end: 24px;
+  color: #767676;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.title {
+  max-inline-size: 100%;
+  font-size: clamp(80px, 9.73vw, 168px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  max-inline-size: 60ch;
+  margin-block-start: 32px;
+  color: #555;
+  font-size: clamp(15px, 1.12vw, 18px);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.imageFrame {
+  aspect-ratio: 16 / 9;
+  margin-block-start: clamp(40px, 4.45vw, 72px);
+  overflow: hidden;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.position {
+  align-self: flex-end;
+  margin-block-start: 16px;
+  color: #767676;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.7;
+}
+
+@media (max-width: $mobileBreakpoint) {
+  .date {
+    margin-block-end: 20px;
+  }
+
+  .title {
+    font-size: clamp(48px, 12vw, 76px);
+  }
+
+  .description {
+    margin-block-start: 24px;
+  }
+}
+

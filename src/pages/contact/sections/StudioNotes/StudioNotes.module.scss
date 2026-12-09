@@ -1,64 +1,37 @@
 @use '../../../../styles/variables' as *;
 
 .studioNotes {
-  --sidebar-bottom-offset: var(--section-padding-block);
+  --section-padding-block: clamp(64px, 6.945vw, 100px);
 
   color: $colorInk;
   background: $colorPaper;
 }
 
 .layout {
+  --container-padding-inline: clamp(20px, 5.556vw, 120px);
+
   display: flex;
-}
-
-.sidebar {
-  order: -1;
-  flex: 0 0 calc(100% / 6);
-  align-self: stretch;
-  min-inline-size: 0;
-}
-
-.introduction {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 64px;
-  min-inline-size: 0;
-  padding-inline-end: 32px;
-}
-
-.description {
-  max-inline-size: 240px;
-  color: #757575;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.7;
-}
-
-.readAllLink {
-  --arrow-link-gap: 16px;
-  --arrow-link-decoration: none;
-  --arrow-link-hover-distance: 5px;
-
-  padding-top: 4px;
-  padding-bottom: 4px;
-  font-size: 26px;
-  line-height: 1.2;
-  white-space: nowrap;
 }
 
 .content {
-  flex: 0 0 calc(100% * 2 / 3);
-  margin-inline-end: calc(100% / 6);
+  flex: 0 1 calc(100% * 2 / 3);
   min-inline-size: 0;
-  padding-inline: 10px;
+  margin-inline: auto;
+}
+
+.headingRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-block-end: clamp(40px, 4.45vw, 72px);
 }
 
 .title {
-  margin-block-end: 80px;
-  font-size: clamp(80px, 7.3vw, 120px);
+  font-size: clamp(80px, 9.73vw, 168px);
   font-weight: 700;
-  line-height: 1;
+  line-height: 0.95;
   letter-spacing: -0.055em;
 }
 
@@ -68,64 +41,28 @@
   gap: 40px;
 }
 
-@media (min-width: 1200px) and (prefers-reduced-motion: reduce) {
-  .sidebar {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-  }
-
-  .introduction {
-    position: sticky;
-    inset-block-end: var(--sidebar-bottom-offset);
-  }
-}
-
-@media (max-width: 1199px) {
-  .layout {
-    flex-direction: column;
-    row-gap: 48px;
-  }
-
+@media (max-width: $tabletBreakpoint) {
   .content {
-    flex: none;
-    margin-inline-end: 0;
-    padding: 0;
+    flex-basis: 100%;
   }
 
-  .title {
-    font-size: 80px;
-    margin-block-end: 64px;
-  }
-
-  .sidebar {
-    order: 0;
-    flex: none;
-  }
-
-  .introduction {
-    gap: 32px;
-    padding: 0;
-  }
-
-  .description {
-    max-inline-size: 360px;
+  .notesList {
+    flex-wrap: wrap;
   }
 }
 
 @media (max-width: $mobileBreakpoint) {
+  .layout {
+    --container-padding-inline: #{$pageMargin};
+  }
+
   .title {
-    margin-block-end: 48px;
-    font-size: clamp(44px, 13.5vw, 64px);
+    font-size: clamp(48px, 12vw, 76px);
   }
 
   .notesList {
     flex-direction: column;
     align-items: stretch;
     gap: 56px;
-  }
-
-  .readAllLink {
-    font-size: 24px;
   }
 }

@@ -2,9 +2,13 @@
 
 .letsTalk {
   --section-padding-block: 0px;
+  --action-unit: max(12px, 1.111111vw);
 
-  padding-block-start: 200px;
-  padding-block-end: 40px;
+  padding-block-start: clamp(120px, 11.12vw, 200px);
+}
+
+.container {
+  --container-padding-inline: clamp(20px, 5.556vw, 120px);
 }
 
 .layout {
@@ -12,78 +16,27 @@
   align-items: stretch;
 }
 
-.sidebar {
-  flex: 0 0 25%;
-  min-inline-size: 0;
-  padding-inline-end: 40px;
-}
-
-.sidebarContent {
-  position: sticky;
-  inset-block-start: calc(100svh - 220px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 64px;
-}
-
-.sidebarDescription {
-  max-inline-size: 220px;
-  color: #757575;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.7;
-}
-
-.joinLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  min-block-size: 44px;
-  font-size: 26px;
-  font-weight: 500;
-  line-height: 1.2;
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-underline-offset: 6px;
-  transition: text-decoration-color 200ms ease;
-
-  &:hover {
-    text-decoration-color: currentColor;
-  }
-
-  &:focus-visible {
-    outline: none;
-    text-decoration-color: currentColor;
-  }
-}
-
-.joinArrow {
-  flex-shrink: 0;
-  inline-size: 24px;
-  block-size: 24px;
-}
-
 .content {
-  flex: 1;
+  flex: 0 1 75%;
   min-inline-size: 0;
+  margin-inline: auto;
 }
 
 .title {
-  margin-block-end: 120px;
-  font-size: clamp(80px, 12.5vw, 200px);
+  margin-block-end: clamp(40px, 4.45vw, 72px);
+  font-size: clamp(80px, 9.73vw, 168px);
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.05em;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
 }
 
 .form {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 80px;
+  gap: clamp(40px, 4.45vw, 72px);
   min-inline-size: 0;
-  font-size: 20px;
+  font-size: clamp(16px, 1.12vw, 18px);
   font-weight: 500;
   line-height: 1.6;
 }
@@ -104,12 +57,13 @@
   border-radius: 0;
   outline: none;
   padding: 18px;
+  min-block-size: 68px;
   color: $colorInk;
   background: #f7f7f7;
   font-family: inherit;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.6;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
   transition:
     background-color 220ms ease,
     box-shadow 220ms ease;
@@ -165,8 +119,8 @@
 
 .legalNotice {
   color: #555;
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.65;
 }
 
 .legalText {
@@ -177,48 +131,35 @@
 .submitButton {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  inline-size: 200px;
-  min-block-size: 48px;
-  padding: 8px 18px;
+  justify-content: center;
+  gap: calc(0.625 * var(--action-unit));
+  min-block-size: calc(3.25 * var(--action-unit));
+  padding-inline: calc(1.75 * var(--action-unit));
+  border: 1px solid transparent;
+  border-radius: 999px;
   color: $colorPaper;
-  background: $colorInk;
+  background: #1d1d1f;
+  font-size: var(--action-unit);
+  font-weight: 500;
+  line-height: 1;
   opacity: 1;
   cursor: default;
 }
 
 .submitArrow {
   flex-shrink: 0;
-  inline-size: 16px;
-  block-size: 16px;
+  inline-size: var(--action-unit);
+  block-size: var(--action-unit);
 }
 
 @media (max-width: 1199px) {
-  .letsTalk {
-    padding-block-start: 160px;
-    padding-block-end: 0;
-  }
-
   .layout {
     flex-direction: column;
   }
 
   .content {
     flex: none;
-  }
-
-  .sidebar {
-    display: none;
-  }
-
-  .title {
-    margin-block-end: 80px;
-    font-size: clamp(80px, 13.5vw, 160px);
-  }
-
-  .form {
-    gap: 72px;
+    inline-size: 100%;
   }
 
   .sentence {
@@ -226,30 +167,31 @@
   }
 }
 
+@media (max-width: $tabletBreakpoint) {
+  .letsTalk {
+    --action-unit: 16px;
+  }
+}
+
 @media (max-width: $mobileBreakpoint) {
   .container {
-    --container-padding-inline: 20px;
+    --container-padding-inline: #{$pageMargin};
   }
 
   .letsTalk {
-    padding-block-start: 40px;
+    padding-block-start: 64px;
   }
 
   .title {
-    margin-block-end: 64px;
-    font-size: clamp(64px, 17vw, 112px);
-  }
-
-  .form {
-    gap: 64px;
+    font-size: clamp(48px, 12vw, 76px);
   }
 
   .textInput,
   .messageInput,
   .budgetInput,
   .timeframeInput {
-    flex: 0 1 95%;
-    inline-size: 95%;
+    flex: 0 1 100%;
+    inline-size: 100%;
   }
 
   .submitButton {

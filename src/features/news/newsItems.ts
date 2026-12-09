@@ -21,6 +21,8 @@ export interface NewsItem {
   imageWidth: number
   imageHeight: number
   paragraphs: readonly string[]
+  quote?: string
+  continuation?: readonly string[]
 }
 
 export const newsItems: readonly NewsItem[] = [
@@ -52,6 +54,13 @@ export const newsItems: readonly NewsItem[] = [
     paragraphs: [
       'Every project has a limited amount of attention available. We spend it where a decision changes the experience: a readable paragraph, an obvious next step, a response that arrives when someone expects it.',
       'Precision means knowing which details carry the idea. Reviewing a design in context, with real content and real interactions, helps us put care where people will actually feel it.',
+    ],
+    quote:
+      'Precision is knowing which details deserve your attention, then making every one of them count.',
+    continuation: [
+      'In front-end development, those details become practical choices. A clear heading helps someone find an answer. A stable layout keeps their place while an image loads. An animation can explain a change, provided the page remains understandable without it.',
+      'I review those choices in the browser, with real content, different screen sizes, and a keyboard. A component is ready when it works in the situations people will encounter, including long titles, slow connections, and reduced motion.',
+      'The aim is a website that is useful today and straightforward to maintain tomorrow. Clear code and deliberate design leave room for the next idea without making the current experience harder to use.',
     ],
   },
   {

@@ -4,7 +4,6 @@ import { routePaths } from '../../../../app/router/routePaths'
 import { Container } from '../../../../components/ui/Container'
 import { Section } from '../../../../components/ui/Section'
 import { Select } from '../../../../components/ui/Select'
-import { portfolio } from '../../../../config/portfolio'
 import styles from './LetsTalk.module.scss'
 
 const budgetOptions = [
@@ -27,34 +26,6 @@ export function LetsTalk() {
     <Section className={styles.letsTalk} aria-labelledby="lets-talk-title">
       <Container className={styles.container}>
         <div className={styles.layout}>
-          <aside className={styles.sidebar}>
-            <div className={styles.sidebarContent}>
-              <p className={styles.sidebarDescription}>
-                Do you feel ready to become part of our growing team?
-              </p>
-
-              <a
-                className={styles.joinLink}
-                href={`mailto:${portfolio.emailAddress}`}
-              >
-                <svg
-                  className={styles.joinArrow}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  aria-hidden="true"
-                  focusable="false"
-                >
-                  <path
-                    d="M4 12h15M12 5l7 7-7 7"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                  />
-                </svg>
-                <span>Join Us</span>
-              </a>
-            </div>
-          </aside>
-
           <div className={styles.content}>
             <h1 id="lets-talk-title" className={styles.title}>
               Let’s Talk!
