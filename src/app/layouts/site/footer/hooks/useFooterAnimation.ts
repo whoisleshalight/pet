@@ -17,30 +17,39 @@ export function useFooterAnimation(
       const mediaQueries = gsap.matchMedia()
 
       mediaQueries.add(
-        '(min-width: 1200px) and (prefers-reduced-motion: no-preference)',
+        '(min-width: 1025px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
         () => {
-          const brand = footer.querySelector<HTMLElement>(`.${styles.brand}`)
-          const blinds = footer.querySelectorAll(`.${styles.brandBlind}`)
+          const panel = footer.querySelector<HTMLElement>(`.${styles.footerInner}`)
 
-          if (!brand) {
+          if (!panel) {
             return
           }
 
-          gsap.set(blinds, {
-            scaleY: 1,
-          })
+          const getRevealDistance = () => {
+            return Math.min(footer.offsetHeight, window.innerHeight)
+          }
 
-          gsap.to(blinds, {
-            scaleY: 0,
-            stagger: 0.2,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: brand,
-              start: 'top bottom',
-              end: 'bottom bottom-=30%',
-              scrub: 1,
+          // Compensate for scrolling inside the footer's moving clip. The panel
+          // stays visually fixed until the content above has uncovered it.
+          gsap.set(footer, { overflow: 'clip' })
+
+          gsap.fromTo(
+            panel,
+            {
+              y: () => -getRevealDistance(),
             },
-          })
+            {
+              y: 0,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: footer,
+                start: 'top bottom',
+                end: () => `+=${getRevealDistance()}`,
+                scrub: true,
+                invalidateOnRefresh: true,
+              },
+            },
+          )
         },
         footer,
       )

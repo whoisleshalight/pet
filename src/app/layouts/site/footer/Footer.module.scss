@@ -3,16 +3,16 @@
 footer.footer {
 	color: #fff;
 	padding-top: 0;
-	padding-bottom: 8px;
-	padding-left: 8px;
-	padding-right: 8px;
+	padding-bottom: 0px;
+	// padding-left: 8px;
+	// padding-right: 8px;
 }
 
 .footerInner {
 	padding-top: 100px;
 	padding-bottom: 32px;
-	border-radius: 24px;
-	background: #000;
+	// border-radius: 24px;
+	background: #15171b;
 }
 
 .footerContainer {
@@ -147,7 +147,7 @@ footer.footer {
 	max-inline-size: 100%;
 	text-align: center;
 	font-size: 16px;
-	color: #767676;
+	color: #b6b6b6;
 }
 
 @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {

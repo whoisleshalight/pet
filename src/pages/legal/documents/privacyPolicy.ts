@@ -3,7 +3,7 @@ import type { DocumentContent } from '../../../components/common/DocumentTemplat
 
 export const privacyPolicy: DocumentContent = {
   title: 'Privacy Policy',
-  lastUpdated: '2026-12-04',
+  lastUpdated: '2026-12-09',
   introduction:
     'WHOISLESHALIGHT is the personal portfolio of Oleksii Sen’, a front-end developer and WordPress specialist. This policy describes how information is handled in the current development version of the website.',
   contactName: 'Oleksii Sen’',
@@ -38,6 +38,7 @@ export const privacyPolicy: DocumentContent = {
       title: 'Cookies & Browser Storage',
       paragraphs: [
         'The current application does not set advertising or analytics cookies and does not include third-party tracking scripts. Fonts, images, and videos used by the portfolio are served with the website.',
+        'Your analytics preference is saved in local storage on this device for 180 days under whoisleshalight.cookie-consent. This record contains your choice, a version number, and the time it was saved. You can change your choice using Cookie settings on this page. Accepting analytics currently saves the preference without starting any tracking service.',
         'Navigation may use browser session storage to remember scroll positions when you move between pages. This supports the browsing experience and is not used to identify you or build a visitor profile. Browser caching may also store copies of website assets.',
         'You can clear cookies, cached files, and browser storage through your browser settings. Some navigation behaviour may reset after storage is cleared.',
       ],

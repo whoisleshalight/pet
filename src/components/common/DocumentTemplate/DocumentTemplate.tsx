@@ -1,4 +1,5 @@
 import { useId, useRef } from 'react'
+import type { ReactNode } from 'react'
 import { Container } from '../../ui/Container'
 import { useDocumentMetadataPin } from './hooks/useDocumentMetadataPin'
 import type { DocumentContent } from './DocumentTemplate.types'
@@ -6,6 +7,7 @@ import styles from './DocumentTemplate.module.scss'
 
 interface DocumentTemplateProps {
   document: DocumentContent
+  actions?: ReactNode
 }
 
 const dateFormatter = new Intl.DateTimeFormat('en-US', {
@@ -13,7 +15,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 })
 
-export function DocumentTemplate({ document }: DocumentTemplateProps) {
+export function DocumentTemplate({ document, actions }: DocumentTemplateProps) {
   const titleIdentifier = useId()
   const articleReference = useRef<HTMLElement>(null)
   const metadataReference = useRef<HTMLDivElement>(null)
@@ -45,6 +47,7 @@ export function DocumentTemplate({ document }: DocumentTemplateProps) {
               {document.title}
             </h1>
             <p className={styles.summary}>{document.introduction}</p>
+            {actions && <div>{actions}</div>}
           </header>
 
           <div className={styles.body}>
