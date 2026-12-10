@@ -1,21 +1,20 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
-import type { TransitionEvent } from "react";
-import { ScrollSmoother } from "../../lib/animation";
+﻿import { useRef } from "react";
+import { gsap, ScrollSmoother, useGSAP } from "../../lib/animation";
 import { getInitialPageResources } from "./initialPageResources";
 import styles from "./Preloader.module.scss";
 
 interface PreloaderProps {
   isPageReady: boolean;
+  onReveal: () => void;
   onComplete: () => void;
 }
 
-export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
+export function Preloader({ isPageReady, onReveal, onComplete }: PreloaderProps) {
   const preloaderReference = useRef<HTMLDivElement>(null);
+  const meterReference = useRef<HTMLDivElement>(null);
   const counterReference = useRef<HTMLSpanElement>(null);
 
-  useLayoutEffect(() => {
-    document.documentElement.removeAttribute("data-loaded");
-
+  useGSAP(() => {
     const body = document.body;
     const wasScrollLocked = body.classList.contains(styles.scrollLocked);
 
@@ -26,94 +25,104 @@ export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
         body.classList.remove(styles.scrollLocked);
       }
     };
-  }, []);
+  });
 
-  useEffect(() => {
-    if (!isPageReady) {
-      return;
-    }
+  useGSAP(
+    (_context, contextSafe) => {
+      const preloader = preloaderReference.current;
+      const meter = meterReference.current;
+      const counter = counterReference.current;
 
-    const preloader = preloaderReference.current;
-    const counter = counterReference.current;
-    if (!preloader || !counter) {
-      return;
-    }
+      if (!isPageReady || !preloader || !meter || !counter || !contextSafe) {
+        return;
+      }
 
-    const abortController = new AbortController();
-    const scrollSmoother = ScrollSmoother.get();
-    const wasScrollPaused = scrollSmoother?.paused() ?? false;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const resources = getInitialPageResources(abortController.signal);
-    const totalResources = resources.length + 1;
-    let settledResources = 1;
+      const abortController = new AbortController();
+      const scrollSmoother = ScrollSmoother.get();
+      const wasScrollPaused = scrollSmoother?.paused() ?? false;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const progress = { percentage: 1 };
+      const resources = getInitialPageResources(abortController.signal);
+      let settledResources = 0;
+      let hasRevealed = false;
 
-    scrollSmoother?.paused(true);
+      scrollSmoother?.paused(true);
 
-    const updateProgress = () => {
-      const percentage = Math.round((settledResources / totalResources) * 100);
-      counter.textContent = String(percentage);
-      preloader.setAttribute("aria-valuenow", String(percentage));
-    };
+      const updateCounter = () => {
+        const percentage = Math.round(progress.percentage);
+        counter.textContent = String(percentage);
+        preloader.setAttribute("aria-valuenow", String(percentage));
+      };
 
-    let preparationFrame: number | undefined;
-    let revealFrame: number | undefined;
+      const revealPage = contextSafe(() => {
+        if (abortController.signal.aborted || hasRevealed) {
+          return;
+        }
 
-    function revealPage() {
-      // Paint the initial CSS state before changing the document attribute.
-      preparationFrame = requestAnimationFrame(() => {
-        revealFrame = requestAnimationFrame(() => {
-          document.documentElement.setAttribute("data-loaded", "");
+        hasRevealed = true;
+        onReveal();
 
-          // With transitions disabled, transitionend will not fire.
-          if (reducedMotion.matches) {
-            onComplete();
-          }
+        gsap.to(meter, {
+          opacity: 0,
+          y: -24,
+          duration: reducedMotion.matches ? 0 : 0.55,
+          ease: "power3.inOut",
+          onComplete,
         });
       });
-    }
 
-    updateProgress();
+      const animateProgress = contextSafe((percentage: number) => {
+        if (abortController.signal.aborted) {
+          return;
+        }
 
-    resources.forEach((resource) => {
+        gsap.to(progress, {
+          percentage,
+          duration: reducedMotion.matches ? 0 : 0.7,
+          ease: "power1.out",
+          overwrite: true,
+          onUpdate: updateCounter,
+          onComplete: () => {
+            if (percentage === 100) {
+              revealPage();
+            }
+          },
+        });
+      });
+
       const handleSettledResource = () => {
         if (abortController.signal.aborted) {
           return;
         }
 
         settledResources += 1;
-        updateProgress();
-
-        if (settledResources === totalResources) {
-          revealPage();
-        }
+        const percentage =
+          settledResources === resources.length ? 100 : Math.min(99, Math.round((settledResources / resources.length) * 100));
+        animateProgress(percentage);
       };
 
-      void resource.then(handleSettledResource, handleSettledResource);
-    });
+      updateCounter();
 
-    return () => {
-      abortController.abort();
-      scrollSmoother?.paused(wasScrollPaused);
-
-      if (preparationFrame !== undefined) {
-        cancelAnimationFrame(preparationFrame);
+      if (resources.length === 0) {
+        animateProgress(100);
       }
 
-      if (revealFrame !== undefined) {
-        cancelAnimationFrame(revealFrame);
-      }
-    };
-  }, [isPageReady, onComplete]);
+      resources.forEach((resource) => {
+        // Failed resources also settle so that an unavailable asset cannot block the page.
+        void resource.then(handleSettledResource, handleSettledResource);
+      });
 
-  function handleHideComplete(event: TransitionEvent<HTMLDivElement>) {
-    if (event.target !== event.currentTarget || event.propertyName !== "clip-path") {
-      return;
-    }
-
-    if (document.documentElement.hasAttribute("data-loaded")) {
-      onComplete();
-    }
-  }
+      return () => {
+        abortController.abort();
+        scrollSmoother?.paused(wasScrollPaused);
+      };
+    },
+    {
+      scope: preloaderReference,
+      dependencies: [isPageReady, onReveal, onComplete],
+      revertOnUpdate: true,
+    },
+  );
 
   return (
     <div
@@ -121,17 +130,14 @@ export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
       className={styles.preloader}
       role="progressbar"
       aria-label="Loading page"
-      aria-valuemin={0}
+      aria-valuemin={1}
       aria-valuemax={100}
-      aria-valuenow={0}
+      aria-valuenow={1}
     >
-      <div className={styles.shade} />
-      <div className={styles.panel} onTransitionEnd={handleHideComplete} onTransitionCancel={handleHideComplete}>
-        <div className={styles.meter} aria-hidden="true">
-          <div className={styles.counter}>
-            <span ref={counterReference}>0</span>
-            <span>%</span>
-          </div>
+      <div ref={meterReference} className={styles.meter} aria-hidden="true">
+        <div className={styles.counter}>
+          <span ref={counterReference}>1</span>
+          <span>%</span>
         </div>
       </div>
     </div>

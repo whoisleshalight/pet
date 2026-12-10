@@ -1,0 +1,5 @@
+.pageContent[data-loading] {
+  // Keep resource measurements and layout available while hiding every page element.
+  opacity: 0;
+  visibility: hidden;
+}

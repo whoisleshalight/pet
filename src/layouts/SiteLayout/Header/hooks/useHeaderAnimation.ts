@@ -1,4 +1,6 @@
+import { useContext } from "react";
 import type { RefObject } from "react";
+import { InitialLoadingContext } from "../../../../features/resourceLoading/InitialLoadingContext";
 import { gsap, useGSAP } from "../../../../lib/animation";
 import brandStyles from "../HeaderBrand.module.scss";
 import introductionStyles from "../HeaderIntroduction.module.scss";
@@ -28,6 +30,81 @@ export function useHeaderAnimation({
   descriptionReference,
   isHeaderExpanded,
 }: HeaderAnimationOptions) {
+  const isLoading = useContext(InitialLoadingContext);
+
+  useGSAP(
+    () => {
+      const header = headerReference.current;
+      const navigation = navigationReference.current;
+      const brandText = brandTextReference.current;
+      const title = titleReference.current;
+
+      if (isLoading || !header || !navigation || !brandText) {
+        return;
+      }
+
+      const mediaQueries = gsap.matchMedia();
+
+      mediaQueries.add("(prefers-reduced-motion: no-preference)", () => {
+        const entrance = gsap.timeline();
+
+        entrance.from(
+          navigation.querySelectorAll("a"),
+          {
+            opacity: 0,
+            y: 16,
+            duration: 0.8,
+            stagger: 0.08,
+            ease: "power3.out",
+          },
+          0.2,
+        );
+
+        if (!isHeaderExpanded) {
+          entrance.from(brandText, { opacity: 0, y: 16, duration: 0.9, ease: "power3.out" }, 0);
+          return;
+        }
+
+        if (!title) {
+          return;
+        }
+
+        const words = gsap.utils.toArray<HTMLElement>(`.${introductionStyles.siteHeaderWord}`, title);
+
+        words.forEach((word, wordIndex) => {
+          entrance.fromTo(
+            word.querySelectorAll(`.${introductionStyles.siteHeaderLetterReveal}`),
+            { yPercent: 120, rotation: 6 },
+            {
+              yPercent: 0,
+              rotation: 0,
+              duration: 1.2,
+              ease: "power4.out",
+              stagger: {
+                amount: 0.35,
+                from: wordIndex === 0 ? "start" : "end",
+              },
+            },
+            0.12 + wordIndex * 0.16,
+          );
+        });
+
+        entrance.from(
+          header.querySelectorAll(`.${introductionStyles.siteHeaderDescriptionContent}`),
+          { opacity: 0, y: 16, duration: 0.9, ease: "power3.out" },
+          0.4,
+        );
+      });
+
+      return () => mediaQueries.revert();
+    },
+    {
+      scope: headerReference,
+      dependencies: [isLoading, isHeaderExpanded],
+      revertOnUpdate: true,
+    },
+  );
+
   useGSAP(
     () => {
       const header = headerReference.current;
@@ -36,44 +113,15 @@ export function useHeaderAnimation({
       const brandText = brandTextReference.current;
       const title = titleReference.current;
       const description = descriptionReference.current;
-      if (!isHeaderExpanded || !header || !container || !navigation || !brandText || !title || !description) return;
+      if (isLoading || !isHeaderExpanded || !header || !container || !navigation || !brandText || !title || !description) {
+        return;
+      }
 
       const mediaQueries = gsap.matchMedia();
       mediaQueries.add(
         headerAnimationMediaQuery,
         () => {
-          const select = gsap.utils.selector(header);
           const words = gsap.utils.toArray<HTMLElement>(`.${introductionStyles.siteHeaderWord}`, title);
-          const entrance = gsap.timeline();
-
-          words.forEach((word, wordIndex) => {
-            entrance.fromTo(
-              gsap.utils.selector(word)(`.${introductionStyles.siteHeaderLetterReveal}`),
-              { yPercent: 120, rotation: 6 },
-              {
-                yPercent: 0,
-                rotation: 0,
-                duration: 1.2,
-                ease: "power4.out",
-                stagger: {
-                  amount: 0.35,
-                  from: wordIndex === 0 ? "start" : "end",
-                },
-              },
-              0.12 + wordIndex * 0.16,
-            );
-          });
-
-          entrance.from(
-            select(`.${introductionStyles.siteHeaderDescriptionContent}`),
-            {
-              opacity: 0,
-              y: 16,
-              duration: 0.9,
-              ease: "power3.out",
-            },
-            0.4,
-          );
 
           // Keep the grid stable; only transforms and opacity follow the scroll.
           const transition = gsap.timeline({
@@ -137,7 +185,7 @@ export function useHeaderAnimation({
     },
     {
       scope: headerReference,
-      dependencies: [isHeaderExpanded],
+      dependencies: [isLoading, isHeaderExpanded],
       revertOnUpdate: true,
     },
   );

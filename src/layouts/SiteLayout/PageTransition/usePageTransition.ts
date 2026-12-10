@@ -1,16 +1,45 @@
-import { useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
 import type { RefObject } from "react";
 import { useLocation, useViewTransitionState } from "react-router";
-import { ScrollSmoother, useGSAP } from "../../../lib/animation";
+import { InitialLoadingContext } from "../../../features/resourceLoading/InitialLoadingContext";
+import { gsap, ScrollSmoother, useGSAP } from "../../../lib/animation";
 
 const scrollKeys = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
 
 export function usePageTransition(mainContentReference: RefObject<HTMLElement | null>) {
   const location = useLocation();
+  const isLoading = useContext(InitialLoadingContext);
   // Router-managed root snapshots include the fixed header and support animated
   // Back/Forward; React's element transitions can skip synchronous popstate updates.
   const isTransitioning = useViewTransitionState(location.pathname);
   const previousPathnameReference = useRef(location.pathname);
+
+  useGSAP(
+    () => {
+      const mainContent = mainContentReference.current;
+
+      if (isLoading || !mainContent) {
+        return;
+      }
+
+      const mediaQueries = gsap.matchMedia();
+
+      mediaQueries.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(mainContent, {
+          opacity: 0,
+          duration: 1.1,
+          ease: "power2.out",
+        });
+      });
+
+      return () => mediaQueries.revert();
+    },
+    {
+      scope: mainContentReference,
+      dependencies: [isLoading],
+      revertOnUpdate: true,
+    },
+  );
 
   useGSAP(
     () => {

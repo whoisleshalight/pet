@@ -1,4 +1,4 @@
-@use "../../styles/variables" as *;
+﻿@use "../../styles/variables" as *;
 
 .scrollLocked {
   overflow: hidden;
@@ -6,69 +6,30 @@
 
 .preloader {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 1000;
-  touch-action: none;
-}
-
-.shade {
-  position: absolute;
-  inset: 0;
-  background: rgba($colorInk, 1);
-  opacity: 1;
-  transition: opacity 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
-
-  :global(html[data-loaded]) & {
-    opacity: 0;
-  }
-}
-
-.panel {
-  position: absolute;
-  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   color: $colorInk;
-  background: $colorPaper;
-  clip-path: inset(0% 0% 0% 0%);
-  transition: clip-path 0.8s cubic-bezier(0.83, 0, 0.17, 1);
-
-  :global(html[data-loaded]) & {
-    clip-path: inset(0% 0% 100% 0%);
-  }
+  touch-action: none;
 }
 
 .meter {
   width: max-content;
   max-width: calc(100% - 40px);
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-
-  :global(html[data-loaded]) & {
-    opacity: 0;
-    transform: translateY(-24px);
-  }
 }
 
 .counter {
   display: flex;
-  justify-content: center;
   align-items: baseline;
+  justify-content: center;
   gap: 0.1em;
   font-size: 32px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .shade,
-  .panel,
-  .meter {
-    transition: none;
-  }
 }
