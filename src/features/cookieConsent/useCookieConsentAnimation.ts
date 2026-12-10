@@ -1,199 +1,255 @@
-import { useRef } from 'react'
-import type { RefObject } from 'react'
-import { gsap, useGSAP } from '../../lib/animation'
+import { useRef } from "react";
+import type { RefObject } from "react";
+import { gsap, useGSAP } from "../../lib/animation";
 
-export type CookieConsentView = 'bar' | 'preferences' | 'closed'
-
-interface PanelBounds {
-  left: number
-  top: number
-  width: number
-  height: number
-  radii: number[]
-}
+export type CookieConsentView = "bar" | "preferences" | "closed";
 
 interface ConsentAnimationController {
-  transitionTo: (view: CookieConsentView) => void
+  transitionTo: (view: CookieConsentView) => void;
 }
 
-function measurePanel(element: HTMLElement): PanelBounds {
-  const computedStyle = getComputedStyle(element)
-  const maximumRadius = Math.min(element.offsetHeight / 2, element.offsetWidth / 2)
-
-  return {
-    left: element.offsetLeft,
-    top: element.offsetTop,
-    width: element.offsetWidth,
-    height: element.offsetHeight,
-    radii: [
-      computedStyle.borderTopLeftRadius,
-      computedStyle.borderTopRightRadius,
-      computedStyle.borderBottomRightRadius,
-      computedStyle.borderBottomLeftRadius,
-    ].map((radius) => Math.min(parseFloat(radius), maximumRadius)),
-  }
+interface ContentTransition {
+  toView: "bar" | "preferences";
+  timeline: gsap.core.Timeline;
 }
 
-export function useCookieConsentAnimation(
-  rootReference: RefObject<HTMLDivElement | null>,
-  view: CookieConsentView,
-  isReady: boolean,
-) {
-  const controllerReference = useRef<ConsentAnimationController | null>(null)
+export function useCookieConsentAnimation(rootReference: RefObject<HTMLDivElement | null>, view: CookieConsentView, isReady: boolean) {
+  const controllerReference = useRef<ConsentAnimationController | null>(null);
 
-  useGSAP((_context, contextSafe) => {
-    const root = rootReference.current
+  useGSAP(
+    (_context, contextSafe) => {
+      const container = rootReference.current;
 
-    if (!root || !isReady || !contextSafe) {
-      return
-    }
-
-    const skin = root.querySelector<HTMLElement>('[data-consent-skin]')
-    const bar = root.querySelector<HTMLElement>('[data-consent-bar]')
-    const panel = root.querySelector<HTMLElement>('[data-consent-panel]')
-
-    if (!skin || !bar || !panel) {
-      return
-    }
-
-    const motion = { content: 0, shape: 0, offset: 0 }
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    let barBounds = measurePanel(bar)
-    let panelBounds = measurePanel(panel)
-    let currentView: CookieConsentView = 'closed'
-    let isVisible = false
-    const barExitEase = gsap.parseEase('power2.in')
-    const panelEntranceEase = gsap.parseEase('power3.out')
-
-    function renderFrame() {
-      const left = gsap.utils.interpolate(barBounds.left, panelBounds.left, motion.shape)
-      const top = gsap.utils.interpolate(barBounds.top, panelBounds.top, motion.shape) + motion.offset
-      const width = gsap.utils.interpolate(barBounds.width, panelBounds.width, motion.shape)
-      const height = gsap.utils.interpolate(barBounds.height, panelBounds.height, motion.shape)
-      const radius = barBounds.radii.map((barRadius, index) => {
-        return `${gsap.utils.interpolate(barRadius, panelBounds.radii[index], motion.shape)}px`
-      }).join(' ')
-
-      if (!skin || !bar || !panel) {
-        return
+      if (!container || !isReady || !contextSafe) {
+        return;
       }
 
-      skin.style.transform = `translate(${left}px, ${top}px)`
-      skin.style.width = `${width}px`
-      skin.style.height = `${height}px`
-      skin.style.borderRadius = radius
+      const bar = container.querySelector<HTMLElement>("[data-consent-bar]");
+      const panel = container.querySelector<HTMLElement>("[data-consent-panel]");
 
-      const barExit = barExitEase(Math.min(1, motion.content / 0.3))
-      const panelEntrance = panelEntranceEase(Math.max(0, (motion.content - 0.3) / 0.7))
-      const barOffset = barBounds.height * barExit + motion.offset
-      const panelOffset = top + height * (1 - panelEntrance) - panelBounds.top
-
-      function positionContent(element: HTMLElement, bounds: PanelBounds, offset: number) {
-        const clipTop = Math.max(0, top - bounds.top - offset)
-        const clipRight = Math.max(0, bounds.left + bounds.width - left - width)
-        const clipBottom = Math.max(0, bounds.top + offset + bounds.height - top - height)
-        const clipLeft = Math.max(0, left - bounds.left)
-
-        element.style.transform = `translateY(${offset}px)`
-        element.style.clipPath = `inset(${clipTop}px ${clipRight}px ${clipBottom}px ${clipLeft}px round ${radius})`
+      if (!bar || !panel) {
+        return;
       }
 
-      positionContent(bar, barBounds, barOffset)
-      positionContent(panel, panelBounds, panelOffset)
-      bar.style.visibility = motion.content < 1 ? 'visible' : 'hidden'
-      panel.style.visibility = motion.content > 0 ? 'visible' : 'hidden'
-    }
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let currentView: CookieConsentView = "closed";
+      let transition: gsap.core.Timeline | null = null;
+      let contentTransition: ContentTransition | null = null;
 
-    const transitionTo = contextSafe((nextView: CookieConsentView) => {
-      gsap.killTweensOf(motion)
-      currentView = nextView
+      const updateContentLayout = (nextView: "bar" | "preferences") => {
+        container.dataset.consentView = nextView;
+        gsap.set(container, { clearProps: "width" });
+        gsap.set(bar, {
+          display: "flex",
+          clearProps: "opacity,transform,position,left,bottom,width",
+        });
+        gsap.set(panel, {
+          display: "none",
+          clearProps: "opacity,transform,position,left,bottom,width",
+        });
 
-      if (nextView === 'closed') {
-        if (!isVisible) {
-          return
+        if (nextView === "preferences") {
+          // Keep the banner's natural width when replacing it with the panel.
+          const bannerWidth = container.getBoundingClientRect().width;
+
+          gsap.set(container, { width: bannerWidth });
+          gsap.set(bar, { display: "none" });
+          gsap.set(panel, { display: "block" });
+        }
+      };
+
+      const finishContentTransition = contextSafe((nextView: "bar" | "preferences") => {
+        contentTransition = null;
+        gsap.set(container, { clearProps: "height,borderRadius" });
+        updateContentLayout(nextView);
+      });
+
+      const transitionTo = contextSafe((nextView: CookieConsentView) => {
+        if (contentTransition && nextView !== "closed") {
+          currentView = nextView;
+
+          if (nextView === contentTransition.toView) {
+            contentTransition.timeline.play();
+          } else {
+            contentTransition.timeline.reverse();
+          }
+
+          return;
         }
 
-        const bounds = motion.shape > 0.5 ? panelBounds : barBounds
+        const previousView = currentView;
+        const wasClosed = currentView === "closed";
+        const previousBounds = container.getBoundingClientRect();
+        const outgoingContent = previousView === "preferences" ? panel : bar;
+        // CSS caps pill radii at half the box size; animate from that visible value.
+        const previousRadius = Math.min(
+          parseFloat(getComputedStyle(container).borderTopLeftRadius),
+          previousBounds.width / 2,
+          previousBounds.height / 2,
+        );
 
-        gsap.to(motion, {
-          offset: root.offsetHeight - bounds.top + 40,
-          duration: reducedMotion.matches ? 0 : 0.5,
-          ease: 'back.in(1)',
-          onUpdate: renderFrame,
-          onComplete: () => {
-            root.style.visibility = 'hidden'
-            isVisible = false
+        transition?.kill();
+        contentTransition = null;
+        currentView = nextView;
+
+        if (nextView === "closed") {
+          const bottomOffset = parseFloat(getComputedStyle(container).bottom);
+
+          transition = gsap.timeline().to(container, {
+            yPercent: 100,
+            y: bottomOffset + 40,
+            autoAlpha: 0,
+            duration: reducedMotion.matches ? 0 : 0.4,
+            ease: "power2.in",
+          });
+          return;
+        }
+
+        const activeContent = nextView === "preferences" ? panel : bar;
+        gsap.set(container, {
+          clearProps: "height,borderRadius",
+        });
+        updateContentLayout(nextView);
+
+        if (reducedMotion.matches) {
+          gsap.set(container, { autoAlpha: 1, y: 0, yPercent: 0 });
+          return;
+        }
+
+        transition = gsap.timeline();
+
+        if (wasClosed) {
+          transition.fromTo(
+            container,
+            {
+              autoAlpha: 0,
+              y: 40,
+              yPercent: 100,
+            },
+            {
+              autoAlpha: 1,
+              y: 0,
+              yPercent: 0,
+              duration: 0.6,
+              ease: "power3.out",
+            },
+          );
+          return;
+        }
+
+        // Measure the new content in normal flow, then animate the shared container.
+        const nextBounds = container.getBoundingClientRect();
+        const nextRadius = Math.min(
+          parseFloat(getComputedStyle(container).borderTopLeftRadius),
+          nextBounds.width / 2,
+          nextBounds.height / 2,
+        );
+
+        if (previousView === "closed" || previousView === nextView) {
+          return;
+        }
+
+        gsap.set(outgoingContent, {
+          display: previousView === "bar" ? "flex" : "block",
+          position: "absolute",
+          left: 0,
+          bottom: 0,
+          width: "100%",
+        });
+        gsap.set(container, { autoAlpha: 1, y: 0, yPercent: 0 });
+        transition.eventCallback("onComplete", () => {
+          finishContentTransition(nextView);
+        });
+        transition.eventCallback("onReverseComplete", () => {
+          finishContentTransition(previousView);
+        });
+        contentTransition = {
+          toView: nextView,
+          timeline: transition,
+        };
+        transition.fromTo(
+          container,
+          {
+            height: previousBounds.height,
+            borderRadius: previousRadius,
           },
-        })
-        return
-      }
+          {
+            height: nextBounds.height,
+            borderRadius: nextRadius,
+            duration: 0.6,
+            ease: "power3.inOut",
+          },
+          0,
+        );
+        transition.fromTo(
+          outgoingContent,
+          {
+            opacity: 1,
+            y: 0,
+          },
+          {
+            opacity: 0,
+            y: 12,
+            duration: 0.2,
+            ease: "power2.in",
+          },
+          0,
+        );
+        transition.fromTo(
+          activeContent,
+          {
+            opacity: 0,
+            y: 12,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.35,
+            ease: "power3.out",
+          },
+          0.2,
+        );
+      });
 
-      const progress = nextView === 'preferences' ? 1 : 0
+      const settleTransition = contextSafe(() => {
+        transition?.kill();
+        contentTransition = null;
+        gsap.set(container, {
+          clearProps: "height,borderRadius",
+          autoAlpha: currentView === "closed" ? 0 : 1,
+          y: 0,
+          yPercent: 0,
+        });
+        gsap.set([bar, panel], { clearProps: "opacity,transform" });
 
-      if (!isVisible) {
-        motion.content = progress
-        motion.shape = progress
-        const bounds = nextView === 'preferences' ? panelBounds : barBounds
-        motion.offset = root.offsetHeight - bounds.top + 40
-        root.style.visibility = 'visible'
-        isVisible = true
-        renderFrame()
-      }
+        if (currentView !== "closed") {
+          updateContentLayout(currentView);
+        }
+      });
 
-      gsap.to(motion, {
-        content: progress,
-        duration: reducedMotion.matches ? 0 : 0.6,
-        ease: 'none',
-        onUpdate: renderFrame,
-      })
-      gsap.to(motion, {
-        shape: progress,
-        offset: 0,
-        duration: reducedMotion.matches ? 0 : 0.8,
-        ease: 'power3.inOut',
-        onUpdate: renderFrame,
-      })
-    })
+      window.addEventListener("resize", settleTransition);
+      reducedMotion.addEventListener("change", settleTransition);
+      controllerReference.current = { transitionTo };
 
-    function updateMeasurements() {
-      if (!bar || !panel) {
-        return
-      }
+      return () => {
+        transition?.kill();
+        window.removeEventListener("resize", settleTransition);
+        reducedMotion.removeEventListener("change", settleTransition);
+        controllerReference.current = null;
+        delete container.dataset.consentView;
 
-      barBounds = measurePanel(bar)
-      panelBounds = measurePanel(panel)
+        for (const element of [container, bar, panel]) {
+          element.removeAttribute("style");
+        }
+      };
+    },
+    { scope: rootReference, dependencies: [isReady] },
+  );
 
-      if (isVisible) {
-        renderFrame()
-      }
-    }
-
-    function handleMotionPreferenceChange() {
-      transitionTo(currentView)
-    }
-
-    const observer = new ResizeObserver(updateMeasurements)
-    observer.observe(bar)
-    observer.observe(panel)
-    window.addEventListener('resize', updateMeasurements)
-    reducedMotion.addEventListener('change', handleMotionPreferenceChange)
-    controllerReference.current = { transitionTo }
-
-    return () => {
-      gsap.killTweensOf(motion)
-      observer.disconnect()
-      window.removeEventListener('resize', updateMeasurements)
-      reducedMotion.removeEventListener('change', handleMotionPreferenceChange)
-      controllerReference.current = null
-      root.style.visibility = ''
-
-      for (const element of [skin, bar, panel]) {
-        element.removeAttribute('style')
-      }
-    }
-  }, { scope: rootReference, dependencies: [isReady] })
-
-  useGSAP(() => {
-    controllerReference.current?.transitionTo(view)
-  }, { scope: rootReference, dependencies: [view, isReady] })
+  useGSAP(
+    () => {
+      controllerReference.current?.transitionTo(view);
+    },
+    { scope: rootReference, dependencies: [view, isReady] },
+  );
 }

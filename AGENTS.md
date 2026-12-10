@@ -649,6 +649,17 @@ Create mixins only for genuinely repeated patterns.
 
 Avoid unnecessary mixins.
 
+## CSS Property Conventions
+
+Use familiar physical CSS properties for positioning, dimensions, and spacing.
+
+* Use `top`, `right`, `bottom`, and `left` for positioning.
+* Use `width`, `height`, `min-width`, `max-width`, `min-height`, and `max-height` for dimensions.
+* Use `margin`, `padding`, and their physical side properties, such as `margin-top` and `padding-left`, for spacing.
+* Do not introduce logical CSS properties such as `inset-inline-start`, `inset-block-end`, `inline-size`, `block-size`, `margin-inline`, or `padding-block` unless explicitly requested by the user.
+* Apply the same rule to logical border properties such as `border-inline-start` and `border-start-start-radius`; use physical equivalents instead.
+* Do not replace existing physical CSS properties with logical equivalents during refactoring.
+
 ## Responsive Styles
 
 * Use consistent breakpoints.
@@ -661,7 +672,6 @@ Avoid unnecessary mixins.
 * Use CSS Grid only when two-dimensional alignment or shared in-flow layers materially simplify the layout, such as a timeline with aligned tracks.
 * Do not use Grid for simple vertical stacks, two-column layouts, or centering a single element.
 * Preserve responsive proportions, content order, and animation behavior when replacing Grid with Flexbox.
-* Use logical CSS properties where beneficial.
 
 ## Global Styles
 
