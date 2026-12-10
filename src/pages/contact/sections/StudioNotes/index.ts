@@ -1,1 +1,1 @@
-export { StudioNotes } from './StudioNotes'
+export { StudioNotes } from "./StudioNotes";

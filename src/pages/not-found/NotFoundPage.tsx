@@ -1,5 +1,5 @@
-import { NotFoundHero } from './sections/NotFoundHero'
+import { NotFoundHero } from "../../features/notFound/NotFoundHero/index";
 
 export function NotFoundPage() {
-  return <NotFoundHero />
+  return <NotFoundHero />;
 }

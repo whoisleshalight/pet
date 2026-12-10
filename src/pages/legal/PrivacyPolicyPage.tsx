@@ -1,12 +1,7 @@
-import { DocumentTemplate } from '../../components/common/DocumentTemplate'
-import { CookieSettingsButton } from '../../features/cookieConsent/CookieSettingsButton'
-import { privacyPolicy } from './documents/privacyPolicy'
+import { DocumentTemplate } from "../../components/common/DocumentTemplate/index";
+import { CookieSettingsButton } from "../../features/cookieConsent/CookieSettingsButton";
+import { privacyPolicy } from "./documents/privacyPolicy";
 
 export function PrivacyPolicyPage() {
-  return (
-    <DocumentTemplate
-      document={privacyPolicy}
-      actions={<CookieSettingsButton />}
-    />
-  )
+  return <DocumentTemplate document={privacyPolicy} actions={<CookieSettingsButton />} />;
 }

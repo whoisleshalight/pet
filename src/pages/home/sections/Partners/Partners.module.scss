@@ -1,258 +1,256 @@
-@use '../../../../styles/variables' as *;
+@use "../../../../styles/variables" as *;
 
 .partners {
-	isolation: isolate;
-	padding-bottom: 0;
-	padding-top: 0;
+  isolation: isolate;
+  padding-bottom: 0;
+  padding-top: 0;
 }
 
 .sequence {
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 .introduction {
-	display: grid;
-	flex-direction: column;
-	align-items: center;
-	gap: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
 }
 
 .title {
-	max-inline-size: 100%;
-	font-size: clamp(64px, 11.12vw, 200px);
-	font-weight: 700;
-	line-height: 1;
-	letter-spacing: -0.05em;
-	text-align: center;
+  max-width: 100%;
+  font-size: clamp(64px, 11.12vw, 200px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-align: center;
 }
 
 .logoStage {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
 }
 
 .logoList {
-	--partner-columns: 4;
+  --partner-columns: 4;
 
-	display: flex;
-	flex-wrap: wrap;
-	margin: 0;
-	padding: 0;
-	list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .logoCell {
-	flex: 0 0 calc(100% / var(--partner-columns));
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-inline-size: 0;
-	block-size: 25svh;
+  flex: 0 0 calc(100% / var(--partner-columns));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 25svh;
 
-	// Optical sizing balances wordmarks and compact symbols at each breakpoint.
-	&[data-partner='rounded-wordmark'] {
-		--logo-size: 50%;
-		--logo-mobile-size: 70%;
-	}
+  // Optical sizing balances wordmarks and compact symbols at each breakpoint.
+  &[data-partner="rounded-wordmark"] {
+    --logo-size: 50%;
+    --logo-mobile-size: 70%;
+  }
 
-	&[data-partner='foundation'] {
-		--logo-size: 65%;
-		--logo-mobile-size: 75%;
-	}
+  &[data-partner="foundation"] {
+    --logo-size: 65%;
+    --logo-mobile-size: 75%;
+  }
 
-	&[data-partner='loop-wordmark'] {
-		--logo-size: 50%;
-		--logo-mobile-size: 65%;
-	}
+  &[data-partner="loop-wordmark"] {
+    --logo-size: 50%;
+    --logo-mobile-size: 65%;
+  }
 
-	&[data-partner='circular-mark'],
-	&[data-partner='interlocking-mark'] {
-		--logo-size: 35%;
-		--logo-mobile-size: 45%;
-	}
+  &[data-partner="circular-mark"],
+  &[data-partner="interlocking-mark"] {
+    --logo-size: 35%;
+    --logo-mobile-size: 45%;
+  }
 
-	&[data-partner='spiral-mark'],
-	&[data-partner='petal-mark'] {
-		--logo-size: 35%;
-		--logo-mobile-size: 50%;
-	}
+  &[data-partner="spiral-mark"],
+  &[data-partner="petal-mark"] {
+    --logo-size: 35%;
+    --logo-mobile-size: 50%;
+  }
 
-	&[data-partner='handwritten-wordmark'] {
-		--logo-size: 45%;
-		--logo-mobile-size: 65%;
-	}
+  &[data-partner="handwritten-wordmark"] {
+    --logo-size: 45%;
+    --logo-mobile-size: 65%;
+  }
 
-	&[data-partner='ipsum-wordmark'] {
-		--logo-size: 45%;
-		--logo-mobile-size: 70%;
-	}
+  &[data-partner="ipsum-wordmark"] {
+    --logo-size: 45%;
+    --logo-mobile-size: 70%;
+  }
 
-	&[data-partner='striped-wordmark'] {
-		--logo-size: 40%;
-		--logo-mobile-size: 65%;
-	}
+  &[data-partner="striped-wordmark"] {
+    --logo-size: 40%;
+    --logo-mobile-size: 65%;
+  }
 
-	&[data-partner='rainbow-wordmark'] {
-		--logo-size: 40%;
-		--logo-mobile-size: 55%;
-	}
+  &[data-partner="rainbow-wordmark"] {
+    --logo-size: 40%;
+    --logo-mobile-size: 55%;
+  }
 
-	&[data-partner='ribbon-mark'] {
-		--logo-size: 32%;
-		--logo-mobile-size: 40%;
-	}
+  &[data-partner="ribbon-mark"] {
+    --logo-size: 32%;
+    --logo-mobile-size: 40%;
+  }
 }
 
 .logoViewport {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	inline-size: 100%;
-	max-inline-size: 320px;
-	block-size: 100%;
-	overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 320px;
+  height: 100%;
+  overflow: hidden;
 }
 
 .logo {
-	display: block;
-	inline-size: var(--logo-size);
-	block-size: var(--logo-size);
-	object-fit: contain;
+  display: block;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: contain;
 }
 
 .logoFrame {
-	display: flex;
-	align-items: center;
-	justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .imageFrame {
-	position: relative;
-	z-index: 2;
-	block-size: 100svh;
-	margin: 40px 0 0;
-	overflow: hidden;
-	background: #fff;
+  position: relative;
+  z-index: 2;
+  height: 100svh;
+  margin: 40px 0 0;
+  overflow: hidden;
+  background: #fff;
 }
 
 .teamImage {
-	display: block;
-	inline-size: 100%;
-	block-size: 100%;
-	object-fit: cover;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
-	.sequence {
-		// Both layers stay in normal flow; the logo stage defines the scroll distance.
-		display: grid;
-		grid-template-areas: 'stage';
-		gap: 0;
-	}
+  .sequence {
+    // Both layers stay in normal flow; the logo stage defines the scroll distance.
+    display: grid;
+    grid-template-areas: "stage";
+    gap: 0;
+  }
 
-	.introduction {
-		grid-area: stage;
-		align-self: start;
-		gap: 0;
-		block-size: 100vh;
-	}
+  .introduction {
+    grid-area: stage;
+    align-self: start;
+    gap: 0;
+    height: 100vh;
+  }
 
-	.logoStage {
-		position: relative;
-		z-index: 1;
-		grid-area: stage;
-		align-self: start;
-		min-block-size: 100vh;
-		margin-block-start: calc(80px + 66vh);
-	}
+  .logoStage {
+    position: relative;
+    z-index: 1;
+    grid-area: stage;
+    align-self: start;
+    min-height: 100vh;
+    margin-top: calc(80px + 66vh);
+  }
 
-	.logoCell {
-		block-size: 25vh;
-	}
+  .logoCell {
+    height: 25vh;
+  }
 
-	.imageFrame {
-		block-size: 90vh;
-		border-radius: 40px;
-		margin-block-start: 0;
-	}
+  .imageFrame {
+    height: 90vh;
+    border-radius: 40px;
+    margin-top: 0;
+  }
 
-	.teamImage {
-		block-size: calc(100% + 300px);
-	}
+  .teamImage {
+    height: calc(100% + 300px);
+  }
 }
 
 @media (min-width: 1200px) and (hover: hover) and (pointer: fine) {
-	.logoCell {
-		filter: grayscale(1);
-		transition: filter 300ms ease;
-	}
+  .logoCell {
+    filter: grayscale(1);
+    transition: filter 300ms ease;
+  }
 
-	.logoCell:hover {
-		filter: grayscale(0);
-	}
+  .logoCell:hover {
+    filter: grayscale(0);
+  }
 }
 
 @media (min-width: 1800px) {
-	.title {
-		font-size: 200px;
-	}
+  .title {
+    font-size: 200px;
+  }
 }
 
 @media (min-width: 1200px) and (max-width: 1799px) {
-	.title {
-		font-size: 160px;
-	}
+  .title {
+    font-size: 160px;
+  }
 }
 
 @media (min-width: 661px) and (max-width: 1199px) {
-	.title {
-		font-size: 80px;
-		letter-spacing: -0.04em;
-	}
+  .title {
+    font-size: 80px;
+    letter-spacing: -0.04em;
+  }
 
-	.logoList {
-		--partner-columns: 3;
-	}
+  .logoList {
+    --partner-columns: 3;
+  }
 
-	.logoCell {
-		block-size: 20svh;
-	}
+  .logoCell {
+    height: 20svh;
+  }
 
-	.imageFrame {
-		block-size: 80svh;
-	}
+  .imageFrame {
+    height: 80svh;
+  }
 }
 
 @media (max-width: $mobileBreakpoint) {
-	.title {
-		font-size: clamp(32px,
-				calc((100vw - 2 * var(--container-padding-inline)) * 0.23),
-				64px);
-		letter-spacing: -0.04em;
-	}
+  .title {
+    font-size: clamp(32px, calc((100vw - 2 * var(--container-padding-inline)) * 0.23), 64px);
+    letter-spacing: -0.04em;
+  }
 
-	.sequence {
-		gap: 0;
-	}
+  .sequence {
+    gap: 0;
+  }
 
-	.logoList {
-		--partner-columns: 2;
-	}
+  .logoList {
+    --partner-columns: 2;
+  }
 
-	.logoCell {
-		block-size: 20svh;
-	}
+  .logoCell {
+    height: 20svh;
+  }
 
-	.logo {
-		inline-size: var(--logo-mobile-size);
-		block-size: var(--logo-mobile-size);
-	}
+  .logo {
+    width: var(--logo-mobile-size);
+    height: var(--logo-mobile-size);
+  }
 
-	.imageFrame {
-		block-size: 60svh;
-	}
+  .imageFrame {
+    height: 60svh;
+  }
 }

@@ -1,10 +1,10 @@
-@use '../../../../styles/variables' as *;
+@use "../../../../styles/variables" as *;
 
 .letsTalk {
   --section-padding-block: 0px;
   --action-unit: max(12px, 1.111111vw);
 
-  padding-block-start: clamp(120px, 11.12vw, 200px);
+  padding-top: clamp(120px, 11.12vw, 200px);
 }
 
 .container {
@@ -18,12 +18,14 @@
 
 .content {
   flex: 0 1 75%;
-  min-inline-size: 0;
-  margin-inline: auto;
+  min-width: 0;
+  margin-left: auto;
+
+  margin-right: auto;
 }
 
 .title {
-  margin-block-end: clamp(40px, 4.45vw, 72px);
+  margin-bottom: clamp(40px, 4.45vw, 72px);
   font-size: clamp(80px, 9.73vw, 168px);
   font-weight: 700;
   line-height: 0.95;
@@ -35,7 +37,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: clamp(40px, 4.45vw, 72px);
-  min-inline-size: 0;
+  min-width: 0;
   font-size: clamp(16px, 1.12vw, 18px);
   font-weight: 500;
   line-height: 1.6;
@@ -46,18 +48,18 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 20px 6px;
-  inline-size: 100%;
-  min-inline-size: 0;
+  width: 100%;
+  min-width: 0;
 }
 
 .textInput,
 .messageInput {
-  min-inline-size: 0;
-  max-inline-size: 100%;
+  min-width: 0;
+  max-width: 100%;
   border-radius: 0;
   outline: none;
   padding: 18px;
-  min-block-size: 68px;
+  min-height: 68px;
   color: $colorInk;
   background: #f7f7f7;
   font-family: inherit;
@@ -88,13 +90,13 @@
 
 .textInput {
   flex: 0 1 440px;
-  inline-size: 440px;
+  width: 440px;
 }
 
 .messageInput {
   flex: 0 0 100%;
-  inline-size: 100%;
-  min-block-size: 240px;
+  width: 100%;
+  min-height: 240px;
   resize: vertical;
 }
 
@@ -104,11 +106,11 @@
 }
 
 .budgetInput {
-  inline-size: 240px;
+  width: 240px;
 }
 
 .timeframeInput {
-  inline-size: 480px;
+  width: 480px;
 }
 
 .closing {
@@ -133,8 +135,10 @@
   align-items: center;
   justify-content: center;
   gap: calc(0.625 * var(--action-unit));
-  min-block-size: calc(3.25 * var(--action-unit));
-  padding-inline: calc(1.75 * var(--action-unit));
+  min-height: calc(3.25 * var(--action-unit));
+  padding-left: calc(1.75 * var(--action-unit));
+
+  padding-right: calc(1.75 * var(--action-unit));
   border: 1px solid transparent;
   border-radius: 999px;
   color: $colorPaper;
@@ -143,13 +147,24 @@
   font-weight: 500;
   line-height: 1;
   opacity: 1;
-  cursor: default;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+.previewNotice {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .submitArrow {
   flex-shrink: 0;
-  inline-size: var(--action-unit);
-  block-size: var(--action-unit);
+  width: var(--action-unit);
+  height: var(--action-unit);
 }
 
 @media (max-width: 1199px) {
@@ -159,7 +174,7 @@
 
   .content {
     flex: none;
-    inline-size: 100%;
+    width: 100%;
   }
 
   .sentence {
@@ -179,7 +194,7 @@
   }
 
   .letsTalk {
-    padding-block-start: 64px;
+    padding-top: 64px;
   }
 
   .title {
@@ -191,11 +206,11 @@
   .budgetInput,
   .timeframeInput {
     flex: 0 1 100%;
-    inline-size: 100%;
+    width: 100%;
   }
 
   .submitButton {
-    inline-size: 100%;
+    width: 100%;
   }
 }
 

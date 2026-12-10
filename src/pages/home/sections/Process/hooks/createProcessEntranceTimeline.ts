@@ -1,18 +1,16 @@
-import { gsap } from '../../../../../lib/animation'
+import { gsap } from "../../../../../lib/animation";
 
 interface ProcessEntranceTimelineOptions {
-  trigger: HTMLElement
+  trigger: HTMLElement;
 }
 
-export function createProcessEntranceTimeline(
-  options: ProcessEntranceTimelineOptions,
-): gsap.core.Timeline {
+export function createProcessEntranceTimeline(options: ProcessEntranceTimelineOptions): gsap.core.Timeline {
   return gsap.timeline({
     scrollTrigger: {
       ...options,
-      start: 'bottom bottom',
-      end: 'center top',
-      toggleActions: 'play reverse play reverse',
+      start: "bottom bottom",
+      end: "center top",
+      toggleActions: "play reverse play reverse",
     },
-  })
+  });
 }

@@ -1,22 +1,18 @@
-import { Link } from 'react-router'
-import { routePaths } from '../../../../../../app/router/routePaths'
-import { Image } from '../../../../../../components/ui/Image'
-import type { StudioNote } from '../../studioNoteItems'
-import newsImageStyles from '../../../../../../features/news/NewsImage.module.scss'
-import styles from './StudioNoteCard.module.scss'
+import { Link } from "react-router";
+import { routePaths } from "../../../../../../app/router/routePaths";
+import { Image } from "../../../../../../components/ui/Image/index";
+import type { StudioNote } from "../../studioNoteItems";
+import newsImageStyles from "../../../../../../features/news/NewsImage.module.scss";
+import styles from "./StudioNoteCard.module.scss";
 
 interface StudioNoteCardProps {
-  note: StudioNote
+  note: StudioNote;
 }
 
 export function StudioNoteCard({ note }: StudioNoteCardProps) {
   return (
     <article className={styles.note}>
-      <Link
-        className={styles.noteLink}
-        to={`${routePaths.news}/${note.id}`}
-        viewTransition
-      >
+      <Link viewTransition className={styles.noteLink} to={`${routePaths.news}/${note.id}`}>
         <div className={styles.imageFrame} data-cursor-label="Read">
           <Image
             fill
@@ -42,5 +38,5 @@ export function StudioNoteCard({ note }: StudioNoteCardProps) {
         </div>
       </Link>
     </article>
-  )
+  );
 }

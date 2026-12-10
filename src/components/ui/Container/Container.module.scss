@@ -1,7 +1,8 @@
 .container {
-	--container-padding-inline: 80px;
+  --container-padding-inline: 80px;
 
-	inline-size: 100%;
-	min-inline-size: 0;
-	padding-inline: var(--container-padding-inline);
+  width: 100%;
+  min-width: 0;
+  padding-left: var(--container-padding-inline);
+  padding-right: var(--container-padding-inline);
 }

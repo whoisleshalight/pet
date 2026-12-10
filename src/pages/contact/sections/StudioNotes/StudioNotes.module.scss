@@ -1,4 +1,4 @@
-@use '../../../../styles/variables' as *;
+@use "../../../../styles/variables" as *;
 
 .studioNotes {
   --section-padding-block: clamp(64px, 6.945vw, 100px);
@@ -15,8 +15,10 @@
 
 .content {
   flex: 0 1 calc(100% * 2 / 3);
-  min-inline-size: 0;
-  margin-inline: auto;
+  min-width: 0;
+  margin-left: auto;
+
+  margin-right: auto;
 }
 
 .headingRow {
@@ -25,7 +27,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin-block-end: clamp(40px, 4.45vw, 72px);
+  margin-bottom: clamp(40px, 4.45vw, 72px);
 }
 
 .title {

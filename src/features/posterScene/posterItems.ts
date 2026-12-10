@@ -1,12 +1,12 @@
-import blueFabric from './assets/blue-fabric.webp'
-import chairStudy from './assets/chair-study.webp'
-import modernEssentials from './assets/modern-essentials.webp'
-import noirCoat from './assets/noir-coat.webp'
-import paperTakesFlight from './assets/paper-takes-flight.webp'
-import redLadder from './assets/red-ladder.webp'
-import redObjects from './assets/red-objects.webp'
-import signalLights from './assets/signal-lights.webp'
-import upwardArchitecture from './assets/upward-architecture.webp'
+import blueFabric from "./assets/blue-fabric.webp";
+import chairStudy from "./assets/chair-study.webp";
+import modernEssentials from "./assets/modern-essentials.webp";
+import noirCoat from "./assets/noir-coat.webp";
+import paperTakesFlight from "./assets/paper-takes-flight.webp";
+import redLadder from "./assets/red-ladder.webp";
+import redObjects from "./assets/red-objects.webp";
+import signalLights from "./assets/signal-lights.webp";
+import upwardArchitecture from "./assets/upward-architecture.webp";
 
 export const posterSources = [
   modernEssentials,
@@ -18,26 +18,26 @@ export const posterSources = [
   paperTakesFlight,
   upwardArchitecture,
   redLadder,
-]
+];
 
 interface PosterFallbackItem {
-  id: string
-  source: string
-  horizontalPosition: number
-  verticalPosition: number
-  width: number
-  rotation: number
-  tilt?: number
-  turn?: number
-  blur?: number
-  hasPrism?: boolean
-  isOuter?: boolean
+  id: string;
+  source: string;
+  horizontalPosition: number;
+  verticalPosition: number;
+  width: number;
+  rotation: number;
+  tilt?: number;
+  turn?: number;
+  blur?: number;
+  hasPrism?: boolean;
+  isOuter?: boolean;
 }
 
 // A settled frame of the poster composition. Positions never depend on scroll.
 export const posterFallbackItems: PosterFallbackItem[] = [
   {
-    id: 'upper-architecture',
+    id: "upper-architecture",
     source: upwardArchitecture,
     horizontalPosition: 42,
     verticalPosition: 16,
@@ -47,7 +47,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     turn: -14,
   },
   {
-    id: 'upper-red-objects',
+    id: "upper-red-objects",
     source: redObjects,
     horizontalPosition: 57.5,
     verticalPosition: 26,
@@ -57,7 +57,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     hasPrism: true,
   },
   {
-    id: 'upper-blue-fabric',
+    id: "upper-blue-fabric",
     source: blueFabric,
     horizontalPosition: 66.8,
     verticalPosition: 27.5,
@@ -67,7 +67,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     tilt: 12,
   },
   {
-    id: 'left-signal',
+    id: "left-signal",
     source: signalLights,
     horizontalPosition: 28.3,
     verticalPosition: 45.5,
@@ -77,7 +77,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     tilt: -12,
   },
   {
-    id: 'left-paper-flight',
+    id: "left-paper-flight",
     source: paperTakesFlight,
     horizontalPosition: 40.4,
     verticalPosition: 38.5,
@@ -88,7 +88,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     hasPrism: true,
   },
   {
-    id: 'right-paper-flight',
+    id: "right-paper-flight",
     source: paperTakesFlight,
     horizontalPosition: 61.3,
     verticalPosition: 47,
@@ -99,7 +99,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     hasPrism: true,
   },
   {
-    id: 'right-modern-essentials',
+    id: "right-modern-essentials",
     source: modernEssentials,
     horizontalPosition: 75.2,
     verticalPosition: 50.5,
@@ -109,7 +109,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     turn: -12,
   },
   {
-    id: 'lower-modern-essentials',
+    id: "lower-modern-essentials",
     source: modernEssentials,
     horizontalPosition: 34,
     verticalPosition: 62,
@@ -119,7 +119,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     hasPrism: true,
   },
   {
-    id: 'lower-red-ladder',
+    id: "lower-red-ladder",
     source: redLadder,
     horizontalPosition: 67,
     verticalPosition: 63.5,
@@ -129,7 +129,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     tilt: -12,
   },
   {
-    id: 'lower-noir-coat',
+    id: "lower-noir-coat",
     source: noirCoat,
     horizontalPosition: 55.2,
     verticalPosition: 74,
@@ -141,7 +141,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     hasPrism: true,
   },
   {
-    id: 'lower-red-objects',
+    id: "lower-red-objects",
     source: redObjects,
     horizontalPosition: 31.7,
     verticalPosition: 82,
@@ -151,7 +151,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     turn: 14,
   },
   {
-    id: 'bottom-paper-flight',
+    id: "bottom-paper-flight",
     source: paperTakesFlight,
     horizontalPosition: 43,
     verticalPosition: 89.5,
@@ -160,7 +160,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     tilt: 36,
   },
   {
-    id: 'bottom-chair',
+    id: "bottom-chair",
     source: chairStudy,
     horizontalPosition: 63.7,
     verticalPosition: 87.5,
@@ -170,7 +170,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     turn: 22,
   },
   {
-    id: 'outer-top-flight',
+    id: "outer-top-flight",
     source: paperTakesFlight,
     horizontalPosition: 50.5,
     verticalPosition: -5,
@@ -181,7 +181,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     isOuter: true,
   },
   {
-    id: 'outer-left-ladder',
+    id: "outer-left-ladder",
     source: redLadder,
     horizontalPosition: 0.5,
     verticalPosition: 13,
@@ -193,7 +193,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     isOuter: true,
   },
   {
-    id: 'outer-right-flight',
+    id: "outer-right-flight",
     source: paperTakesFlight,
     horizontalPosition: 97.5,
     verticalPosition: 21,
@@ -205,7 +205,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     isOuter: true,
   },
   {
-    id: 'outer-bottom-chair',
+    id: "outer-bottom-chair",
     source: chairStudy,
     horizontalPosition: 80.7,
     verticalPosition: 96,
@@ -217,7 +217,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     isOuter: true,
   },
   {
-    id: 'outer-bottom-fabric',
+    id: "outer-bottom-fabric",
     source: blueFabric,
     horizontalPosition: 47,
     verticalPosition: 112,
@@ -228,7 +228,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     isOuter: true,
   },
   {
-    id: 'outer-left-architecture',
+    id: "outer-left-architecture",
     source: upwardArchitecture,
     horizontalPosition: -3,
     verticalPosition: 100,
@@ -239,7 +239,7 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     isOuter: true,
   },
   {
-    id: 'outer-top-coat',
+    id: "outer-top-coat",
     source: noirCoat,
     horizontalPosition: 72,
     verticalPosition: -11,
@@ -249,4 +249,4 @@ export const posterFallbackItems: PosterFallbackItem[] = [
     hasPrism: true,
     isOuter: true,
   },
-]
+];

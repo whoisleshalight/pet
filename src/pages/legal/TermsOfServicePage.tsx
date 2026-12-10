@@ -1,6 +1,6 @@
-import { DocumentTemplate } from '../../components/common/DocumentTemplate'
-import { termsOfService } from './documents/termsOfService'
+import { DocumentTemplate } from "../../components/common/DocumentTemplate/index";
+import { termsOfService } from "./documents/termsOfService";
 
 export function TermsOfServicePage() {
-  return <DocumentTemplate document={termsOfService} />
+  return <DocumentTemplate document={termsOfService} />;
 }

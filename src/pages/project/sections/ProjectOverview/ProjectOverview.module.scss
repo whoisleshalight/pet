@@ -1,0 +1,64 @@
+@use "../../../../styles/variables" as *;
+
+.overview {
+  padding-top: clamp(120px, 11.12vw, 200px);
+}
+
+.container {
+  --container-padding-inline: clamp(20px, 5.556vw, 120px);
+
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 4.45vw, 72px);
+}
+
+.introduction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.category {
+  color: #767676;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.title {
+  font-size: clamp(48px, 9.73vw, 168px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  max-width: 60ch;
+  color: #555;
+  font-size: clamp(16px, 1.12vw, 18px);
+  line-height: 1.65;
+}
+
+.imageFrame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+@media (max-width: $mobileBreakpoint) {
+  .overview {
+    padding-top: 64px;
+  }
+}

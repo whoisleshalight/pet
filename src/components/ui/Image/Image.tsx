@@ -1,18 +1,18 @@
-import { useCallback, useContext, useState } from 'react'
-import type { ComponentPropsWithRef } from 'react'
-import { DeferredResourcesContext } from '../../../app/preloader/DeferredResourcesContext'
-import styles from './Image.module.scss'
+import { useCallback, useState } from "react";
+import type { ComponentPropsWithRef } from "react";
+import styles from "./Image.module.scss";
 
-interface ImageProps extends Omit<ComponentPropsWithRef<'img'>, 'loading'> {
-  frameClassName?: string
-  fill?: boolean
-  priority?: boolean
+interface ImageProps extends ComponentPropsWithRef<"img"> {
+  frameClassName?: string;
+  fill?: boolean;
+  priority?: boolean;
 }
 
 export function Image({
   frameClassName,
   fill = false,
   priority = false,
+  loading = priority ? "eager" : "lazy",
   className,
   src,
   srcSet,
@@ -21,68 +21,65 @@ export function Image({
   onError,
   width,
   height,
-  decoding = 'async',
+  decoding = "async",
   ...imageProps
 }: ImageProps) {
-  const canLoadDeferredResources = useContext(DeferredResourcesContext)
-  const shouldLoad = priority || canLoadDeferredResources
-  const sourceKey = `${src ?? ''}|${srcSet ?? ''}`
+  const sourceKey = `${src ?? ""}|${srcSet ?? ""}`;
   const [settledImage, setSettledImage] = useState<{
-    sourceKey: string
-    status: 'loaded' | 'error'
-  } | null>(null)
-  const status = settledImage?.sourceKey === sourceKey
-    ? settledImage.status
-    : 'loading'
+    sourceKey: string;
+    status: "loaded" | "error";
+  } | null>(null);
+  const status = settledImage?.sourceKey === sourceKey ? settledImage.status : "loading";
 
-  const handleImageReference = useCallback((image: HTMLImageElement | null) => {
-    if (typeof ref === 'function') {
-      ref(image)
-    } else if (ref) {
-      ref.current = image
-    }
+  const handleImageReference = useCallback(
+    (image: HTMLImageElement | null) => {
+      if (typeof ref === "function") {
+        ref(image);
+      } else if (ref) {
+        ref.current = image;
+      }
 
-    // Cached images can finish before React attaches the load listener.
-    if (image?.complete && image.currentSrc) {
-      setSettledImage({
-        sourceKey,
-        status: image.naturalWidth > 0 ? 'loaded' : 'error',
-      })
-    }
-  }, [ref, sourceKey])
+      // Cached images can finish before React attaches the load listener.
+      if (image?.complete && image.currentSrc) {
+        setSettledImage({
+          sourceKey,
+          status: image.naturalWidth > 0 ? "loaded" : "error",
+        });
+      }
+    },
+    [ref, sourceKey],
+  );
 
   return (
     <span
-      className={`${styles.frame}${fill ? ` ${styles.fill}` : ''}${frameClassName ? ` ${frameClassName}` : ''}`}
+      className={`${styles.frame}${fill ? ` ${styles.fill}` : ""}${frameClassName ? ` ${frameClassName}` : ""}`}
       data-image-state={status}
-      aria-busy={status === 'loading'}
+      aria-busy={status === "loading"}
     >
       <img
         {...imageProps}
         ref={handleImageReference}
-        className={`${styles.image}${className ? ` ${className}` : ''}`}
+        className={`${styles.image}${className ? ` ${className}` : ""}`}
         data-image-state={status}
-        src={shouldLoad ? src : undefined}
-        srcSet={shouldLoad ? srcSet : undefined}
-        loading="eager"
+        src={src}
+        srcSet={srcSet}
+        loading={loading}
         decoding={decoding}
         width={width}
         height={height}
         onLoad={(event) => {
-          setSettledImage({ sourceKey, status: 'loaded' })
-          onLoad?.(event)
+          setSettledImage({ sourceKey, status: "loaded" });
+          onLoad?.(event);
         }}
         onError={(event) => {
-          setSettledImage({ sourceKey, status: 'error' })
-          onError?.(event)
+          setSettledImage({ sourceKey, status: "error" });
+          onError?.(event);
         }}
       />
       <span className={styles.loader} aria-hidden="true">
         <span className={styles.spinner} />
       </span>
-      {status === 'error' && (
-        <span className={styles.errorMessage}>Image unavailable</span>
-      )}
+      {status === "error" && <span className={styles.errorMessage}>Image unavailable</span>}
     </span>
-  )
+  );
 }

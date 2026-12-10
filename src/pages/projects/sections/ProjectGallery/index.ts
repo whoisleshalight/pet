@@ -1,1 +1,1 @@
-export { ProjectGallery } from './ProjectGallery'
+export { ProjectGallery } from "./ProjectGallery";

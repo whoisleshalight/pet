@@ -1,12 +1,12 @@
-@use '../../../styles/variables' as *;
+@use "../../../styles/variables" as *;
 
 .section {
-	--section-padding-block: 100px;
+  --section-padding-block: 100px;
 
-	inline-size: 100%;
-	min-inline-size: 0;
-	color: $colorInk;
-	background: $colorPaper;
-	padding-top: var(--section-padding-block);
-	padding-bottom: var(--section-padding-block);
+  width: 100%;
+  min-width: 0;
+  color: $colorInk;
+  background: $colorPaper;
+  padding-top: var(--section-padding-block);
+  padding-bottom: var(--section-padding-block);
 }

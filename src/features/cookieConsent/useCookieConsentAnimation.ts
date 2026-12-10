@@ -65,6 +65,10 @@ export function useCookieConsentAnimation(rootReference: RefObject<HTMLDivElemen
       });
 
       const transitionTo = contextSafe((nextView: CookieConsentView) => {
+        if (nextView === currentView) {
+          return;
+        }
+
         if (contentTransition && nextView !== "closed") {
           currentView = nextView;
 

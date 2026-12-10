@@ -1,28 +1,24 @@
-import { useId, useRef } from 'react'
-import { Container } from '../../../../components/ui/Container'
-import { Image } from '../../../../components/ui/Image'
-import { Section } from '../../../../components/ui/Section'
-import { usePartnersAnimation } from './hooks/usePartnersAnimation'
-import { usePartnersTitleAnimation } from './hooks/usePartnersTitleAnimation'
-import { partners } from './partnerData'
-import teamImage from './assets/partners-team-1920.webp'
-import teamImageSmall from './assets/partners-team-960.webp'
-import styles from './Partners.module.scss'
+import { useId, useRef } from "react";
+import { Container } from "../../../../components/ui/Container/index";
+import { Image } from "../../../../components/ui/Image/index";
+import { Section } from "../../../../components/ui/Section/index";
+import { usePartnersAnimation } from "./hooks/usePartnersAnimation";
+import { usePartnersTitleAnimation } from "./hooks/usePartnersTitleAnimation";
+import { partners } from "./partnerData";
+import teamImage from "./assets/partners-team-1920.webp";
+import teamImageSmall from "./assets/partners-team-960.webp";
+import styles from "./Partners.module.scss";
 
 export function Partners() {
-  const headingId = useId()
-  const sectionReference = useRef<HTMLElement>(null)
-  const titleReference = useRef<HTMLHeadingElement>(null)
+  const headingId = useId();
+  const sectionReference = useRef<HTMLElement>(null);
+  const titleReference = useRef<HTMLHeadingElement>(null);
 
-  usePartnersTitleAnimation(titleReference)
-  usePartnersAnimation(sectionReference)
+  usePartnersTitleAnimation(titleReference);
+  usePartnersAnimation(sectionReference);
 
   return (
-    <Section
-      ref={sectionReference}
-      className={styles.partners}
-      aria-labelledby={headingId}
-    >
+    <Section ref={sectionReference} className={styles.partners} aria-labelledby={headingId}>
       <Container>
         <div className={styles.sequence}>
           <div className={styles.introduction}>
@@ -35,11 +31,7 @@ export function Partners() {
             <ul className={styles.logoList} aria-label="Our partners">
               {partners.map((partner) => {
                 return (
-                  <li
-                    key={partner.id}
-                    className={styles.logoCell}
-                    data-partner={partner.id}
-                  >
+                  <li key={partner.id} className={styles.logoCell} data-partner={partner.id}>
                     <div className={styles.logoViewport}>
                       <Image
                         fill
@@ -51,7 +43,7 @@ export function Partners() {
                       />
                     </div>
                   </li>
-                )
+                );
               })}
             </ul>
           </div>
@@ -72,5 +64,5 @@ export function Partners() {
         </figure>
       </Container>
     </Section>
-  )
+  );
 }

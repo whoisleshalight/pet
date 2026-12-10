@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.history/
+.checkpoints/
+AGENTS.md
+src/features/posterScene/reference/

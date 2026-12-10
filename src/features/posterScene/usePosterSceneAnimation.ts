@@ -1,235 +1,230 @@
-import type { RefObject } from 'react'
-import { gsap, useGSAP } from '../../lib/animation'
-import { createPosterSceneRenderer } from './createPosterSceneRenderer'
-import type { PosterSceneRenderer } from './createPosterSceneRenderer'
-import { posterSources } from './posterItems'
-import type { PosterSceneDirection, PosterScenePlayback } from './posterScenePlayback'
+import type { RefObject } from "react";
+import { gsap, useGSAP } from "../../lib/animation";
+import { createPosterSceneRenderer } from "./createPosterSceneRenderer";
+import type { PosterSceneRenderer } from "./createPosterSceneRenderer";
+import { posterSources } from "./posterItems";
+import type { PosterSceneDirection, PosterScenePlayback } from "./posterScenePlayback";
 
 export function usePosterSceneAnimation(
   canvasReference: RefObject<HTMLCanvasElement | null>,
   isPageReady: boolean,
   playbackReference: RefObject<PosterScenePlayback | null>,
-  direction: PosterSceneDirection = 'outward',
+  direction: PosterSceneDirection = "outward",
 ) {
-  useGSAP(() => {
-    const canvas = canvasReference.current
+  useGSAP(
+    () => {
+      const canvas = canvasReference.current;
 
-    if (!canvas) {
-      return
-    }
+      if (!canvas) {
+        return;
+      }
 
-    const mediaQueries = gsap.matchMedia()
+      const mediaQueries = gsap.matchMedia();
 
-    mediaQueries.add(
-      '(prefers-reduced-motion: no-preference) and (forced-colors: none)',
-      () => {
-        canvas.setAttribute('data-pending', '')
+      mediaQueries.add("(prefers-reduced-motion: no-preference) and (forced-colors: none)", () => {
+        canvas.setAttribute("data-pending", "");
 
         if (!isPageReady) {
-          return () => canvas.removeAttribute('data-pending')
+          return () => canvas.removeAttribute("data-pending");
         }
 
-        const abortController = new AbortController()
-        let renderer: PosterSceneRenderer | null = null
-        let isInitializing = false
-        let elapsed = 0
-        let isTicking = false
-        const scene = canvas.closest<HTMLElement>('[data-poster-scene]')
-        let isPlaybackRequested = !scene || Number(gsap.getProperty(scene, 'opacity')) > 0
-        let hasPendingResize = true
-        let shouldSkipFirstDelta = false
-        const bounds = canvas.getBoundingClientRect()
-        let isInViewport = bounds.top < window.innerHeight && bounds.bottom > 0
+        const abortController = new AbortController();
+        let renderer: PosterSceneRenderer | null = null;
+        let isInitializing = false;
+        let elapsed = 0;
+        let isTicking = false;
+        const scene = canvas.closest<HTMLElement>("[data-poster-scene]");
+        let isPlaybackRequested = !scene || Number(gsap.getProperty(scene, "opacity")) > 0;
+        let hasPendingResize = true;
+        let shouldSkipFirstDelta = false;
+        const bounds = canvas.getBoundingClientRect();
+        let isInViewport = bounds.top < window.innerHeight && bounds.bottom > 0;
 
         const resizeRenderer = () => {
-          const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches
-          const pixelRatio = Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.5 : 2)
-          renderer?.resize(canvas.clientWidth, canvas.clientHeight, pixelRatio)
-          hasPendingResize = false
-        }
+          const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+          const pixelRatio = Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.5 : 2);
+          renderer?.resize(canvas.clientWidth, canvas.clientHeight, pixelRatio);
+          hasPendingResize = false;
+        };
 
         const renderFrame = (_time: number, deltaMilliseconds: number) => {
           if (!renderer || !isPlaybackRequested || !isInViewport || document.hidden) {
-            synchronizePlayback()
-            return
+            synchronizePlayback();
+            return;
           }
 
           if (shouldSkipFirstDelta) {
-            shouldSkipFirstDelta = false
-            return
+            shouldSkipFirstDelta = false;
+            return;
           }
 
-          elapsed += Math.min(deltaMilliseconds / 1000, 0.1)
-          renderer.render(elapsed)
-        }
+          elapsed += Math.min(deltaMilliseconds / 1000, 0.1);
+          renderer.render(elapsed);
+        };
 
         function stopTicker() {
-          gsap.ticker.remove(renderFrame)
-          isTicking = false
-          renderer?.setPointer(0, 0, false)
-          canvas?.setAttribute('data-playback', 'paused')
+          gsap.ticker.remove(renderFrame);
+          isTicking = false;
+          renderer?.setPointer(0, 0, false);
+          canvas?.setAttribute("data-playback", "paused");
         }
 
         function synchronizePlayback() {
           if (!renderer || !isPlaybackRequested || !isInViewport || document.hidden || abortController.signal.aborted) {
-            stopTicker()
-            return
+            stopTicker();
+            return;
           }
 
           if (isTicking) {
-            return
+            return;
           }
 
           if (hasPendingResize) {
-            resizeRenderer()
+            resizeRenderer();
           }
 
           // Draw the retained simulation state before opacity reveals the canvas.
-          renderer.render(elapsed)
-          shouldSkipFirstDelta = true
-          gsap.ticker.add(renderFrame)
-          isTicking = true
-          canvas?.setAttribute('data-playback', 'running')
+          renderer.render(elapsed);
+          shouldSkipFirstDelta = true;
+          gsap.ticker.add(renderFrame);
+          isTicking = true;
+          canvas?.setAttribute("data-playback", "running");
         }
 
         const playback: PosterScenePlayback = {
           pause() {
-            isPlaybackRequested = false
-            stopTicker()
+            isPlaybackRequested = false;
+            stopTicker();
           },
           resume() {
-            isPlaybackRequested = true
-            synchronizePlayback()
+            isPlaybackRequested = true;
+            synchronizePlayback();
           },
-        }
-        playbackReference.current = playback
+        };
+        playbackReference.current = playback;
 
         const viewportObserver = new IntersectionObserver((entries) => {
-          const entry = entries[0]
+          const entry = entries[0];
 
           if (!entry) {
-            return
+            return;
           }
 
-          isInViewport = entry.isIntersecting
-          synchronizePlayback()
-        })
-        viewportObserver.observe(canvas)
+          isInViewport = entry.isIntersecting;
+          synchronizePlayback();
+        });
+        viewportObserver.observe(canvas);
 
         const resizeObserver = new ResizeObserver(() => {
-          hasPendingResize = true
+          hasPendingResize = true;
 
           if (isTicking) {
-            resizeRenderer()
-            renderer?.render(elapsed)
+            resizeRenderer();
+            renderer?.render(elapsed);
           }
-        })
+        });
 
         const handlePointerMove = (event: PointerEvent) => {
           if (!isTicking) {
-            return
+            return;
           }
 
-          const bounds = canvas.getBoundingClientRect()
-          const x = event.clientX - bounds.left
-          const y = event.clientY - bounds.top
-          const isInside = x >= 0 && x <= bounds.width && y >= 0 && y <= bounds.height
-          const isActive = isInside && (event.pointerType === 'mouse' || event.buttons > 0)
-          renderer?.setPointer(x, y, isActive)
-        }
+          const bounds = canvas.getBoundingClientRect();
+          const x = event.clientX - bounds.left;
+          const y = event.clientY - bounds.top;
+          const isInside = x >= 0 && x <= bounds.width && y >= 0 && y <= bounds.height;
+          const isActive = isInside && (event.pointerType === "mouse" || event.buttons > 0);
+          renderer?.setPointer(x, y, isActive);
+        };
 
-        const deactivatePointer = () => renderer?.setPointer(0, 0, false)
+        const deactivatePointer = () => renderer?.setPointer(0, 0, false);
 
         const disposeRenderer = () => {
-          stopTicker()
-          resizeObserver.disconnect()
-          canvas.removeAttribute('data-ready')
-          canvas.removeAttribute('data-pending')
-          canvas.removeAttribute('data-playback')
-          renderer?.dispose()
-          renderer = null
-          hasPendingResize = true
-        }
+          stopTicker();
+          resizeObserver.disconnect();
+          canvas.removeAttribute("data-ready");
+          canvas.removeAttribute("data-pending");
+          canvas.removeAttribute("data-playback");
+          renderer?.dispose();
+          renderer = null;
+          hasPendingResize = true;
+        };
 
         const initializeRenderer = async () => {
           if (isInitializing || abortController.signal.aborted) {
-            return
+            return;
           }
 
-          isInitializing = true
+          isInitializing = true;
 
           try {
-            const createdRenderer = await createPosterSceneRenderer(
-              canvas,
-              posterSources,
-              abortController.signal,
-              direction,
-            )
+            const createdRenderer = await createPosterSceneRenderer(canvas, posterSources, abortController.signal, direction);
 
             if (abortController.signal.aborted) {
-              createdRenderer.dispose()
-              return
+              createdRenderer.dispose();
+              return;
             }
 
-            renderer = createdRenderer
-            elapsed = 0
-            hasPendingResize = true
-            canvas.setAttribute('data-ready', '')
-            canvas.removeAttribute('data-pending')
-            resizeObserver.observe(canvas)
-            synchronizePlayback()
+            renderer = createdRenderer;
+            elapsed = 0;
+            hasPendingResize = true;
+            canvas.setAttribute("data-ready", "");
+            canvas.removeAttribute("data-pending");
+            resizeObserver.observe(canvas);
+            synchronizePlayback();
           } catch (error) {
             if (!abortController.signal.aborted) {
-              disposeRenderer()
-              console.warn('The Hero poster scene could not start. Showing its static fallback.', error)
+              disposeRenderer();
+              console.warn("The Hero poster scene could not start. Showing its static fallback.", error);
             }
           } finally {
-            isInitializing = false
+            isInitializing = false;
           }
-        }
+        };
 
         const handleContextLost = (event: Event) => {
-          event.preventDefault()
-          disposeRenderer()
-        }
+          event.preventDefault();
+          disposeRenderer();
+        };
 
         const handleContextRestored = () => {
-          void initializeRenderer()
-        }
+          void initializeRenderer();
+        };
 
-        canvas.addEventListener('webglcontextlost', handleContextLost)
-        canvas.addEventListener('webglcontextrestored', handleContextRestored)
-        window.addEventListener('pointermove', handlePointerMove, { passive: true })
-        window.addEventListener('pointerdown', handlePointerMove, { passive: true })
-        window.addEventListener('pointerup', deactivatePointer, { passive: true })
-        window.addEventListener('pointercancel', deactivatePointer, { passive: true })
-        document.documentElement.addEventListener('pointerleave', deactivatePointer, { passive: true })
-        document.addEventListener('visibilitychange', synchronizePlayback)
-        void initializeRenderer()
+        canvas.addEventListener("webglcontextlost", handleContextLost);
+        canvas.addEventListener("webglcontextrestored", handleContextRestored);
+        window.addEventListener("pointermove", handlePointerMove, { passive: true });
+        window.addEventListener("pointerdown", handlePointerMove, { passive: true });
+        window.addEventListener("pointerup", deactivatePointer, { passive: true });
+        window.addEventListener("pointercancel", deactivatePointer, { passive: true });
+        document.documentElement.addEventListener("pointerleave", deactivatePointer, { passive: true });
+        document.addEventListener("visibilitychange", synchronizePlayback);
+        void initializeRenderer();
 
         return () => {
-          abortController.abort()
-          viewportObserver.disconnect()
+          abortController.abort();
+          viewportObserver.disconnect();
           if (playbackReference.current === playback) {
-            playbackReference.current = null
+            playbackReference.current = null;
           }
-          canvas.removeEventListener('webglcontextlost', handleContextLost)
-          canvas.removeEventListener('webglcontextrestored', handleContextRestored)
-          window.removeEventListener('pointermove', handlePointerMove)
-          window.removeEventListener('pointerdown', handlePointerMove)
-          window.removeEventListener('pointerup', deactivatePointer)
-          window.removeEventListener('pointercancel', deactivatePointer)
-          document.documentElement.removeEventListener('pointerleave', deactivatePointer)
-          document.removeEventListener('visibilitychange', synchronizePlayback)
-          disposeRenderer()
-        }
-      },
-    )
+          canvas.removeEventListener("webglcontextlost", handleContextLost);
+          canvas.removeEventListener("webglcontextrestored", handleContextRestored);
+          window.removeEventListener("pointermove", handlePointerMove);
+          window.removeEventListener("pointerdown", handlePointerMove);
+          window.removeEventListener("pointerup", deactivatePointer);
+          window.removeEventListener("pointercancel", deactivatePointer);
+          document.documentElement.removeEventListener("pointerleave", deactivatePointer);
+          document.removeEventListener("visibilitychange", synchronizePlayback);
+          disposeRenderer();
+        };
+      });
 
-    return () => mediaQueries.revert()
-  }, {
-    scope: canvasReference,
-    dependencies: [isPageReady, direction],
-    revertOnUpdate: true,
-  })
+      return () => mediaQueries.revert();
+    },
+    {
+      scope: canvasReference,
+      dependencies: [isPageReady, direction],
+      revertOnUpdate: true,
+    },
+  );
 }

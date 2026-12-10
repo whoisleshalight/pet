@@ -1,2 +1,2 @@
-export { DocumentTemplate } from './DocumentTemplate'
-export type { DocumentContent, DocumentSection } from './DocumentTemplate.types'
+export { DocumentTemplate } from "./DocumentTemplate";
+export type { DocumentContent, DocumentSection } from "./DocumentTemplate.types";

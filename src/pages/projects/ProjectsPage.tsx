@@ -1,5 +1,5 @@
-import { ProjectGallery } from './sections/ProjectGallery'
+import { ProjectGallery } from "./sections/ProjectGallery/index";
 
 export function ProjectsPage() {
-  return <ProjectGallery />
+  return <ProjectGallery />;
 }

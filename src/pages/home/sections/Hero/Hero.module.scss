@@ -1,62 +1,10 @@
-@use '../../../../styles/variables' as *;
-
 .hero {
-	--section-padding-block: 0px;
-	--hero-unit: max(12px, 1.111111vw);
-	--hero-background: #fff;
-	position: relative;
-	block-size: 100svh;
-	overflow: clip;
-	isolation: isolate;
-	background: var(--hero-background);
-}
+  --section-padding-block: 0px;
+  --hero-background: #fff;
 
-
-@media (max-width: $tabletBreakpoint) {
-	.hero {
-		--hero-unit: 16px;
-	}
-
-	.container {
-		--container-padding-inline: calc(2 * var(--hero-unit));
-
-		padding-block: calc(8.5 * var(--hero-unit)) calc(3 * var(--hero-unit));
-	}
-
-	.description {
-		--description-step: calc(12.5 * var(--hero-unit));
-	}
-}
-
-@media (max-width: 640px) and (max-aspect-ratio: 1) {
-	.container {
-		--container-padding-inline: var(--hero-unit);
-
-		padding-block: calc(6.5 * var(--hero-unit)) calc(2 * var(--hero-unit));
-	}
-
-	.description {
-		--description-step: calc(6.625 * var(--hero-unit));
-	}
-
-	.introduction {
-		max-inline-size: calc(14.75 * var(--hero-unit));
-	}
-
-	.instructions {
-		max-inline-size: calc(14.375 * var(--hero-unit));
-	}
-}
-
-@media (max-width: 389px) {
-	.hero {
-		--hero-unit: max(12px, 4.10256vw);
-	}
-}
-
-@media (forced-colors: active) {
-	.container {
-		color: CanvasText;
-		mix-blend-mode: normal;
-	}
+  position: relative;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--hero-background);
 }

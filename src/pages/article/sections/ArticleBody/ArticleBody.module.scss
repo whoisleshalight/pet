@@ -1,4 +1,4 @@
-@use '../../../../styles/variables' as *;
+@use "../../../../styles/variables" as *;
 
 .body {
   gap: var(--article-section-gap);
@@ -16,7 +16,7 @@
   flex: 0 1 52ch;
   flex-direction: column;
   gap: 32px;
-  min-inline-size: 0;
+  min-width: 0;
   color: #414141;
   font-size: clamp(16px, 1.12vw, 18px);
   font-weight: 500;
@@ -33,9 +33,11 @@
 }
 
 .quote {
-  inline-size: calc(100% * 5 / 6);
-  min-inline-size: 0;
-  margin-inline: auto;
+  width: calc(100% * 5 / 6);
+  min-width: 0;
+  margin-left: auto;
+
+  margin-right: auto;
   font-size: clamp(36px, 3.889vw, 72px);
   font-weight: 500;
   line-height: 1.2;
@@ -51,7 +53,7 @@
 
 @media (max-width: $tabletBreakpoint) {
   .quote {
-    inline-size: 100%;
+    width: 100%;
   }
 
   .sectionMarker {

@@ -1,1 +1,1 @@
-export { LocalClock } from './LocalClock'
+export { LocalClock } from "./LocalClock";

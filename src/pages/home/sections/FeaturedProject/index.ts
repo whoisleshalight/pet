@@ -1,1 +1,1 @@
-export { FeaturedProject } from './FeaturedProject'
+export { FeaturedProject } from "./FeaturedProject";

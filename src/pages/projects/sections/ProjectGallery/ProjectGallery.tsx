@@ -1,27 +1,23 @@
-import { useRef } from 'react'
-import { Link } from 'react-router'
-import { routePaths } from '../../../../app/router/routePaths'
-import { ArrowLink } from '../../../../components/ui/ArrowLink'
-import { Container } from '../../../../components/ui/Container'
-import { Image } from '../../../../components/ui/Image'
-import { Section } from '../../../../components/ui/Section'
-import { useProjectGalleryScroll } from './hooks/useProjectGalleryScroll'
-import { projectItems } from './projectItems'
-import styles from './ProjectGallery.module.scss'
+import { useRef } from "react";
+import { Link } from "react-router";
+import { routePaths } from "../../../../app/router/routePaths";
+import { ArrowLink } from "../../../../components/ui/ArrowLink/index";
+import { Container } from "../../../../components/ui/Container/index";
+import { Image } from "../../../../components/ui/Image/index";
+import { Section } from "../../../../components/ui/Section/index";
+import { useProjectGalleryScroll } from "./hooks/useProjectGalleryScroll";
+import { projectItems } from "../../../../features/projects/projectItems";
+import styles from "./ProjectGallery.module.scss";
 
 export function ProjectGallery() {
-  const sectionReference = useRef<HTMLElement>(null)
-  const viewportReference = useRef<HTMLDivElement>(null)
-  const trackReference = useRef<HTMLDivElement>(null)
+  const sectionReference = useRef<HTMLElement>(null);
+  const viewportReference = useRef<HTMLDivElement>(null);
+  const trackReference = useRef<HTMLDivElement>(null);
 
-  useProjectGalleryScroll(sectionReference, viewportReference, trackReference)
+  useProjectGalleryScroll(sectionReference, viewportReference, trackReference);
 
   return (
-    <Section
-      ref={sectionReference}
-      className={styles.projectGallery}
-      aria-labelledby="projects-title"
-    >
+    <Section ref={sectionReference} className={styles.projectGallery} aria-labelledby="projects-title">
       <div ref={viewportReference} className={styles.viewport}>
         <Container ref={trackReference} className={styles.track}>
           <div className={styles.introduction}>
@@ -30,22 +26,17 @@ export function ProjectGallery() {
               <span className={styles.titleLine}>Projects</span>
             </h1>
             <p className={styles.projectCount}>
-              <span className={styles.accessibleText}>Number of projects: </span>
-              ({projectItems.length})
+              <span className={styles.accessibleText}>Number of projects: </span>({projectItems.length})
             </p>
           </div>
 
           <div className={styles.projects}>
             {projectItems.map((project, projectIndex) => {
-              const projectPath = `${routePaths.projects}/${project.slug}`
-              const titleId = `project-${project.slug}`
+              const projectPath = `${routePaths.projects}/${project.slug}`;
+              const titleId = `project-${project.slug}`;
 
               return (
-                <article
-                  key={project.slug}
-                  className={styles.project}
-                  aria-labelledby={titleId}
-                >
+                <article key={project.slug} className={styles.project} aria-labelledby={titleId}>
                   <Link
                     viewTransition
                     className={styles.imageLink}
@@ -76,20 +67,16 @@ export function ProjectGallery() {
                       <p className={styles.description}>{project.description}</p>
                     </div>
 
-                    <ArrowLink
-                      className={styles.caseStudyLink}
-                      to={projectPath}
-                      aria-label={`${project.title} — Case Study`}
-                    >
+                    <ArrowLink className={styles.caseStudyLink} to={projectPath} aria-label={`${project.title} — Case Study`}>
                       Case Study
                     </ArrowLink>
                   </div>
                 </article>
-              )
+              );
             })}
           </div>
         </Container>
       </div>
     </Section>
-  )
+  );
 }

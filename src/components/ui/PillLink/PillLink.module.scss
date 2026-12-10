@@ -1,4 +1,4 @@
-@use '../../../styles/variables' as *;
+@use "../../../styles/variables" as *;
 
 .pillLink {
   --pill-link-unit: max(12px, 1.111111vw);
@@ -8,9 +8,11 @@
   align-items: center;
   justify-content: center;
   gap: calc(0.625 * var(--pill-link-unit));
-  min-block-size: calc(3.25 * var(--pill-link-unit));
-  max-inline-size: 100%;
-  padding-inline: calc(1.75 * var(--pill-link-unit));
+  min-height: calc(3.25 * var(--pill-link-unit));
+  max-width: 100%;
+  padding-left: calc(1.75 * var(--pill-link-unit));
+
+  padding-right: calc(1.75 * var(--pill-link-unit));
   border: 1px solid transparent;
   border-radius: 999px;
   color: $colorPaper;
@@ -34,8 +36,8 @@
 
 .arrow {
   flex-shrink: 0;
-  inline-size: var(--pill-link-unit);
-  block-size: var(--pill-link-unit);
+  width: var(--pill-link-unit);
+  height: var(--pill-link-unit);
 }
 
 @media (max-width: $tabletBreakpoint) {

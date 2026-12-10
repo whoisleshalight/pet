@@ -1,22 +1,19 @@
-import { Hero } from "./sections/Hero";
-import { FeaturedProject } from "./sections/FeaturedProject";
-import { Services } from "./sections/Services";
-import { Partners } from "./sections/Partners";
-import { Process } from "./sections/Process";
-// import { Faq } from './sections/Faq'
-import { Contact } from "./sections/Contact";
-import styles from "./HomePage.module.scss";
+import { Hero } from "./sections/Hero/index";
+import { FeaturedProject } from "./sections/FeaturedProject/index";
+import { Services } from "./sections/Services/index";
+import { Partners } from "./sections/Partners/index";
+import { Process } from "./sections/Process/index";
+import { Contact } from "./sections/Contact/index";
 
 export function HomePage() {
-    return (
-        <div className={styles.homePage}>
-            <Hero />
-            <FeaturedProject />
-            <Services />
-            <Process />
-            <Partners />
-            {/* <Faq /> */}
-            <Contact />
-        </div>
-    );
+  return (
+    <>
+      <Hero />
+      <FeaturedProject />
+      <Services />
+      <Process />
+      <Partners />
+      <Contact />
+    </>
+  );
 }

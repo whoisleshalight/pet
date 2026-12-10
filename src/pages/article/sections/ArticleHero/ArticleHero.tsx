@@ -1,14 +1,14 @@
-import { Container } from '../../../../components/ui/Container'
-import { Image } from '../../../../components/ui/Image'
-import type { NewsItem } from '../../../../features/news/newsItems'
-import newsImageStyles from '../../../../features/news/NewsImage.module.scss'
-import layoutStyles from '../../ArticlePage.module.scss'
-import styles from './ArticleHero.module.scss'
+import { Container } from "../../../../components/ui/Container/index";
+import { Image } from "../../../../components/ui/Image/index";
+import type { NewsItem } from "../../../../features/news/newsItems";
+import newsImageStyles from "../../../../features/news/NewsImage.module.scss";
+import layoutStyles from "../../ArticlePage.module.scss";
+import styles from "./ArticleHero.module.scss";
 
 interface ArticleHeroProps {
-  article: NewsItem
-  position: number
-  total: number
+  article: NewsItem;
+  position: number;
+  total: number;
 }
 
 export function ArticleHero({ article, position, total }: ArticleHeroProps) {
@@ -20,7 +20,9 @@ export function ArticleHero({ article, position, total }: ArticleHeroProps) {
             {article.dateLabel}
           </time>
 
-          <h1 id="article-title" className={styles.title}>{article.title}</h1>
+          <h1 id="article-title" className={styles.title}>
+            {article.title}
+          </h1>
           <p className={styles.description}>{article.description}</p>
 
           <Image
@@ -36,10 +38,10 @@ export function ArticleHero({ article, position, total }: ArticleHeroProps) {
           />
 
           <p className={styles.position} aria-label={`Article ${position} of ${total}`}>
-            {String(position).padStart(2, '0')} / {String(total).padStart(2, '0')}
+            {String(position).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </p>
         </div>
       </Container>
     </header>
-  )
+  );
 }

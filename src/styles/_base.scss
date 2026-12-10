@@ -1,87 +1,68 @@
-@use 'variables' as *;
-@use '_reset';
+@use "./variables" as *;
+@use "./reset";
 
 @font-face {
-	font-family: 'Inter Tight';
-	src: url('/fonts/inter-tight-variable.woff2') format('woff2');
-	font-weight: 100 900;
-	font-style: normal;
-	font-display: swap;
+  font-family: "Inter Tight";
+  src: url("/fonts/inter-tight-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-	font-family: 'Neue Montreal';
-	src: url('/fonts/neue-montreal-book.woff2') format('woff2');
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
+  font-family: "Neue Montreal";
+  src: url("/fonts/neue-montreal-book.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-	font-family: 'Neue Montreal';
-	src: url('/fonts/neue-montreal-medium.woff2') format('woff2');
-	font-weight: 500;
-	font-style: normal;
-	font-display: swap;
+  font-family: "Neue Montreal";
+  src: url("/fonts/neue-montreal-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-	font-family: 'Neue Montreal';
-	src: url('/fonts/neue-montreal-bold.woff2') format('woff2');
-	font-weight: 700;
-	font-style: normal;
-	font-display: swap;
+  font-family: "Neue Montreal";
+  src: url("/fonts/neue-montreal-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
-	font-family: 'Inter Display';
-	src: url('/fonts/inter-display-black.woff2') format('woff2');
-	font-weight: 900;
-	font-style: normal;
-	font-display: swap;
+  font-family: "Inter Display";
+  src: url("/fonts/inter-display-black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
 }
-
-
 
 html {
-	font-family: $fontFamily;
-	color: $colorInk;
-	background: $colorPaper;
-	font-synthesis: none;
-	text-rendering: optimizeLegibility;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-	scrollbar-width: none;
+  font-family: $fontFamily;
+  color: $colorInk;
+  background: $colorPaper;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: none;
 }
 
 ::selection {
-	color: $colorPaper;
-	background: $colorInk;
-}
-
-
-
-.textLink {
-	text-decoration: none;
-	background-image: linear-gradient(currentColor, currentColor);
-	background-repeat: no-repeat;
-	background-position: 0 100%;
-	background-size: 0 1px;
-	transition: background-size 400ms cubic-bezier(0.19, 1, 0.22, 1);
-}
-
-.textLink:hover,
-.textLink:focus-visible {
-	background-size: 100% 1px;
+  color: $colorPaper;
+  background: $colorInk;
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-	*,
-	*::before,
-	*::after {
-		scroll-behavior: auto !important;
-		transition-duration: 0.01ms !important;
-		animation: none !important;
-	}
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation: none;
+  }
 }

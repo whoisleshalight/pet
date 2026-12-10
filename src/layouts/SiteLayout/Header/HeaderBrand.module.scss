@@ -1,0 +1,77 @@
+@use "../../../styles/variables" as *;
+
+.siteHeaderBrand {
+  position: relative;
+  align-self: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.siteHeaderBrandText {
+  display: flex;
+  white-space: nowrap;
+}
+
+.siteHeaderBrandLetter {
+  display: block;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.siteHeaderBrandLetterContent {
+  display: block;
+}
+
+.siteHeaderBrandExpanded {
+  grid-area: title;
+  justify-self: start;
+  z-index: 1;
+}
+
+.siteHeaderBrandExpanded .siteHeaderBrandText {
+  visibility: hidden;
+}
+
+.brandAnimation {
+  display: block;
+}
+
+.focusLabel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+  white-space: nowrap;
+}
+
+.siteHeaderBrand:focus-visible .brandAnimation {
+  visibility: hidden;
+}
+
+.siteHeaderBrand:focus-visible .focusLabel {
+  display: block;
+}
+
+@media (max-width: $tabletBreakpoint) {
+  .siteHeaderBrandExpanded {
+    display: none;
+  }
+}
+
+@media (max-width: $mobileBreakpoint) {
+  .siteHeaderBrand {
+    font-size: clamp(12px, 4vw, 18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siteHeaderBrandExpanded {
+    display: none;
+  }
+}

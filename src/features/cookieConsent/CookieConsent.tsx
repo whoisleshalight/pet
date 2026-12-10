@@ -1,7 +1,7 @@
 import { useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, useLocation } from "react-router";
-import { DeferredResourcesContext } from "../../app/preloader/DeferredResourcesContext";
+import { Link } from "react-router";
+import { InitialLoadingContext } from "../resourceLoading/InitialLoadingContext";
 import { routePaths } from "../../app/router/routePaths";
 import { portfolio } from "../../config/portfolio";
 import { cookieSettingsEvent, readCookieConsent, saveCookieConsent } from "./cookieConsentStorage";
@@ -9,11 +9,13 @@ import { useCookieConsentAnimation } from "./useCookieConsentAnimation";
 import type { CookieConsentView } from "./useCookieConsentAnimation";
 import styles from "./CookieConsent.module.scss";
 
+const cookieBannerDelayMs = 4000;
+
 export function CookieConsent() {
-  const { pathname } = useLocation();
-  const isReady = useContext(DeferredResourcesContext);
+  const isLoading = useContext(InitialLoadingContext);
+  const isReady = !isLoading;
   const [choice, setChoice] = useState(readCookieConsent);
-  const [view, setView] = useState<CookieConsentView>(() => (choice ? "closed" : "bar"));
+  const [view, setView] = useState<CookieConsentView>("closed");
   const [analytics, setAnalytics] = useState(choice?.analytics ?? false);
   const [storageError, setStorageError] = useState("");
   const rootReference = useRef<HTMLDivElement>(null);
@@ -33,7 +35,6 @@ export function CookieConsent() {
 
   const closePreferences = useCallback(() => {
     setView(choice ? "closed" : "bar");
-    openerReference.current?.focus({ preventScroll: true });
   }, [choice]);
 
   function saveChoice(allowAnalytics: boolean) {
@@ -48,11 +49,19 @@ export function CookieConsent() {
     setAnalytics(savedChoice.analytics);
     setStorageError("");
     setView("closed");
-
-    if (openerReference.current && !rootReference.current?.contains(openerReference.current)) {
-      openerReference.current.focus({ preventScroll: true });
-    }
   }
+
+  useEffect(() => {
+    if (isLoading || choice || view !== "closed") {
+      return;
+    }
+
+    const bannerTimeout = window.setTimeout(() => {
+      setView("bar");
+    }, cookieBannerDelayMs);
+
+    return () => window.clearTimeout(bannerTimeout);
+  }, [isLoading, choice, view]);
 
   useEffect(() => {
     window.addEventListener(cookieSettingsEvent, openPreferences);
@@ -61,6 +70,13 @@ export function CookieConsent() {
 
   useEffect(() => {
     if (view !== "preferences") {
+      const opener = openerReference.current;
+
+      if (opener?.isConnected && (view === "bar" || !rootReference.current?.contains(opener))) {
+        opener.focus({ preventScroll: true });
+      }
+
+      openerReference.current = null;
       return;
     }
 
@@ -79,15 +95,8 @@ export function CookieConsent() {
 
   return createPortal(
     <div className={styles.overlay}>
-      <div ref={rootReference} className={styles.consent} inert={!isReady || view === "closed"} aria-hidden={!isReady || view === "closed"}>
-        <div
-          className={styles.bar}
-          data-consent-bar
-          role="group"
-          aria-label="Cookie consent"
-          aria-hidden={view !== "bar"}
-          inert={view !== "bar"}
-        >
+      <div ref={rootReference} className={styles.consent} inert={!isReady || view === "closed"}>
+        <div className={styles.bar} data-consent-bar role="group" aria-label="Cookie consent" inert={view !== "bar"}>
           <p className={styles.message}>Can we use analytics cookies?</p>
           <div className={styles.choice}>
             <button type="button" className={styles.textButton} onClick={openPreferences}>
@@ -115,7 +124,6 @@ export function CookieConsent() {
           role="dialog"
           aria-labelledby={titleIdentifier}
           aria-describedby={descriptionIdentifier}
-          aria-hidden={view !== "preferences"}
           inert={view !== "preferences"}
         >
           <div className={styles.scroll}>
@@ -198,10 +206,10 @@ export function CookieConsent() {
             </div>
 
             <div className={styles.policies}>
-              <Link className={styles.policyLink} to={routePaths.privacyPolicy} viewTransition={pathname !== routePaths.privacyPolicy}>
+              <Link viewTransition className={styles.policyLink} to={routePaths.privacyPolicy}>
                 Privacy Policy
               </Link>
-              <Link className={styles.policyLink} to={routePaths.termsOfService} viewTransition={pathname !== routePaths.termsOfService}>
+              <Link viewTransition className={styles.policyLink} to={routePaths.termsOfService}>
                 Terms of Service
               </Link>
             </div>

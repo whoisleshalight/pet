@@ -1,1 +1,1 @@
-export { Process } from './Process.tsx'
+export { Process } from "./Process.tsx";

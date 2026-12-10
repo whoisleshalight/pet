@@ -1,15 +1,15 @@
-import { Container } from '../../../../components/ui/Container'
-import { portfolio } from '../../../../config/portfolio'
-import type { NewsItem } from '../../../../features/news/newsItems'
-import layoutStyles from '../../ArticlePage.module.scss'
-import styles from './ArticleBody.module.scss'
+import { Container } from "../../../../components/ui/Container/index";
+import { portfolio } from "../../../../config/portfolio";
+import type { NewsItem } from "../../../../features/news/newsItems";
+import layoutStyles from "../../ArticlePage.module.scss";
+import styles from "./ArticleBody.module.scss";
 
 interface ArticleBodyProps {
-  article: NewsItem
+  article: NewsItem;
 }
 
 export function ArticleBody({ article }: ArticleBodyProps) {
-  const hasContinuation = Boolean(article.continuation?.length)
+  const hasContinuation = Boolean(article.continuation?.length);
 
   return (
     <section aria-label="Article content">
@@ -17,7 +17,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
         <div className={`${layoutStyles.column} ${styles.textRow}`}>
           <div className={styles.paragraphs}>
             {article.paragraphs.map((paragraph) => {
-              return <p key={paragraph}>{paragraph}</p>
+              return <p key={paragraph}>{paragraph}</p>;
             })}
             {!hasContinuation && (
               <p className={styles.author}>
@@ -25,7 +25,9 @@ export function ArticleBody({ article }: ArticleBodyProps) {
               </p>
             )}
           </div>
-          <span className={styles.sectionMarker} aria-hidden="true">/ A</span>
+          <span className={styles.sectionMarker} aria-hidden="true">
+            / A
+          </span>
         </div>
 
         {article.quote && (
@@ -38,16 +40,18 @@ export function ArticleBody({ article }: ArticleBodyProps) {
           <div className={`${layoutStyles.column} ${styles.textRow}`}>
             <div className={styles.paragraphs}>
               {article.continuation?.map((paragraph) => {
-                return <p key={paragraph}>{paragraph}</p>
+                return <p key={paragraph}>{paragraph}</p>;
               })}
               <p className={styles.author}>
                 {portfolio.firstName} {portfolio.lastName}
               </p>
             </div>
-            <span className={styles.sectionMarker} aria-hidden="true">/ B</span>
+            <span className={styles.sectionMarker} aria-hidden="true">
+              / B
+            </span>
           </div>
         )}
       </Container>
     </section>
-  )
+  );
 }

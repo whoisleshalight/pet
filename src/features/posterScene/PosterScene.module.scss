@@ -1,96 +1,96 @@
-@use '../../styles/variables' as *;
+@use "../../styles/variables" as *;
 
 .scene {
-	position: absolute;
-	inset: 0;
-	pointer-events: none;
-	user-select: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
 }
 
 .canvas {
-	position: absolute;
-	inset: 0;
-	display: block;
-	inline-size: 100%;
-	block-size: 100%;
-	visibility: hidden;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
 }
 
 .canvas[data-ready] {
-	visibility: visible;
+  visibility: visible;
 }
 
 .scene:has(.canvas:is([data-ready], [data-pending])) .poster {
-	visibility: hidden;
+  visibility: hidden;
 }
 
 .filterDefinitions {
-	position: absolute;
-	inline-size: 0;
-	block-size: 0;
-	overflow: hidden;
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
 .poster {
-	position: absolute;
-	inset-inline-start: var(--poster-x);
-	inset-block-start: var(--poster-y);
-	inline-size: var(--poster-width);
-	transform: translate(-50%, -50%);
-	filter: blur(var(--poster-blur));
+  position: absolute;
+  left: var(--poster-x);
+  top: var(--poster-y);
+  width: var(--poster-width);
+  transform: translate(-50%, -50%);
+  filter: blur(var(--poster-blur));
 }
 
 .reveal {
-	inline-size: 100%;
+  width: 100%;
 }
 
 .perspective {
-	position: relative;
-	transform: perspective(800px) rotateZ(var(--poster-rotation)) rotateY(var(--poster-turn)) rotateX(var(--poster-tilt));
+  position: relative;
+  transform: perspective(800px) rotateZ(var(--poster-rotation)) rotateY(var(--poster-turn)) rotateX(var(--poster-tilt));
 }
 
 .image {
-	display: block;
-	inline-size: 100%;
-	block-size: auto;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .perspective[data-prism] .image {
-	mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
 }
 
 .prismTrail {
-	position: absolute;
-	inset: 0;
-	display: block;
-	inline-size: 100%;
-	block-size: 100%;
-	filter: var(--poster-filter);
-	mask-image: linear-gradient(to bottom, transparent 10%, #000 65%, transparent 100%);
-	transform: translateY(8%) scaleY(1.12);
-	transform-origin: center top;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: var(--poster-filter);
+  mask-image: linear-gradient(to bottom, transparent 10%, #000 65%, transparent 100%);
+  transform: translateY(8%) scaleY(1.12);
+  transform-origin: center top;
 }
 
 @media (max-width: $tabletBreakpoint) {
-	.poster {
-		inset-inline-start: calc((var(--poster-x) - 50%) * 1.5 + 50%);
-		inline-size: calc(var(--poster-width) * 1.5);
-	}
+  .poster {
+    left: calc((var(--poster-x) - 50%) * 1.5 + 50%);
+    width: calc(var(--poster-width) * 1.5);
+  }
 }
 
 @media (max-width: $mobileBreakpoint) {
-	.poster {
-		inset-inline-start: calc((var(--poster-x) - 50%) * 2.3 + 50%);
-		inline-size: calc(var(--poster-width) * 2.3);
-	}
+  .poster {
+    left: calc((var(--poster-x) - 50%) * 2.3 + 50%);
+    width: calc(var(--poster-width) * 2.3);
+  }
 
-	.poster[data-outer] {
-		display: none;
-	}
+  .poster[data-outer] {
+    display: none;
+  }
 }
 
 @media (forced-colors: active) {
-	.scene {
-		display: none;
-	}
+  .scene {
+    display: none;
+  }
 }

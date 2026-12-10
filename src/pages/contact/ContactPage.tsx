@@ -1,6 +1,6 @@
-import { ContactDetails } from './sections/ContactDetails'
-import { LetsTalk } from './sections/LetsTalk'
-import { StudioNotes } from './sections/StudioNotes'
+import { ContactDetails } from "./sections/ContactDetails/index";
+import { LetsTalk } from "./sections/LetsTalk/index";
+import { StudioNotes } from "./sections/StudioNotes/index";
 
 export function ContactPage() {
   return (
@@ -9,5 +9,5 @@ export function ContactPage() {
       <ContactDetails />
       <StudioNotes />
     </>
-  )
+  );
 }

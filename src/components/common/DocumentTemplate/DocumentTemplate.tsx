@@ -1,36 +1,30 @@
-import { useId, useRef } from 'react'
-import type { ReactNode } from 'react'
-import { Container } from '../../ui/Container'
-import { useDocumentMetadataPin } from './hooks/useDocumentMetadataPin'
-import type { DocumentContent } from './DocumentTemplate.types'
-import styles from './DocumentTemplate.module.scss'
+import { useId, useRef } from "react";
+import type { ReactNode } from "react";
+import { Container } from "../../ui/Container/index";
+import { useDocumentMetadataPin } from "./hooks/useDocumentMetadataPin";
+import type { DocumentContent } from "./DocumentTemplate.types";
+import styles from "./DocumentTemplate.module.scss";
 
 interface DocumentTemplateProps {
-  document: DocumentContent
-  actions?: ReactNode
+  document: DocumentContent;
+  actions?: ReactNode;
 }
 
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
-  dateStyle: 'long',
-  timeZone: 'UTC',
-})
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
 
 export function DocumentTemplate({ document, actions }: DocumentTemplateProps) {
-  const titleIdentifier = useId()
-  const articleReference = useRef<HTMLElement>(null)
-  const metadataReference = useRef<HTMLDivElement>(null)
-  const formattedDate = dateFormatter.format(
-    new Date(`${document.lastUpdated}T00:00:00Z`),
-  )
+  const titleIdentifier = useId();
+  const articleReference = useRef<HTMLElement>(null);
+  const metadataReference = useRef<HTMLDivElement>(null);
+  const formattedDate = dateFormatter.format(new Date(`${document.lastUpdated}T00:00:00Z`));
 
-  useDocumentMetadataPin(articleReference, metadataReference)
+  useDocumentMetadataPin(articleReference, metadataReference);
 
   return (
-    <article
-      ref={articleReference}
-      className={styles.document}
-      aria-labelledby={titleIdentifier}
-    >
+    <article ref={articleReference} className={styles.document} aria-labelledby={titleIdentifier}>
       <Container className={styles.layout}>
         <aside className={styles.metadataColumn} aria-label="Document information">
           <div className={styles.metadataViewport}>
@@ -52,14 +46,10 @@ export function DocumentTemplate({ document, actions }: DocumentTemplateProps) {
 
           <div className={styles.body}>
             {document.sections.map((section) => {
-              const sectionIdentifier = `${titleIdentifier}-${section.id}`
+              const sectionIdentifier = `${titleIdentifier}-${section.id}`;
 
               return (
-                <section
-                  key={section.id}
-                  className={styles.contentSection}
-                  aria-labelledby={sectionIdentifier}
-                >
+                <section key={section.id} className={styles.contentSection} aria-labelledby={sectionIdentifier}>
                   <h2 id={sectionIdentifier} className={styles.sectionTitle}>
                     {section.title}
                   </h2>
@@ -69,7 +59,7 @@ export function DocumentTemplate({ document, actions }: DocumentTemplateProps) {
                       <p key={paragraph} className={styles.paragraph}>
                         {paragraph}
                       </p>
-                    )
+                    );
                   })}
 
                   {section.listItems && (
@@ -79,34 +69,29 @@ export function DocumentTemplate({ document, actions }: DocumentTemplateProps) {
                           <li key={item} className={styles.listItem}>
                             {item}
                           </li>
-                        )
+                        );
                       })}
                     </ul>
                   )}
                 </section>
-              )
+              );
             })}
 
-            <section
-              className={styles.contentSection}
-              aria-labelledby={`${titleIdentifier}-contact`}
-            >
+            <section className={styles.contentSection} aria-labelledby={`${titleIdentifier}-contact`}>
               <h2 id={`${titleIdentifier}-contact`} className={styles.sectionTitle}>
                 Contact
               </h2>
               <p className={styles.paragraph}>
-                For questions about this document, contact {document.contactName} at{' '}
-                <a
-                  className={styles.contactLink}
-                  href={`mailto:${document.contactEmail}`}
-                >
+                For questions about this document, contact {document.contactName} at{" "}
+                <a className={styles.contactLink} href={`mailto:${document.contactEmail}`}>
                   {document.contactEmail}
-                </a>.
+                </a>
+                .
               </p>
             </section>
           </div>
         </div>
       </Container>
     </article>
-  )
+  );
 }

@@ -1,40 +1,33 @@
-@use '../../../../styles/variables' as *;
+@use "../../../../styles/variables" as *;
 
 .services {
-  --section-padding-block: clamp(64px, 6.945vw, 100px);
+  --section-padding-block: clamp(64px, 6.945vw, 120px);
 }
 
 .layout {
   --container-padding-inline: clamp(20px, 5.556vw, 120px);
 
   display: flex;
+  align-items: flex-start;
+  gap: clamp(32px, 4.45vw, 64px);
 }
 
 .introductionColumn {
   // Keep the flex width outside the spacer that ScrollTrigger creates for the pin.
-  flex: 0 0 calc(100% * 5 / 12);
-  min-inline-size: 0;
+  flex: 1;
+  min-width: 0;
 }
 
 .introduction {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 40px;
-  inline-size: 100%;
-  min-inline-size: 0;
-  padding-inline-end: 20px;
-}
-
-.headingContainer {
-  flex: 1;
+  width: 100%;
+  min-width: 0;
 }
 
 .title {
-  font-size: 26px;
+  font-size: clamp(48px, 5.556vw, 96px);
   font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
 }
 
 .titleWord {
@@ -48,14 +41,6 @@
   display: inline-block;
 }
 
-.introductionCopy {
-  max-inline-size: 240px;
-  color: #757575;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.7;
-}
-
 .wordMask {
   display: inline-block;
   overflow: clip;
@@ -66,19 +51,12 @@
   display: inline-block;
 }
 
-.contactLink {
-  font-size: 26px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-}
-
 .serviceList {
-  flex: 1;
+  flex: 2;
   display: flex;
   flex-direction: column;
-  gap: 180px;
-  min-inline-size: 0;
+  gap: clamp(80px, 8.334vw, 144px);
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -87,20 +65,19 @@
 .service {
   display: flex;
   align-items: flex-start;
-  min-inline-size: 0;
+  min-width: 0;
 }
 
 .serviceIndex {
-  flex: 0 0 calc(100% / 7);
-  min-inline-size: 0;
+  flex: 0 0 clamp(64px, 6.667vw, 112px);
+  min-width: 0;
   overflow: clip;
-  padding-inline: 0 20px;
+  padding-right: 20px;
   color: #757575;
-  font-size: clamp(36px, 3.889vw, 72px);
+  font-size: clamp(32px, 3.334vw, 56px);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.03em;
-  text-align: end;
   white-space: nowrap;
 }
 
@@ -113,13 +90,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 56px;
-  min-inline-size: 0;
-  padding-inline-start: 20px;
+  gap: clamp(24px, 2.78vw, 48px);
+  min-width: 0;
 }
 
 .description {
-  font-size: clamp(36px, 3.889vw, 72px);
+  font-size: clamp(32px, 3.334vw, 56px);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -130,14 +106,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  max-inline-size: 640px;
+  max-width: 640px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .capability {
-  max-inline-size: 100%;
+  max-width: 100%;
   padding: 10px 20px;
   border-radius: 99px;
   background: #eee;
@@ -146,52 +122,10 @@
   line-height: 1.7;
 }
 
-@media (min-width: 1600px) {
-  .title,
-  .contactLink {
-    font-size: 28px;
-  }
-}
-
-@media (min-width: 1025px) and (min-height: 600px) {
-  .introduction {
-    block-size: calc(100svh - 2 * var(--section-padding-block));
-  }
-}
-
-@media (min-width: 1025px) and (max-width: 1199px) {
-  .introductionColumn {
-    flex-basis: calc(100% / 3);
-  }
-
-  .introduction {
-    padding-inline-end: 15px;
-  }
-
-  .title,
-  .contactLink {
-    font-size: 25px;
-  }
-
-  .serviceList {
-    gap: 160px;
-  }
-
-  .serviceIndex {
-    flex-basis: 25%;
-    padding-inline: 0;
-    text-align: center;
-  }
-
-  .serviceBody {
-    padding-inline: 0;
-  }
-}
-
 @media (min-width: 1025px) and (min-height: 600px) and (prefers-reduced-motion: reduce) {
-  .introduction {
+  .introductionColumn {
     position: sticky;
-    inset-block-start: var(--section-padding-block);
+    top: var(--section-padding-block);
   }
 }
 
@@ -199,37 +133,25 @@
   .layout {
     flex-direction: column;
     align-items: stretch;
-    gap: 64px;
-  }
-
-  .introduction {
-    gap: 24px;
-    padding: 0;
+    gap: clamp(40px, 6.25vw, 64px);
   }
 
   .introductionColumn {
     flex: none;
   }
 
-  .headingContainer {
-    flex: none;
-  }
-
-  .title,
-  .contactLink {
-    font-size: 24px;
+  .title {
+    font-size: clamp(48px, 7.813vw, 80px);
   }
 
   .serviceList {
     flex: none;
-    gap: 96px;
-    padding: 0;
+    gap: clamp(64px, 9.375vw, 96px);
   }
 
   .serviceIndex {
     flex: 0 0 80px;
-    padding: 0 20px 0 0;
-    text-align: start;
+    padding-right: 20px;
   }
 
   .serviceIndex,
@@ -238,8 +160,7 @@
   }
 
   .serviceBody {
-    gap: 40px;
-    padding: 0;
+    gap: 32px;
   }
 }
 
@@ -248,8 +169,12 @@
     --container-padding-inline: #{$pageMargin};
   }
 
+  .title {
+    font-size: clamp(48px, 12vw, 76px);
+  }
+
   .serviceList {
-    gap: 80px;
+    gap: 64px;
   }
 
   .service {
@@ -261,7 +186,6 @@
   .serviceIndex {
     flex: none;
     padding: 0;
-    text-align: start;
   }
 
   .serviceIndex,
@@ -271,7 +195,7 @@
 
   .serviceBody {
     flex: none;
-    gap: 32px;
+    gap: 24px;
   }
 
   .capabilities {
