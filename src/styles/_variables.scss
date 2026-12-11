@@ -1,5 +1,5 @@
-$colorPaper: #fff;
-$colorInk: #000;
+@forward "./colors";
+
 $pageMargin: 20px;
 $pageGutter: 20px;
 $fontFamily: "Neue Montreal", Arial, sans-serif;

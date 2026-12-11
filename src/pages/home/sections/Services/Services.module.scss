@@ -73,7 +73,7 @@
   min-width: 0;
   overflow: clip;
   padding-right: 20px;
-  color: #757575;
+  color: $colorTextMuted;
   font-size: clamp(32px, 3.334vw, 56px);
   font-weight: 700;
   line-height: 1.2;
@@ -116,7 +116,7 @@
   max-width: 100%;
   padding: 10px 20px;
   border-radius: 99px;
-  background: #eee;
+  background: $colorNeutralLight;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.7;

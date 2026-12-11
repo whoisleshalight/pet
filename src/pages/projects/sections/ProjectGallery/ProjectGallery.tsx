@@ -36,7 +36,7 @@ export function ProjectGallery() {
               const titleId = `project-${project.slug}`;
 
               return (
-                <article key={project.slug} className={styles.project} aria-labelledby={titleId}>
+                <article key={project.slug} className={styles.project} data-project-card aria-labelledby={titleId}>
                   <Link
                     viewTransition
                     className={styles.imageLink}
@@ -46,10 +46,11 @@ export function ProjectGallery() {
                   >
                     <Image
                       fill
+                      frameClassName={styles.projectMedia}
                       className={styles.projectImage}
                       src={project.image}
                       srcSet={`${project.image} 768w, ${project.imageLarge} 1536w`}
-                      sizes="(min-width: 1200px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) calc(100svh - 200px), min(760px, 100vw - 160px)"
+                      sizes="(min-width: 1200px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) 120svh, min(760px, 100vw - 160px)"
                       width={1536}
                       height={1536}
                       alt={project.imageAlt}
@@ -58,7 +59,7 @@ export function ProjectGallery() {
                     />
                   </Link>
 
-                  <div className={styles.projectDetails}>
+                  <div className={styles.projectDetails} data-project-details>
                     <div className={styles.projectText}>
                       <p className={styles.category}>{project.category}</p>
                       <h2 id={titleId} className={styles.projectTitle}>

@@ -42,7 +42,7 @@
   position: relative;
   aspect-ratio: 1856 / 2464;
   overflow: hidden;
-  background: #e3e0da;
+  background: $colorArticlePlaceholder;
 }
 
 .image {
@@ -80,7 +80,7 @@
 }
 
 .date {
-  color: #767676;
+  color: $colorTextSubtle;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.7;
@@ -92,7 +92,7 @@
   line-height: 1.15;
   letter-spacing: -0.04em;
   text-decoration: underline;
-  text-decoration-color: transparent;
+  text-decoration-color: $colorTransparent;
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
   transition: text-decoration-color 250ms ease;
@@ -100,7 +100,7 @@
 
 .description {
   max-width: 90%;
-  color: #555;
+  color: $colorTextSecondary;
   font-size: clamp(14px, 1.05vw, 16px);
   font-weight: 500;
   line-height: 1.65;

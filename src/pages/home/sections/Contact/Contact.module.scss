@@ -8,7 +8,7 @@
   min-height: calc(35 * var(--contact-unit));
   overflow: clip;
   isolation: isolate;
-  background: #fff;
+  background: $colorPaper;
 }
 
 .content {
@@ -37,7 +37,7 @@
 .title {
   width: min(calc(48.125 * var(--contact-unit)), 100%);
   margin: 0;
-  color: #fff;
+  color: $colorPaper;
   font-size: calc(6.25 * var(--contact-unit));
   font-weight: 500;
   line-height: 0.9;
@@ -76,7 +76,7 @@
 .description {
   width: min(calc(25.4375 * var(--contact-unit)), 100%);
   margin: 0;
-  color: #1d1d1f;
+  color: $colorCharcoal;
   font-size: var(--contact-unit);
   font-weight: 500;
   line-height: 1.1;
@@ -99,7 +99,7 @@
   padding-left: calc(1.75 * var(--contact-unit));
 
   padding-right: calc(1.75 * var(--contact-unit));
-  border: 1px solid transparent;
+  border: 1px solid $colorTransparent;
   border-radius: 999px;
   font-size: var(--contact-unit);
   font-weight: 500;
@@ -110,28 +110,28 @@
 }
 
 .actionLink:focus-visible {
-  outline: 2px solid #1d1d1f;
+  outline: 2px solid $colorCharcoal;
   outline-offset: 3px;
 }
 
 .primaryLink {
-  color: #fff;
-  background: #1d1d1f;
+  color: $colorPaper;
+  background: $colorCharcoal;
 }
 
 .primaryLink:hover {
-  background: #000;
+  background: $colorInk;
 }
 
 .secondaryLink {
-  border-color: rgb(29 29 31 / 0.1);
-  color: #1d1d1f;
-  background: rgb(255 255 255 / 0.5);
+  border-color: $colorBorderSubtle;
+  color: $colorCharcoal;
+  background: $colorSurfaceTranslucent;
   backdrop-filter: blur(calc(0.625 * var(--contact-unit)));
 }
 
 .secondaryLink:hover {
-  background: rgb(225 225 228 / 0.7);
+  background: $colorSurfaceTranslucentHover;
 }
 
 .actionContent {

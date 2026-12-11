@@ -61,7 +61,7 @@
   padding: 18px;
   min-height: 68px;
   color: $colorInk;
-  background: #f7f7f7;
+  background: $colorSurfaceControl;
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
@@ -71,11 +71,11 @@
     box-shadow 220ms ease;
 
   &:hover {
-    background: #f1f1f1;
+    background: $colorSurfaceControlHover;
   }
 
   &:focus {
-    background: #eee;
+    background: $colorNeutralLight;
     box-shadow: inset 0 -2px 0 $colorInk;
   }
 }
@@ -83,7 +83,7 @@
 .textInput,
 .messageInput {
   &::placeholder {
-    color: #767676;
+    color: $colorTextSubtle;
     opacity: 1;
   }
 }
@@ -120,7 +120,7 @@
 }
 
 .legalNotice {
-  color: #555;
+  color: $colorTextSecondary;
   font-size: clamp(14px, 1.05vw, 16px);
   line-height: 1.65;
 }
@@ -139,10 +139,10 @@
   padding-left: calc(1.75 * var(--action-unit));
 
   padding-right: calc(1.75 * var(--action-unit));
-  border: 1px solid transparent;
+  border: 1px solid $colorTransparent;
   border-radius: 999px;
   color: $colorPaper;
-  background: #1d1d1f;
+  background: $colorCharcoal;
   font-size: var(--action-unit);
   font-weight: 500;
   line-height: 1;
@@ -156,7 +156,7 @@
 }
 
 .previewNotice {
-  color: #555;
+  color: $colorTextSecondary;
   font-size: 14px;
   line-height: 1.5;
 }

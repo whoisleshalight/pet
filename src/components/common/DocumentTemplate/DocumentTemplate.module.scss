@@ -44,7 +44,7 @@
 }
 
 .metadataLabel {
-  color: #757575;
+  color: $colorTextMuted;
 }
 
 .contentColumn {
@@ -70,7 +70,7 @@
 }
 
 .summary {
-  color: #555;
+  color: $colorTextSecondary;
   font-size: 20px;
   font-weight: 500;
   line-height: 1.6;
@@ -102,7 +102,7 @@
 
 .paragraph,
 .list {
-  color: #555;
+  color: $colorTextSecondary;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.6;

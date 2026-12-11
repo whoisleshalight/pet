@@ -1,6 +1,7 @@
 import type { RefObject } from "react";
 import { gsap, ScrollTrigger, useGSAP } from "../../../../../lib/animation";
 import { scrollToPosition } from "../../../../../lib/scroll";
+import styles from "../ProjectGallery.module.scss";
 
 export function useProjectGalleryScroll(
   sectionReference: RefObject<HTMLElement | null>,
@@ -43,6 +44,55 @@ export function useProjectGalleryScroll(
           });
 
           const scrollTrigger = horizontalAnimation.scrollTrigger;
+
+          const projectCards = track.querySelectorAll<HTMLElement>("[data-project-card]");
+
+          projectCards.forEach((projectCard) => {
+            const projectMedia = projectCard.querySelector<HTMLElement>(`.${styles.projectMedia}`);
+            const projectDetails = projectCard.querySelector<HTMLElement>("[data-project-details]");
+
+            if (projectMedia) {
+              // The media is 20% wider than its frame; this travel keeps both edges covered.
+              gsap.fromTo(
+                projectMedia,
+                { xPercent: -8 },
+                {
+                  xPercent: 8,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: projectCard,
+                    containerAnimation: horizontalAnimation,
+                    start: "left right",
+                    end: "right left",
+                    scrub: true,
+                    invalidateOnRefresh: true,
+                  },
+                },
+              );
+            }
+
+            if (!projectDetails) {
+              return;
+            }
+
+            // Move the panel faster than its card so it crosses the image edge.
+            gsap.fromTo(
+              projectDetails,
+              { xPercent: 15 },
+              {
+                xPercent: -60,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: projectCard,
+                  containerAnimation: horizontalAnimation,
+                  start: "left right",
+                  end: "right left",
+                  scrub: true,
+                  invalidateOnRefresh: true,
+                },
+              },
+            );
+          });
 
           // Reveal links reached by Tab even when their card is outside the viewport.
           const handleFocusIn = (event: FocusEvent) => {

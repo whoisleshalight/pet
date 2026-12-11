@@ -1,10 +1,12 @@
+@use "../../../styles/variables" as *;
+
 .select {
-  --select-background: #f7f7f7;
-  --select-focus-background: #eee;
-  --select-menu-background: #f7f7f7;
-  --select-option-active-background: #e7e7e7;
-  --select-color: #000;
-  --select-placeholder-color: #767676;
+  --select-background: #{$colorSurfaceControl};
+  --select-focus-background: #{$colorNeutralLight};
+  --select-menu-background: #{$colorSurfaceControl};
+  --select-option-active-background: #{$colorSurfaceControlActive};
+  --select-color: #{$colorInk};
+  --select-placeholder-color: #{$colorTextSubtle};
   --select-padding: 18px;
   --select-menu-gap: 8px;
   --select-duration: 220ms;
@@ -28,7 +30,7 @@
 
 .validationError {
   margin-top: 8px;
-  color: #a02720;
+  color: $colorError;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -87,7 +89,7 @@
   overscroll-behavior: contain;
   padding: 6px;
   background: var(--select-menu-background);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
+  box-shadow: 0 8px 24px $colorShadowSoft;
   list-style: none;
   opacity: 0;
   visibility: hidden;

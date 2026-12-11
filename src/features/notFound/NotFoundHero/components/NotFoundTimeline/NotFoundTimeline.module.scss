@@ -1,3 +1,5 @@
+@use "../../../../../styles/variables" as *;
+
 .timeline {
   // The reference scales rem units with the desktop viewport. Keep that scale
   // local to the film strip so the rest of the site's typography is unaffected.
@@ -36,8 +38,8 @@
   padding-left: calc(var(--timeline-unit) * 0.625);
   padding-right: calc(var(--timeline-unit) * 0.625);
   border-radius: 999px;
-  color: #fff;
-  background: #1d1d1f;
+  color: $colorPaper;
+  background: $colorCharcoal;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   transform: translateX(-50%);
@@ -50,7 +52,7 @@
   left: calc(50% - var(--timeline-unit) * 0.0625);
   z-index: 1;
   width: calc(var(--timeline-unit) * 0.125);
-  background: #1d1d1f;
+  background: $colorCharcoal;
 }
 
 .track {
@@ -70,8 +72,9 @@
   flex: none;
   height: var(--ruler-height);
   background:
-    repeating-linear-gradient(to right, #d9d9d9 0 1px, transparent 1px var(--frame-pitch)),
-    repeating-linear-gradient(to right, #d9d9d9 0 1px, transparent 1px calc(var(--frame-pitch) / 4)) 0 100% / 100% 50% no-repeat;
+    repeating-linear-gradient(to right, $colorTrackNeutral 0 1px, $colorTransparent 1px var(--frame-pitch)),
+    repeating-linear-gradient(to right, $colorTrackNeutral 0 1px, $colorTransparent 1px calc(var(--frame-pitch) / 4)) 0 100% / 100% 50%
+      no-repeat;
 }
 
 .strip {
@@ -100,8 +103,8 @@
 
 .emptyFrame {
   padding: calc(var(--frame-inset) - 1px);
-  border: 1px dashed #1d1d1f;
-  color: #6e6e73;
+  border: 1px dashed $colorCharcoal;
+  color: $colorTextMutedCool;
 }
 
 @media (prefers-reduced-motion: no-preference) {

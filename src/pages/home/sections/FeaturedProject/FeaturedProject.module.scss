@@ -62,7 +62,7 @@
 }
 
 .muted {
-  color: #000;
+  color: $colorInk;
 }
 
 .dark {
@@ -80,7 +80,7 @@
   width: 70vw;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #c2dce5;
+  background: $colorFeaturedProjectPlaceholder;
   // border-radius: 40px;
 }
 

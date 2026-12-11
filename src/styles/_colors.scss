@@ -1,0 +1,56 @@
+// Base palette.
+$colorPaper: #fff;
+$colorInk: #000;
+$colorTransparent: transparent;
+$colorCharcoal: #1d1d1f;
+$colorCharcoalHover: #363638;
+
+// Text.
+$colorTextBody: #414141;
+$colorTextImageFallback: #454545;
+$colorTextSecondary: #555;
+$colorTextLocation: #666;
+$colorTextMutedCool: #6e6e73;
+$colorTextMuted: #757575;
+$colorTextSubtle: #767676;
+$colorTextNotFound: #76767a;
+$colorTextChart: #777;
+$colorTextFooterMuted: #b6b6b6;
+
+// Surfaces and interaction states.
+$colorSurfaceAlt: #fafafa;
+$colorSurfaceControl: #f7f7f7;
+$colorSurfaceNotFound: #f5f5f7;
+$colorSurfaceSecondaryHover: #f3f3f3;
+$colorSurfaceControlHover: #f1f1f1;
+$colorNeutralLight: #eee;
+$colorSurfaceNotFoundHover: #eaeaed;
+$colorSurfaceControlActive: #e7e7e7;
+$colorImagePlaceholder: #dedede;
+$colorTrackNeutral: #d9d9d9;
+
+// Borders and process chart.
+$colorBorderNotFound: #e4e4e7;
+$colorBorderChart: #e0e0e0;
+$colorChartTrack: #d6d6d6;
+$colorChartMarker: #888;
+$colorChartMuted: #aaa;
+
+// Accents and media placeholders.
+$colorError: #a02720;
+$colorProjectAccent: #d95649;
+$colorProjectPlaceholder: #e4e1db;
+$colorFeaturedProjectPlaceholder: #c2dce5;
+$colorArticlePlaceholder: #e3e0da;
+$colorNewsPlaceholder: #e6e4df;
+$colorStudioPlaceholder: #d9d6c9;
+
+// Translucent colors. Preserve the original 8-bit alpha values in hex shadows.
+$colorShadowSoft: rgb($colorInk, 0.08);
+$colorShadowKnob: #00000014;
+$colorShadowConsent: #1d1d1f1f;
+$colorSpinnerTrack: rgb($colorInk, 0.15);
+$colorCursorBackdrop: rgb($colorInk, 0.55);
+$colorBorderSubtle: rgb($colorCharcoal, 0.1);
+$colorSurfaceTranslucent: rgb($colorPaper, 0.5);
+$colorSurfaceTranslucentHover: rgb(225 225 228 / 0.7);

@@ -1,251 +1,262 @@
 @use "../../../../styles/variables" as *;
 
 .projectGallery {
-  position: relative;
-  color: $colorInk;
-  background: $colorPaper;
+	--section-padding-block: 0px;
+
+	position: relative;
+	color: $colorInk;
+	background: $colorPaper;
 }
 
 .viewport {
-  position: relative;
-  overflow: clip;
+	position: relative;
+	overflow: clip;
 }
 
 .track {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 80px;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 80px;
 }
 
 .introduction {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px;
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 32px;
 }
 
 .title {
-  font-size: clamp(80px, 12vw, 160px);
-  font-weight: 700;
-  line-height: 0.85;
-  letter-spacing: -0.065em;
-  text-align: center;
-  text-transform: uppercase;
+	font-size: clamp(80px, 12vw, 160px);
+	font-weight: 400;
+	line-height: 0.85;
+	letter-spacing: -0.065em;
+	text-align: center;
+	text-transform: uppercase;
 }
 
 .titleLine {
-  display: block;
+	display: block;
 }
 
 .titleLine + .titleLine {
-  margin-top: 16px;
+	margin-top: 16px;
 }
 
 .projectCount {
-  color: #d95649;
-  font-size: 52px;
-  line-height: 1;
-  letter-spacing: -0.05em;
+	color: $colorProjectAccent;
+	font-size: 52px;
+	line-height: 1;
+	letter-spacing: -0.05em;
 }
 
 .accessibleText {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 .projects {
-  display: flex;
-  flex-direction: column;
-  gap: 80px;
+	display: flex;
+	flex-direction: column;
+	gap: 80px;
 }
 
 .project {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 40px;
-  min-width: 0;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 40px;
+	min-width: 0;
 }
 
 .imageLink {
-  position: relative;
-  display: block;
-  width: min(100%, 760px);
-  aspect-ratio: 19 / 14;
-  overflow: clip;
-  background: #e4e1db;
+	position: relative;
+	display: block;
+	width: min(100%, 760px);
+	aspect-ratio: 19 / 14;
+	overflow: clip;
+	background: $colorProjectPlaceholder;
 
-  &:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: -6px;
-  }
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: -6px;
+	}
+}
+
+.projectMedia {
+	position: relative;
+	width: 100%;
+	height: 100%;
 }
 
 .projectImage {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1);
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 700ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
 .projectDetails {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 40px;
-  width: min(100%, 560px);
-  background: $colorPaper;
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 40px;
+	width: min(100%, 560px);
+	background: $colorPaper;
 }
 
 .projectText {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
 }
 
 .category {
-  margin-bottom: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.7;
+	margin-bottom: 8px;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.7;
 }
 
 .projectTitle {
-  font-size: clamp(36px, 4.2vw, 64px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.05em;
-  overflow-wrap: anywhere;
+	font-size: clamp(36px, 4.2vw, 64px);
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: -0.05em;
+	overflow-wrap: anywhere;
 }
 
 .description {
-  font-size: 16px;
-  line-height: 1.7;
+	font-size: 16px;
+	line-height: 1.7;
 }
 
 .caseStudyLink {
-  --arrow-link-gap: 16px;
-
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .imageLink:hover .projectImage {
-    transform: scale(1.035);
-  }
+	--arrow-link-gap: 16px;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 1.5;
 }
 
 @media (min-width: 1200px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-  .viewport {
-    height: calc(100svh - 2 * var(--section-padding-block));
-  }
+	.viewport {
+		height: 100svh;
+	}
 
-  .track {
-    flex-direction: row;
-    align-items: center;
-    gap: 0;
-    width: max-content;
-    height: 100%;
-  }
+	.track {
+		flex-direction: row;
+		align-items: center;
+		gap: 0;
+		width: max-content;
+		height: 100%;
+	}
 
-  .introduction {
-    flex-shrink: 0;
-    gap: 40px;
-    margin-right: -64px;
-  }
+	.introduction {
+		flex-shrink: 0;
+		gap: 40px;
+		margin-right: -64px;
+	}
 
-  .title {
-    font-size: clamp(128px, 12.5vw, 180px);
-  }
+	.title {
+		font-size: clamp(128px, 12.5vw, 180px);
+	}
 
-  .projectCount {
-    font-size: 64px;
-  }
+	.projectCount {
+		font-size: 64px;
+	}
 
-  .projects {
-    flex-direction: row;
-    flex-shrink: 0;
-    gap: 240px;
-    height: 100%;
-  }
+	.projects {
+		flex-direction: row;
+		flex-shrink: 0;
+		gap: 240px;
+		height: 100%;
+	}
 
-  .project {
-    flex-direction: row;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 0;
-    height: 100%;
-  }
+	.project {
+		flex-direction: row;
+		flex-shrink: 0;
+		align-items: center;
+		gap: 0;
+		height: 100%;
+	}
 
-  .imageLink {
-    flex-shrink: 0;
-    width: calc(100svh - 2 * var(--section-padding-block));
-    height: 100%;
-    aspect-ratio: 1;
-  }
+	.imageLink {
+		flex-shrink: 0;
+		width: 100svh;
+		height: 100%;
+		aspect-ratio: 1;
+	}
 
-  .projectDetails {
-    flex-shrink: 0;
-    justify-content: space-between;
-    width: 480px;
-    min-height: 300px;
-    height: 49%;
+	.projectMedia {
+		position: absolute;
+		top: 0;
+		left: -10%;
+		width: 120%;
+	}
 
-    // The white panel overlaps the image edge, as in the reference.
-    &::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: -48px -64px;
-      background: $colorPaper;
-      pointer-events: none;
-    }
-  }
+	.projectDetails {
+		flex-shrink: 0;
+		justify-content: space-between;
+		width: 480px;
+		min-height: 300px;
+		height: 49%;
+
+		// Extend the panel background over the image edge during parallax.
+		&::before {
+			content: "";
+			position: absolute;
+			z-index: -1;
+			top: -48px;
+			right: -64px;
+			bottom: -48px;
+			left: -64px;
+			background: $colorPaper;
+			pointer-events: none;
+		}
+	}
 }
 
 @media (max-width: $mobileBreakpoint) {
-  .track {
-    gap: 56px;
-  }
+	.track {
+		gap: 56px;
+	}
 
-  .title {
-    font-size: clamp(48px, 13vw, 80px);
-  }
+	.title {
+		font-size: clamp(48px, 13vw, 80px);
+	}
 
-  .projectCount {
-    font-size: 40px;
-  }
+	.projectCount {
+		font-size: 40px;
+	}
 
-  .projects {
-    gap: 64px;
-  }
+	.projects {
+		gap: 64px;
+	}
 
-  .project {
-    gap: 32px;
-  }
+	.project {
+		gap: 32px;
+	}
 
-  .imageLink {
-    aspect-ratio: 1;
-  }
+	.imageLink {
+		aspect-ratio: 1;
+	}
 
-  .projectDetails {
-    gap: 32px;
-  }
+	.projectDetails {
+		gap: 32px;
+	}
 
-  .projectTitle {
-    font-size: clamp(32px, 9vw, 48px);
-  }
+	.projectTitle {
+		font-size: clamp(32px, 9vw, 48px);
+	}
 }

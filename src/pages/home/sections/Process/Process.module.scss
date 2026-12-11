@@ -49,7 +49,7 @@
   flex: 0 1 300px;
   max-width: 300px;
   padding-bottom: 4px;
-  color: #555;
+  color: $colorTextSecondary;
   font-size: clamp(15px, 1.12vw, 18px);
   font-weight: 500;
   line-height: 1.6;
@@ -75,7 +75,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: #dedede;
+  background: $colorImagePlaceholder;
   transform-origin: left center;
 }
 
@@ -94,11 +94,11 @@
 }
 
 .guide {
-  border-left: 1px dashed #e0e0e0;
+  border-left: 1px dashed $colorBorderChart;
   transform-origin: center;
 
   &:last-child {
-    border-right: 1px dashed #e0e0e0;
+    border-right: 1px dashed $colorBorderChart;
   }
 }
 
@@ -109,7 +109,7 @@
   bottom: 0;
   left: 0;
   width: 1px;
-  background: #888;
+  background: $colorChartMarker;
   pointer-events: none;
 
   &::before {
@@ -195,7 +195,7 @@
 
 .barNumber {
   flex-shrink: 0;
-  color: #aaa;
+  color: $colorChartMuted;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
@@ -217,7 +217,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  color: #777;
+  color: $colorTextChart;
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -228,7 +228,7 @@
 .tickMark {
   width: 1px;
   height: 6px;
-  background: #aaa;
+  background: $colorChartMuted;
   transform-origin: center top;
 }
 
@@ -262,13 +262,13 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: #d6d6d6;
+  background: $colorChartTrack;
   transform-origin: left center;
 }
 
 .stepNumber {
   margin-bottom: 6px;
-  color: #777;
+  color: $colorTextChart;
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -283,7 +283,7 @@
 
 .stepDescription {
   max-width: 32ch;
-  color: #555;
+  color: $colorTextSecondary;
   font-size: clamp(14px, 1.05vw, 16px);
   font-weight: 500;
   line-height: 1.65;
@@ -321,7 +321,7 @@
   }
 
   .guide:nth-child(6) {
-    border-right: 1px dashed #e0e0e0;
+    border-right: 1px dashed $colorBorderChart;
   }
 }
 
@@ -382,7 +382,7 @@
   }
 
   .guide:nth-child(4) {
-    border-right: 1px dashed #e0e0e0;
+    border-right: 1px dashed $colorBorderChart;
   }
 
   .step {

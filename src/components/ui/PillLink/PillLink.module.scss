@@ -13,10 +13,10 @@
   padding-left: calc(1.75 * var(--pill-link-unit));
 
   padding-right: calc(1.75 * var(--pill-link-unit));
-  border: 1px solid transparent;
+  border: 1px solid $colorTransparent;
   border-radius: 999px;
   color: $colorPaper;
-  background: #1d1d1f;
+  background: $colorCharcoal;
   font-size: var(--pill-link-unit);
   font-weight: 500;
   line-height: 1;
@@ -25,11 +25,11 @@
   transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
-    background: #000;
+    background: $colorInk;
   }
 
   &:focus-visible {
-    outline: 2px solid #1d1d1f;
+    outline: 2px solid $colorCharcoal;
     outline-offset: 3px;
   }
 }

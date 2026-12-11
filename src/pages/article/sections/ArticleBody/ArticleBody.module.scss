@@ -17,7 +17,7 @@
   flex-direction: column;
   gap: 32px;
   min-width: 0;
-  color: #414141;
+  color: $colorTextBody;
   font-size: clamp(16px, 1.12vw, 18px);
   font-weight: 500;
   line-height: 1.65;
@@ -25,7 +25,7 @@
 
 .sectionMarker {
   flex: 0 0 35%;
-  color: #eee;
+  color: $colorNeutralLight;
   font-size: clamp(36px, 3.889vw, 72px);
   font-weight: 700;
   line-height: 1.2;
@@ -46,7 +46,7 @@
 }
 
 .author {
-  color: #767676;
+  color: $colorTextSubtle;
   font-size: 14px;
   line-height: 1.7;
 }
