@@ -1,6 +1,6 @@
 import type { RefObject } from "react";
 import { SplitText } from "gsap/SplitText";
-import { addCharacterReveal } from "../../../../../components/animations/TextReveal/characterReveal";
+import { observeTitleReveal } from "../../../../../components/animations/TextReveal/observeTitleReveal";
 import { gsap, ScrollTrigger, useGSAP } from "../../../../../lib/animation";
 import textStyles from "../../../../../components/animations/TextReveal/TextReveal.module.scss";
 
@@ -34,18 +34,15 @@ export function usePartnersTitleAnimation(titleReference: RefObject<HTMLHeadingE
               charsClass: textStyles.character,
             });
 
-            const reveal = gsap.timeline({
-              scrollTrigger: {
-                trigger: title,
-                start: "bottom bottom",
-                end: "center top",
-                toggleActions: "play reverse play reverse",
-              },
+            const revertReveal = observeTitleReveal({
+              title,
+              characters: split.chars,
             });
 
-            addCharacterReveal(reveal, split.chars, 0);
-
-            return () => split.revert();
+            return () => {
+              revertReveal();
+              split.revert();
+            };
           },
           title,
         );

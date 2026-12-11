@@ -4,7 +4,6 @@ import { routePaths } from "../../../../app/router/routePaths";
 import { Container } from "../../../../components/ui/Container/index";
 import { Image } from "../../../../components/ui/Image/index";
 import { Section } from "../../../../components/ui/Section/index";
-import { useFeaturedProjectParallax } from "./hooks/useFeaturedProjectParallax";
 import { useFeaturedProjectTickers } from "./hooks/useFeaturedProjectTickers";
 import { featuredProject } from "../../../../features/projects/projectItems";
 import styles from "./FeaturedProject.module.scss";
@@ -15,11 +14,8 @@ const tickerCharacters = Array.from("Featured\u00a0Project.\u00a0");
 
 export function FeaturedProject() {
   const headingId = useId();
-  const cardReference = useRef<HTMLAnchorElement>(null);
-  const mediaReference = useRef<HTMLDivElement>(null);
   const tickersReference = useRef<HTMLDivElement>(null);
 
-  useFeaturedProjectParallax(cardReference, mediaReference);
   useFeaturedProjectTickers(tickersReference);
 
   return (
@@ -66,13 +62,12 @@ export function FeaturedProject() {
 
         <Link
           viewTransition
-          ref={cardReference}
           className={styles.projectCard}
           data-cursor-label="View"
           to={`${routePaths.projects}/golden-hour`}
           aria-label="Golden Hour — view project"
         >
-          <div ref={mediaReference} className={styles.projectMedia}>
+          <div className={styles.projectMedia}>
             <Image
               fill
               className={styles.projectImage}

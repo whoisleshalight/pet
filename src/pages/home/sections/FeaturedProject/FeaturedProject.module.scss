@@ -81,7 +81,6 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: $colorFeaturedProjectPlaceholder;
-  // border-radius: 40px;
 }
 
 .projectCard:focus-visible {
@@ -93,8 +92,8 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: -20%;
-  bottom: -20%;
+  top: 0;
+  bottom: 0;
 }
 
 .projectImage {
@@ -124,10 +123,5 @@
 @media (prefers-reduced-motion: reduce) {
   .projectImage {
     transition: none;
-  }
-
-  .projectMedia {
-    top: 0;
-    bottom: 0;
   }
 }

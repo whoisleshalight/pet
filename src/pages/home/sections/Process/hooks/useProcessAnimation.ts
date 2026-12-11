@@ -5,6 +5,7 @@ import {
   characterRevealTiming,
   getSpringProgress,
 } from "../../../../../components/animations/TextReveal/characterReveal";
+import { observeTitleReveal } from "../../../../../components/animations/TextReveal/observeTitleReveal";
 import { gsap, ScrollTrigger, useGSAP } from "../../../../../lib/animation";
 import { createProcessChartProgress } from "./createProcessChartProgress";
 import { createProcessEntranceTimeline } from "./createProcessEntranceTimeline";
@@ -41,6 +42,7 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
             }
 
             const splits: SplitText[] = [];
+            const titleRevealCleanups: Array<() => void> = [];
             const select = gsap.utils.selector(section);
             const chart = section.querySelector<HTMLElement>(`.${styles.timelineChart}`);
             const timelineElement = section.querySelector<HTMLElement>(`.${styles.timeline}`);
@@ -73,6 +75,14 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
                 return split;
               });
               const characters = headingSplits.flatMap((split) => split.chars);
+              const isIntroduction = group.classList.contains(styles.introduction);
+
+              if (isIntroduction) {
+                headingElements.forEach((title, headingIndex) => {
+                  titleRevealCleanups.push(observeTitleReveal({ title, characters: headingSplits[headingIndex].chars }));
+                });
+              }
+
               const body = group.querySelector<HTMLElement>('[data-process-text="body"]');
               const rule = group.querySelector<HTMLElement>(`.${styles.stepRule}`);
 
@@ -83,7 +93,9 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
                   : createProcessEntranceTimeline({
                       trigger: group,
                     });
-                addCharacterReveal(reveal, characters, 0);
+                if (!isIntroduction) {
+                  addCharacterReveal(reveal, characters, 0);
+                }
 
                 if (rule) {
                   reveal.fromTo(
@@ -333,6 +345,7 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
                 cancelAnimationFrame(refreshFrame);
               }
               chartProgress?.revert();
+              titleRevealCleanups.forEach((revertReveal) => revertReveal());
               splits.forEach((split) => split.revert());
             };
           },

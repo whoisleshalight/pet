@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+import { observeTitleReveal } from "../../../../../components/animations/TextReveal/observeTitleReveal";
 import { gsap, ScrollTrigger, useGSAP } from "../../../../../lib/animation";
 import styles from "../Services.module.scss";
 
@@ -6,9 +7,10 @@ export function useServicesAnimation(sectionReference: RefObject<HTMLElement | n
   useGSAP(
     () => {
       const section = sectionReference.current;
-      const introduction = section?.querySelector<HTMLElement>(`.${styles.introduction}`);
+      const introductionColumn = section?.querySelector<HTMLElement>(`.${styles.introductionColumn}`);
+      const introduction = introductionColumn?.querySelector<HTMLElement>(`.${styles.introduction}`);
 
-      if (!section || !introduction) {
+      if (!section || !introductionColumn || !introduction) {
         return;
       }
 
@@ -39,31 +41,52 @@ export function useServicesAnimation(sectionReference: RefObject<HTMLElement | n
             });
           }
 
-          if (!conditions?.isDesktop) {
-            return;
-          }
-
           const title = introduction.querySelector<HTMLElement>(`.${styles.title}`);
+          let revertTitleReveal: (() => void) | undefined;
 
           if (title) {
-            gsap.from(title.querySelectorAll(`.${styles.titleLetter}`), {
-              yPercent: 115,
-              duration: 0.7,
-              stagger: 0.035,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: title,
-                start: "top 90%",
-                once: true,
-              },
+            revertTitleReveal = observeTitleReveal({
+              title,
+              characters: Array.from(title.querySelectorAll<HTMLElement>(`.${styles.titleLetter}`)),
             });
+          }
+
+          const descriptions = section.querySelectorAll<HTMLElement>(`.${styles.description}`);
+          const descriptionObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add(styles.isDescriptionVisible);
+                return;
+              }
+
+              const viewportBottom = entry.rootBounds?.bottom ?? window.innerHeight;
+              if (entry.boundingClientRect.top >= viewportBottom) {
+                entry.target.classList.remove(styles.isDescriptionVisible);
+              }
+            });
+          });
+
+          descriptions.forEach((description) => {
+            description.classList.add(styles.descriptionReveal);
+            descriptionObserver.observe(description);
+          });
+
+          const revertTextReveals = () => {
+            revertTitleReveal?.();
+            descriptionObserver.disconnect();
+            descriptions.forEach((description) => {
+              description.classList.remove(styles.descriptionReveal, styles.isDescriptionVisible);
+            });
+          };
+
+          if (!conditions?.isDesktop) {
+            return revertTextReveals;
           }
 
           const services = gsap.utils.toArray<HTMLElement>(`.${styles.service}`, section);
 
           services.forEach((service) => {
             const index = service.querySelector<HTMLElement>(`.${styles.indexText}`);
-            const words = service.querySelectorAll(`.${styles.word}`);
             const capabilities = service.querySelectorAll(`.${styles.capability}`);
             const textReveal = gsap.timeline({
               scrollTrigger: {
@@ -81,17 +104,6 @@ export function useServicesAnimation(sectionReference: RefObject<HTMLElement | n
               });
             }
 
-            textReveal.from(
-              words,
-              {
-                yPercent: 110,
-                duration: 0.6,
-                stagger: 0.025,
-                ease: "power3.out",
-              },
-              0,
-            );
-
             gsap.from(capabilities, {
               y: 20,
               opacity: 0,
@@ -105,6 +117,8 @@ export function useServicesAnimation(sectionReference: RefObject<HTMLElement | n
               },
             });
           });
+
+          return revertTextReveals;
         },
         section,
       );

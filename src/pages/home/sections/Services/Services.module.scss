@@ -1,208 +1,227 @@
 @use "../../../../styles/variables" as *;
 
 .services {
-  --section-padding-block: clamp(64px, 6.945vw, 120px);
+	--section-padding-block: clamp(64px, 6.945vw, 120px);
 }
 
 .layout {
-  --container-padding-inline: clamp(20px, 5.556vw, 120px);
+	--container-padding-inline: clamp(20px, 5.556vw, 120px);
 
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(32px, 4.45vw, 64px);
+	display: flex;
+	align-items: flex-start;
+	gap: clamp(32px, 4.45vw, 64px);
 }
 
 .introductionColumn {
-  // Keep the flex width outside the spacer that ScrollTrigger creates for the pin.
-  flex: 1;
-  min-width: 0;
+	// Keep the flex width outside the spacer that ScrollTrigger creates for the pin.
+	flex: 1;
+	min-width: 0;
 }
 
 .introduction {
-  width: 100%;
-  min-width: 0;
+	width: 100%;
+	min-width: 0;
 }
 
 .title {
-  font-size: clamp(48px, 5.556vw, 96px);
-  font-weight: 700;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+	font-size: clamp(48px, 5.556vw, 96px);
+	font-weight: 700;
+	line-height: 0.95;
+	letter-spacing: -0.05em;
 }
 
 .titleWord {
-  display: inline-block;
-  overflow: clip;
-  vertical-align: bottom;
-  white-space: nowrap;
+	display: inline-block;
+	overflow: visible;
+	vertical-align: bottom;
+	white-space: nowrap;
 }
 
 .titleLetter {
-  display: inline-block;
-}
-
-.wordMask {
-  display: inline-block;
-  overflow: clip;
-  vertical-align: bottom;
+	display: inline-block;
 }
 
 .word {
-  display: inline-block;
+	display: inline-block;
+	white-space: nowrap;
+}
+
+.wordCharacter {
+	display: inline-block;
 }
 
 .serviceList {
-  flex: 2;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(80px, 8.334vw, 144px);
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+	flex: 2;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(80px, 8.334vw, 144px);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
 .service {
-  display: flex;
-  align-items: flex-start;
-  min-width: 0;
+	display: flex;
+	align-items: flex-start;
+	min-width: 0;
 }
 
 .serviceIndex {
-  flex: 0 0 clamp(64px, 6.667vw, 112px);
-  min-width: 0;
-  overflow: clip;
-  padding-right: 20px;
-  color: $colorTextMuted;
-  font-size: clamp(32px, 3.334vw, 56px);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
+	flex: 0 0 clamp(64px, 6.667vw, 112px);
+	min-width: 0;
+	overflow: clip;
+	padding-right: 20px;
+	color: $colorTextMuted;
+	font-size: clamp(32px, 3.334vw, 56px);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+	white-space: nowrap;
 }
 
 .indexText {
-  display: inline-block;
+	display: inline-block;
 }
 
 .serviceBody {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(24px, 2.78vw, 48px);
-  min-width: 0;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: clamp(24px, 2.78vw, 48px);
+	min-width: 0;
 }
 
 .description {
-  font-size: clamp(32px, 3.334vw, 56px);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
-  overflow-wrap: anywhere;
+	font-size: clamp(32px, 3.334vw, 56px);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.03em;
+	overflow-wrap: anywhere;
 }
 
 .capabilities {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  max-width: 640px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	max-width: 640px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
 .capability {
-  max-width: 100%;
-  padding: 10px 20px;
-  border-radius: 99px;
-  background: $colorNeutralLight;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.7;
+	max-width: 100%;
+	padding: 10px 20px;
+	border-radius: 99px;
+	background: $colorNeutralLight;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.descriptionReveal .wordCharacter {
+		filter: blur(6px) opacity(0);
+	}
+
+	.isDescriptionVisible .wordCharacter {
+		animation: revealDescriptionCharacter 1.4s ease both;
+	}
+}
+
+@keyframes revealDescriptionCharacter {
+	from {
+		filter: blur(6px) opacity(0);
+	}
+
+	to {
+		filter: blur(0) opacity(1);
+	}
 }
 
 @media (min-width: 1025px) and (min-height: 600px) and (prefers-reduced-motion: reduce) {
-  .introductionColumn {
-    position: sticky;
-    top: var(--section-padding-block);
-  }
+	.introductionColumn {
+		position: sticky;
+		top: var(--section-padding-block);
+	}
 }
 
 @media (max-width: $tabletBreakpoint) {
-  .layout {
-    flex-direction: column;
-    align-items: stretch;
-    gap: clamp(40px, 6.25vw, 64px);
-  }
+	.layout {
+		flex-direction: column;
+		align-items: stretch;
+		gap: clamp(40px, 6.25vw, 64px);
+	}
 
-  .introductionColumn {
-    flex: none;
-  }
+	.introductionColumn {
+		flex: none;
+	}
 
-  .title {
-    font-size: clamp(48px, 7.813vw, 80px);
-  }
+	.title {
+		font-size: clamp(48px, 7.813vw, 80px);
+	}
 
-  .serviceList {
-    flex: none;
-    gap: clamp(64px, 9.375vw, 96px);
-  }
+	.serviceList {
+		flex: none;
+		gap: clamp(64px, 9.375vw, 96px);
+	}
 
-  .serviceIndex {
-    flex: 0 0 80px;
-    padding-right: 20px;
-  }
+	.serviceIndex {
+		flex: 0 0 80px;
+		padding-right: 20px;
+	}
 
-  .serviceIndex,
-  .description {
-    font-size: clamp(32px, 4.3vw, 44px);
-  }
+	.serviceIndex,
+	.description {
+		font-size: clamp(32px, 4.3vw, 44px);
+	}
 
-  .serviceBody {
-    gap: 32px;
-  }
+	.serviceBody {
+		gap: 32px;
+	}
 }
 
 @media (max-width: $mobileBreakpoint) {
-  .layout {
-    --container-padding-inline: #{$pageMargin};
-  }
+	.layout {
+		--container-padding-inline: #{$pageMargin};
+	}
 
-  .title {
-    font-size: clamp(48px, 12vw, 76px);
-  }
+	.title {
+		font-size: clamp(48px, 12vw, 76px);
+	}
 
-  .serviceList {
-    gap: 64px;
-  }
+	.serviceList {
+		gap: 64px;
+	}
 
-  .service {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-  }
+	.service {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 20px;
+	}
 
-  .serviceIndex {
-    flex: none;
-    padding: 0;
-  }
+	.serviceIndex {
+		flex: none;
+		padding: 0;
+	}
 
-  .serviceIndex,
-  .description {
-    font-size: clamp(28px, 8vw, 36px);
-  }
+	.serviceIndex,
+	.description {
+		font-size: clamp(28px, 8vw, 36px);
+	}
 
-  .serviceBody {
-    flex: none;
-    gap: 24px;
-  }
+	.serviceBody {
+		flex: none;
+		gap: 24px;
+	}
 
-  .capabilities {
-    gap: 8px;
-  }
+	.capabilities {
+		gap: 8px;
+	}
 
-  .capability {
-    padding: 8px 16px;
-  }
+	.capability {
+		padding: 8px 16px;
+	}
 }
