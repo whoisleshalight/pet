@@ -41,15 +41,6 @@
 	display: inline-block;
 }
 
-.word {
-	display: inline-block;
-	white-space: nowrap;
-}
-
-.wordCharacter {
-	display: inline-block;
-}
-
 .serviceList {
 	flex: 2;
 	display: flex;
@@ -119,26 +110,6 @@
 	font-size: 14px;
 	font-weight: 700;
 	line-height: 1.7;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.descriptionReveal .wordCharacter {
-		filter: blur(0px) opacity(0);
-	}
-
-	.isDescriptionVisible .wordCharacter {
-		animation: revealDescriptionCharacter 1.4s ease both;
-	}
-}
-
-@keyframes revealDescriptionCharacter {
-	from {
-		filter: blur(0px) opacity(0);
-	}
-
-	to {
-		filter: blur(0) opacity(1);
-	}
 }
 
 @media (min-width: 1025px) and (min-height: 600px) and (prefers-reduced-motion: reduce) {

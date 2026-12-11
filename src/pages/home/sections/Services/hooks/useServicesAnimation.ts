@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+import { observeDescriptionReveal } from "../../../../../components/animations/TextReveal/observeDescriptionReveal";
 import { observeTitleReveal } from "../../../../../components/animations/TextReveal/observeTitleReveal";
 import { gsap, ScrollTrigger, useGSAP } from "../../../../../lib/animation";
 import styles from "../Services.module.scss";
@@ -52,31 +53,11 @@ export function useServicesAnimation(sectionReference: RefObject<HTMLElement | n
           }
 
           const descriptions = section.querySelectorAll<HTMLElement>(`.${styles.description}`);
-          const descriptionObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add(styles.isDescriptionVisible);
-                return;
-              }
-
-              const viewportBottom = entry.rootBounds?.bottom ?? window.innerHeight;
-              if (entry.boundingClientRect.top >= viewportBottom) {
-                entry.target.classList.remove(styles.isDescriptionVisible);
-              }
-            });
-          });
-
-          descriptions.forEach((description) => {
-            description.classList.add(styles.descriptionReveal);
-            descriptionObserver.observe(description);
-          });
+          const revertDescriptionReveals = observeDescriptionReveal(descriptions);
 
           const revertTextReveals = () => {
             revertTitleReveal?.();
-            descriptionObserver.disconnect();
-            descriptions.forEach((description) => {
-              description.classList.remove(styles.descriptionReveal, styles.isDescriptionVisible);
-            });
+            revertDescriptionReveals();
           };
 
           if (!conditions?.isDesktop) {

@@ -1,10 +1,7 @@
 import type { RefObject } from "react";
 import { SplitText } from "gsap/SplitText";
-import {
-  addCharacterReveal,
-  characterRevealTiming,
-  getSpringProgress,
-} from "../../../../../components/animations/TextReveal/characterReveal";
+import { addCharacterReveal, getSpringProgress } from "../../../../../components/animations/TextReveal/characterReveal";
+import { observeDescriptionReveal } from "../../../../../components/animations/TextReveal/observeDescriptionReveal";
 import { observeTitleReveal } from "../../../../../components/animations/TextReveal/observeTitleReveal";
 import { gsap, ScrollTrigger, useGSAP } from "../../../../../lib/animation";
 import { createProcessChartProgress } from "./createProcessChartProgress";
@@ -52,129 +49,57 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
               return;
             }
 
-            const textGroups = section.querySelectorAll<HTMLElement>("[data-process-text-group]");
+            const title = section.querySelector<HTMLElement>(`.${styles.title}`);
+
+            if (title) {
+              titleRevealCleanups.push(
+                observeTitleReveal({
+                  title,
+                  characters: Array.from(title.querySelectorAll<HTMLElement>(`.${styles.titleLetter}`)),
+                }),
+              );
+            }
+
+            const descriptions = section.querySelectorAll<HTMLElement>('[data-process-text="body"]');
+            const revertDescriptionReveals = observeDescriptionReveal(descriptions);
             const stepGroups = gsap.utils.toArray<HTMLElement>(`.${styles.step}`, section);
             const stepsReveal = createProcessEntranceTimeline({ trigger: stepsElement });
-            const stepStagger = 0.14;
 
-            textGroups.forEach((group) => {
-              const stepIndex = stepGroups.indexOf(group);
-              const isStep = stepIndex >= 0;
+            stepGroups.forEach((step, stepIndex) => {
+              const headings = step.querySelectorAll<HTMLElement>('[data-process-text="heading"]');
 
-              const headingElements = group.querySelectorAll<HTMLElement>('[data-process-text="heading"]');
-              const headingSplits = Array.from(headingElements, (element) => {
-                const split = SplitText.create(element, {
+              headings.forEach((heading) => {
+                const split = SplitText.create(heading, {
                   type: "words,chars",
                   tag: "span",
-                  aria: element.hasAttribute("aria-hidden") ? "none" : "auto",
+                  aria: heading.hasAttribute("aria-hidden") ? "none" : "auto",
                   wordsClass: styles.textWord,
                   charsClass: styles.textCharacter,
                 });
                 splits.push(split);
-
-                return split;
+                titleRevealCleanups.push(observeTitleReveal({ title: heading, characters: split.chars }));
               });
-              const characters = headingSplits.flatMap((split) => split.chars);
-              const isIntroduction = group.classList.contains(styles.introduction);
 
-              if (isIntroduction) {
-                headingElements.forEach((title, headingIndex) => {
-                  titleRevealCleanups.push(observeTitleReveal({ title, characters: headingSplits[headingIndex].chars }));
-                });
+              const rule = step.querySelector<HTMLElement>(`.${styles.stepRule}`);
+
+              if (rule) {
+                stepsReveal.fromTo(
+                  rule,
+                  { scaleX: 0 },
+                  {
+                    scaleX: 1,
+                    duration: 0.55,
+                    ease: "power3.inOut",
+                  },
+                  stepIndex * 0.14,
+                );
               }
-
-              const body = group.querySelector<HTMLElement>('[data-process-text="body"]');
-              const rule = group.querySelector<HTMLElement>(`.${styles.stepRule}`);
-
-              const createGroupReveal = (lines: Element[]) => {
-                // The group stays in flow; only its text and decorative rule move.
-                const reveal = isStep
-                  ? gsap.timeline()
-                  : createProcessEntranceTimeline({
-                      trigger: group,
-                    });
-                if (!isIntroduction) {
-                  addCharacterReveal(reveal, characters, 0);
-                }
-
-                if (rule) {
-                  reveal.fromTo(
-                    rule,
-                    { scaleX: 0 },
-                    {
-                      scaleX: 1,
-                      duration: 0.55,
-                      ease: "power3.inOut",
-                    },
-                    0,
-                  );
-                }
-
-                // The reference overlaps the body with the latter part of the heading.
-                const characterSpread = Math.max(0, characters.length - 1) * characterRevealTiming.stagger;
-                const bodyPosition = (characterSpread + 0.8) * 0.5;
-                if (lines.length > 0) {
-                  const lineTiming = {
-                    duration: 0.8,
-                    stagger: 0.04,
-                    ease: "power3.out",
-                  };
-
-                  reveal.fromTo(
-                    lines,
-                    { yPercent: 120 },
-                    {
-                      yPercent: 0,
-                      ...lineTiming,
-                    },
-                    bodyPosition,
-                  );
-                  reveal.fromTo(
-                    lines,
-                    { opacity: 0 },
-                    {
-                      opacity: 1,
-                      ...lineTiming,
-                      duration: lineTiming.duration * 1.1,
-                    },
-                    bodyPosition,
-                  );
-                }
-
-                // All four descriptions enter as one block, with a left-to-right stagger.
-                if (isStep) {
-                  stepsReveal.add(reveal, stepIndex * stepStagger);
-                }
-
-                return reveal;
-              };
-
-              if (!body) {
-                createGroupReveal([]);
-                return;
-              }
-
-              const bodySplit = SplitText.create(body, {
-                type: "lines",
-                mask: "lines",
-                tag: "span",
-                autoSplit: true,
-                aria: "auto",
-                linesClass: styles.textLine,
-                onSplit: (currentSplit) => {
-                  currentSplit.masks.forEach((mask) => {
-                    mask.classList.add(styles.textMask);
-                  });
-
-                  return createGroupReveal(currentSplit.lines);
-                },
-              });
-              splits.push(bodySplit);
             });
 
             const chartReveal = createProcessEntranceTimeline({
               trigger: timelineElement,
             });
+            chartReveal.timeScale(1.5);
 
             const visibleGuides = gsap.utils
               .toArray<HTMLElement>(`.${styles.guide}`, section)
@@ -312,7 +237,7 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
               0,
             );
 
-            // Fonts are ready and the text masks now have their final line breaks.
+            // Fonts are ready and the chart labels now have their final dimensions.
             ScrollTrigger.refresh();
             let previousWidth = section.clientWidth;
             let previousHeight = section.clientHeight;
@@ -345,6 +270,7 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
                 cancelAnimationFrame(refreshFrame);
               }
               chartProgress?.revert();
+              revertDescriptionReveals();
               titleRevealCleanups.forEach((revertReveal) => revertReveal());
               splits.forEach((split) => split.revert());
             };

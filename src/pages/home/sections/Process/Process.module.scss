@@ -40,6 +40,17 @@
   white-space: nowrap;
 }
 
+.titleWord {
+  display: inline-block;
+  overflow: visible;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.titleLetter {
+  display: inline-block;
+}
+
 .textCharacter {
   display: inline-block;
   transform-origin: 50% 0%;
@@ -53,11 +64,6 @@
   font-size: clamp(15px, 1.12vw, 18px);
   font-weight: 500;
   line-height: 1.6;
-}
-
-.textLine,
-.textMask {
-  display: block;
 }
 
 .timeline {

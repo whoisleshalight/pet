@@ -1,0 +1,28 @@
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.character {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .descriptionReveal .character {
+    filter: blur(0px) opacity(0);
+  }
+
+  .isVisible .character {
+    animation: revealDescriptionCharacter 1.4s ease both;
+  }
+}
+
+@keyframes revealDescriptionCharacter {
+  from {
+    filter: blur(0px) opacity(0);
+  }
+
+  to {
+    filter: blur(0) opacity(1);
+  }
+}

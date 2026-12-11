@@ -1,39 +1,10 @@
 import { Fragment, useId, useRef } from "react";
+import { DescriptionWords } from "../../../../components/animations/TextReveal/DescriptionWords";
 import { Container } from "../../../../components/ui/Container/index";
 import { Section } from "../../../../components/ui/Section/index";
 import { useServicesAnimation } from "./hooks/useServicesAnimation";
 import { serviceItems } from "./serviceItems";
 import styles from "./Services.module.scss";
-
-interface ServiceWordsProps {
-  text: string;
-}
-
-function ServiceWords({ text }: ServiceWordsProps) {
-  return text.split(" ").map((word, wordIndex) => {
-    const characters = Array.from(word);
-    const centerIndex = (characters.length - 1) / 2;
-    const centerDistance = characters.length % 2 === 0 ? 0.5 : 0;
-    const delayStep = 150 / Math.max(centerIndex - centerDistance, 1);
-
-    return (
-      <Fragment key={`${word}-${wordIndex}`}>
-        {wordIndex > 0 && " "}
-        <span className={styles.word} aria-hidden="true">
-          {characters.map((character, characterIndex) => {
-            const delay = (Math.abs(characterIndex - centerIndex) - centerDistance) * delayStep;
-
-            return (
-              <span key={`${word}-${characterIndex}`} className={styles.wordCharacter} style={{ animationDelay: `${delay}ms` }}>
-                {character}
-              </span>
-            );
-          })}
-        </span>
-      </Fragment>
-    );
-  });
-}
 
 export function Services() {
   const headingId = useId();
@@ -77,7 +48,7 @@ export function Services() {
 
                 <div className={styles.serviceBody}>
                   <h3 className={styles.description} aria-label={service.description}>
-                    <ServiceWords text={service.description} />
+                    <DescriptionWords text={service.description} />
                   </h3>
 
                   <ul className={styles.capabilities}>
