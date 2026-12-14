@@ -10,7 +10,6 @@ interface SelectOption {
 interface SelectProps {
   id: string;
   name: string;
-  labelledBy: string;
   placeholder: string;
   options: readonly SelectOption[];
   value: string;
@@ -19,7 +18,7 @@ interface SelectProps {
   className?: string;
 }
 
-export function Select({ id, name, labelledBy, placeholder, options, value, onChange, required = false, className }: SelectProps) {
+export function Select({ id, name, placeholder, options, value, onChange, required = false, className }: SelectProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [hasAttemptedValidation, setHasAttemptedValidation] = useState(false);
@@ -29,9 +28,6 @@ export function Select({ id, name, labelledBy, placeholder, options, value, onCh
   const searchReference = useRef({ text: "", lastTypedAt: 0 });
   const selectedIndex = options.findIndex((option) => option.value === value);
   const selectedOption = options[selectedIndex];
-  const listId = `${id}-listbox`;
-  const valueId = `${id}-value`;
-  const errorId = `${id}-error`;
   const hasError = required && hasAttemptedValidation && value === "";
   const rootClassName = className ? `${styles.select} ${className}` : styles.select;
 
@@ -178,7 +174,6 @@ export function Select({ id, name, labelledBy, placeholder, options, value, onCh
         required={required}
         disabled={options.length === 0}
         tabIndex={-1}
-        aria-hidden="true"
         onChange={(event) => onChange(event.target.value)}
         onInvalid={(event) => {
           event.preventDefault();
@@ -204,15 +199,6 @@ export function Select({ id, name, labelledBy, placeholder, options, value, onCh
         id={id}
         type="button"
         className={styles.trigger}
-        role="combobox"
-        aria-labelledby={`${labelledBy} ${valueId}`}
-        aria-controls={listId}
-        aria-expanded={isOpen}
-        aria-haspopup="listbox"
-        aria-required={required}
-        aria-invalid={hasError || undefined}
-        aria-describedby={hasError ? errorId : undefined}
-        aria-activedescendant={isOpen ? `${id}-option-${activeIndex}` : undefined}
         disabled={options.length === 0}
         onClick={() => {
           if (isOpen) {
@@ -223,30 +209,18 @@ export function Select({ id, name, labelledBy, placeholder, options, value, onCh
         }}
         onKeyDown={handleKeyDown}
       >
-        <span id={valueId} className={selectedOption ? styles.value : styles.placeholder}>
-          {selectedOption?.label ?? placeholder}
-        </span>
-        <svg className={styles.chevron} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-          <path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.5" />
+        <span className={selectedOption ? styles.value : styles.placeholder}>{selectedOption?.label ?? placeholder}</span>
+        <svg className={styles.chevron} viewBox="0 0 24 24" focusable="false">
+          <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
 
-      <ul
-        ref={listReference}
-        id={listId}
-        className={styles.menu}
-        role="listbox"
-        aria-labelledby={labelledBy}
-        aria-hidden={!isOpen}
-        inert={!isOpen}
-      >
+      <ul ref={listReference} className={styles.menu} inert={!isOpen}>
         {options.map((option, optionIndex) => (
           <li
             key={option.value}
-            id={`${id}-option-${optionIndex}`}
             className={styles.option}
-            role="option"
-            aria-selected={value === option.value}
+            data-selected={value === option.value}
             data-active={activeIndex === optionIndex}
             onPointerMove={() => {
               setActiveIndex(optionIndex);
@@ -259,17 +233,13 @@ export function Select({ id, name, labelledBy, placeholder, options, value, onCh
             }}
           >
             <span>{option.label}</span>
-            <svg className={styles.checkmark} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-              <path d="m5 12 4 4L19 6" stroke="currentColor" strokeWidth="1.5" />
+            <svg className={styles.checkmark} viewBox="0 0 24 24" focusable="false">
+              <path d="m5 12 4 4L19 6" />
             </svg>
           </li>
         ))}
       </ul>
-      {hasError && (
-        <p id={errorId} className={styles.validationError} role="alert">
-          Please choose an option.
-        </p>
-      )}
+      {hasError && <p className={styles.validationError}>Please choose an option.</p>}
     </div>
   );
 }

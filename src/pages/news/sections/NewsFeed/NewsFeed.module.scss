@@ -20,15 +20,6 @@
   row-gap: 100px;
 }
 
-.accessibleTitle {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .card {
   flex: 0 0 calc((100% - (var(--news-columns) - 1) * var(--news-gap)) / var(--news-columns));
   min-width: 0;
@@ -66,6 +57,9 @@
   border-radius: 50%;
   color: $colorInk;
   background: $colorPaper;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
   opacity: 0;
   transform: translateY(6px);
   transition:
@@ -82,7 +76,6 @@
 
 .date {
   margin-bottom: 4px;
-  color: $colorTextMuted;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -101,7 +94,6 @@
 
 .description {
   max-width: 440px;
-  color: $colorTextBody;
   font-size: 16px;
   line-height: 1.6;
 }

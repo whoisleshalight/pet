@@ -121,7 +121,7 @@ export function useCursorFollower(
                   "data-cursor-label",
                   "href",
                   "disabled",
-                  "aria-disabled",
+                  "data-scrollbar",
                   "contenteditable",
                   "hidden",
                   "inert",

@@ -26,8 +26,6 @@ export function ContactDetails() {
             src={studioExteriorLarge}
             srcSet={`${studioExteriorSmall} 960w, ${studioExteriorLarge} 1920w`}
             sizes="(max-width: 660px) calc(100vw - 40px), (min-width: 2160px) calc(100vw - 240px), 88.888vw"
-            width={1920}
-            height={1446}
             alt="Sunlit studio building with tall windows, trees, and cyclists passing by."
             fetchPriority="high"
             priority

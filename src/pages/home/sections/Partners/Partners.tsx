@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useRef } from "react";
 import { Container } from "../../../../components/ui/Container/index";
 import { Image } from "../../../../components/ui/Image/index";
 import { Section } from "../../../../components/ui/Section/index";
@@ -10,7 +10,6 @@ import teamImageSmall from "./assets/partners-team-960.webp";
 import styles from "./Partners.module.scss";
 
 export function Partners() {
-  const headingId = useId();
   const sectionReference = useRef<HTMLElement>(null);
   const titleReference = useRef<HTMLHeadingElement>(null);
 
@@ -18,17 +17,17 @@ export function Partners() {
   usePartnersAnimation(sectionReference);
 
   return (
-    <Section ref={sectionReference} className={styles.partners} aria-labelledby={headingId}>
+    <Section ref={sectionReference} className={styles.partners}>
       <Container>
         <div className={styles.sequence}>
           <div className={styles.introduction}>
-            <h2 ref={titleReference} id={headingId} className={styles.title}>
+            <h2 ref={titleReference} className={styles.title}>
               Our Partners
             </h2>
           </div>
 
           <div className={styles.logoStage}>
-            <ul className={styles.logoList} aria-label="Our partners">
+            <ul className={styles.logoList}>
               {partners.map((partner) => {
                 return (
                   <li key={partner.id} className={styles.logoCell} data-partner={partner.id}>
@@ -56,8 +55,6 @@ export function Partners() {
             src={teamImage}
             srcSet={`${teamImageSmall} 960w, ${teamImage} 1920w`}
             sizes="calc(100vw - 160px)"
-            width={1920}
-            height={1446}
             alt="A team discussing a project together in a sunlit studio."
             decoding="async"
           />

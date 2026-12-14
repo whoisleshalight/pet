@@ -1,4 +1,3 @@
-import { useId } from "react";
 import { Link } from "react-router";
 import { Container } from "../../ui/Container/index";
 import { Section } from "../../ui/Section/index";
@@ -11,16 +10,11 @@ type ErrorScreenProps = {
 };
 
 export function ErrorScreen({ statusCode, message, reloadDocument = false }: ErrorScreenProps) {
-  const titleIdentifier = useId();
-  const messageIdentifier = useId();
-
   return (
-    <Section className={styles.errorScreen} aria-labelledby={titleIdentifier} aria-describedby={messageIdentifier}>
+    <Section className={styles.errorScreen}>
       <Container className={styles.errorScreenContent}>
-        <h1 className={styles.errorScreenStatusCode} id={titleIdentifier}>
-          {statusCode}
-        </h1>
-        <p id={messageIdentifier}>{message}</p>
+        <h1 className={styles.errorScreenStatusCode}>{statusCode}</h1>
+        <p>{message}</p>
         <div>
           <Link viewTransition={!reloadDocument} className={styles.errorScreenHomeLink} to="/" reloadDocument={reloadDocument}>
             Back to Home

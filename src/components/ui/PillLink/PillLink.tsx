@@ -10,8 +10,8 @@ export function PillLink({ children, className, ...linkProps }: PillLinkProps) {
   return (
     <Link viewTransition {...linkProps} className={linkClassName}>
       <span>{children}</span>
-      <svg className={styles.arrow} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-        <path d="M4 12h15M12 5l7 7-7 7" stroke="currentColor" strokeWidth="1.8" />
+      <svg className={styles.arrow} viewBox="0 0 24 24" focusable="false">
+        <path d="M4 12h15M12 5l7 7-7 7" />
       </svg>
     </Link>
   );

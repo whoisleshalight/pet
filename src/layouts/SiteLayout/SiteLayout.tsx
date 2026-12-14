@@ -52,7 +52,7 @@ export function SiteLayout() {
     <>
       <Header headerReference={headerReference} variant={headerVariant} />
       <SmoothScroll contentReference={scrollContentReference} navigationKey={location.key}>
-        <div id="scroll-content" className={styles.scrollContent} ref={scrollContentReference}>
+        <div className={styles.scrollContent} ref={scrollContentReference}>
           <main
             className={`${styles.siteMain}${headerVariant === "expanded" ? ` ${styles.siteMainExpandedHeader}` : ""}`}
             id="main-content"
@@ -64,7 +64,7 @@ export function SiteLayout() {
           {shouldShowFooter && <Footer />}
         </div>
       </SmoothScroll>
-      {!isFullscreen && <Scrollbar contentReference={scrollContentReference} navigationKey={location.key} controlsId="scroll-content" />}
+      {!isFullscreen && <Scrollbar contentReference={scrollContentReference} navigationKey={location.key} />}
       <RouteScrollReset navigationKey={location.key} />
       <CursorFollower />
       <LocalClock className={styles.localClock} />

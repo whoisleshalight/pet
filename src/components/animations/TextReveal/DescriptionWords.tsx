@@ -15,7 +15,7 @@ export function DescriptionWords({ text }: DescriptionWordsProps) {
     return (
       <Fragment key={`${word}-${wordIndex}`}>
         {wordIndex > 0 && " "}
-        <span className={styles.word} aria-hidden="true">
+        <span className={styles.word}>
           {characters.map((character, characterIndex) => {
             const delay = (Math.abs(characterIndex - centerIndex) - centerDistance) * delayStep;
 

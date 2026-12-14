@@ -72,7 +72,7 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
                 const split = SplitText.create(heading, {
                   type: "words,chars",
                   tag: "span",
-                  aria: heading.hasAttribute("aria-hidden") ? "none" : "auto",
+                  aria: "none",
                   wordsClass: styles.textWord,
                   charsClass: styles.textCharacter,
                 });

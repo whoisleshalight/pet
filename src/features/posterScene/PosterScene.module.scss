@@ -32,12 +32,190 @@
 }
 
 .poster {
+  --poster-tilt: 0deg;
+  --poster-turn: 0deg;
+  --poster-blur: 0px;
+
   position: absolute;
   left: var(--poster-x);
   top: var(--poster-y);
   width: var(--poster-width);
   transform: translate(-50%, -50%);
   filter: blur(var(--poster-blur));
+}
+
+.poster[data-poster="upper-architecture"] {
+  --poster-x: 42%;
+  --poster-y: 16%;
+  --poster-width: 6.4%;
+  --poster-rotation: -26deg;
+  --poster-tilt: 20deg;
+  --poster-turn: -14deg;
+}
+
+.poster[data-poster="upper-red-objects"] {
+  --poster-x: 57.5%;
+  --poster-y: 26%;
+  --poster-width: 6.8%;
+  --poster-rotation: 28deg;
+  --poster-tilt: -18deg;
+}
+
+.poster[data-poster="upper-blue-fabric"] {
+  --poster-x: 66.8%;
+  --poster-y: 27.5%;
+  --poster-width: 5.1%;
+  --poster-rotation: -37deg;
+  --poster-turn: 24deg;
+  --poster-tilt: 12deg;
+}
+
+.poster[data-poster="left-signal"] {
+  --poster-x: 28.3%;
+  --poster-y: 45.5%;
+  --poster-width: 4.1%;
+  --poster-rotation: 7deg;
+  --poster-turn: 18deg;
+  --poster-tilt: -12deg;
+}
+
+.poster[data-poster="left-paper-flight"] {
+  --poster-x: 40.4%;
+  --poster-y: 38.5%;
+  --poster-width: 5.1%;
+  --poster-rotation: 29deg;
+  --poster-turn: -17deg;
+  --poster-blur: 1.1px;
+}
+
+.poster[data-poster="right-paper-flight"] {
+  --poster-x: 61.3%;
+  --poster-y: 47%;
+  --poster-width: 4.5%;
+  --poster-rotation: -15deg;
+  --poster-turn: 48deg;
+  --poster-blur: 1.6px;
+}
+
+.poster[data-poster="right-modern-essentials"] {
+  --poster-x: 75.2%;
+  --poster-y: 50.5%;
+  --poster-width: 5.2%;
+  --poster-rotation: 11deg;
+  --poster-tilt: 14deg;
+  --poster-turn: -12deg;
+}
+
+.poster[data-poster="lower-modern-essentials"] {
+  --poster-x: 34%;
+  --poster-y: 62%;
+  --poster-width: 6.1%;
+  --poster-rotation: -23deg;
+  --poster-turn: 19deg;
+}
+
+.poster[data-poster="lower-red-ladder"] {
+  --poster-x: 67%;
+  --poster-y: 63.5%;
+  --poster-width: 5.8%;
+  --poster-rotation: 22deg;
+  --poster-turn: -18deg;
+  --poster-tilt: -12deg;
+}
+
+.poster[data-poster="lower-noir-coat"] {
+  --poster-x: 55.2%;
+  --poster-y: 74%;
+  --poster-width: 6.3%;
+  --poster-rotation: -17deg;
+  --poster-turn: -21deg;
+  --poster-tilt: 9deg;
+  --poster-blur: 0.6px;
+}
+
+.poster[data-poster="lower-red-objects"] {
+  --poster-x: 31.7%;
+  --poster-y: 82%;
+  --poster-width: 5.4%;
+  --poster-rotation: -39deg;
+  --poster-tilt: 24deg;
+  --poster-turn: 14deg;
+}
+
+.poster[data-poster="bottom-paper-flight"] {
+  --poster-x: 43%;
+  --poster-y: 89.5%;
+  --poster-width: 6.5%;
+  --poster-rotation: 17deg;
+  --poster-tilt: 36deg;
+}
+
+.poster[data-poster="bottom-chair"] {
+  --poster-x: 63.7%;
+  --poster-y: 87.5%;
+  --poster-width: 5.6%;
+  --poster-rotation: 45deg;
+  --poster-tilt: 15deg;
+  --poster-turn: 22deg;
+}
+
+.poster[data-poster="outer-top-flight"] {
+  --poster-x: 50.5%;
+  --poster-y: -5%;
+  --poster-width: 7.2%;
+  --poster-rotation: -8deg;
+  --poster-blur: 3px;
+}
+
+.poster[data-poster="outer-left-ladder"] {
+  --poster-x: 0.5%;
+  --poster-y: 13%;
+  --poster-width: 8.5%;
+  --poster-rotation: -48deg;
+  --poster-turn: 20deg;
+  --poster-blur: 2.5px;
+}
+
+.poster[data-poster="outer-right-flight"] {
+  --poster-x: 97.5%;
+  --poster-y: 21%;
+  --poster-width: 9.5%;
+  --poster-rotation: 73deg;
+  --poster-tilt: 25deg;
+  --poster-blur: 2.5px;
+}
+
+.poster[data-poster="outer-bottom-chair"] {
+  --poster-x: 80.7%;
+  --poster-y: 96%;
+  --poster-width: 9.2%;
+  --poster-rotation: -42deg;
+  --poster-turn: -14deg;
+  --poster-blur: 2px;
+}
+
+.poster[data-poster="outer-bottom-fabric"] {
+  --poster-x: 47%;
+  --poster-y: 112%;
+  --poster-width: 8%;
+  --poster-rotation: 15deg;
+  --poster-blur: 2.5px;
+}
+
+.poster[data-poster="outer-left-architecture"] {
+  --poster-x: -3%;
+  --poster-y: 100%;
+  --poster-width: 9%;
+  --poster-rotation: 35deg;
+  --poster-blur: 2px;
+}
+
+.poster[data-poster="outer-top-coat"] {
+  --poster-x: 72%;
+  --poster-y: -11%;
+  --poster-width: 8%;
+  --poster-rotation: 37deg;
+  --poster-blur: 2.5px;
 }
 
 .reveal {
@@ -53,6 +231,7 @@
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 720 / 1019;
 }
 
 .perspective[data-prism] .image {
@@ -65,7 +244,6 @@
   display: block;
   width: 100%;
   height: 100%;
-  filter: var(--poster-filter);
   mask-image: linear-gradient(to bottom, $colorTransparent 10%, $colorInk 65%, $colorTransparent 100%);
   transform: translateY(8%) scaleY(1.12);
   transform-origin: center top;

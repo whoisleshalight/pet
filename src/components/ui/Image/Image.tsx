@@ -54,7 +54,6 @@ export function Image({
     <span
       className={`${styles.frame}${fill ? ` ${styles.fill}` : ""}${frameClassName ? ` ${frameClassName}` : ""}`}
       data-image-state={status}
-      aria-busy={status === "loading"}
     >
       <img
         {...imageProps}
@@ -76,7 +75,7 @@ export function Image({
           onError?.(event);
         }}
       />
-      <span className={styles.loader} aria-hidden="true">
+      <span className={styles.loader}>
         <span className={styles.spinner} />
       </span>
       {status === "error" && <span className={styles.errorMessage}>Image unavailable</span>}

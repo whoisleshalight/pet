@@ -41,10 +41,9 @@ export function HeaderBrand({ isExpanded, textReference }: HeaderBrandProps) {
       className={`${styles.siteHeaderBrand}${isExpanded ? ` ${styles.siteHeaderBrandExpanded}` : ""}`}
       to={routePaths.home}
       onClick={handleHomeClick}
-      aria-label="Home"
     >
       <span className={styles.brandAnimation}>
-        <span ref={textReference} className={styles.siteHeaderBrandText} aria-hidden="true">
+        <span ref={textReference} className={styles.siteHeaderBrandText}>
           {getAnimatedLetters(portfolio.shortName).map((letter, letterIndex) => (
             <span className={styles.siteHeaderBrandLetter} key={letterIndex}>
               <span className={styles.siteHeaderBrandLetterContent}>{letter}</span>
@@ -52,9 +51,7 @@ export function HeaderBrand({ isExpanded, textReference }: HeaderBrandProps) {
           ))}
         </span>
       </span>
-      <span className={styles.focusLabel} aria-hidden="true">
-        {portfolio.shortName}
-      </span>
+      <span className={styles.focusLabel}>{portfolio.shortName}</span>
     </Link>
   );
 }

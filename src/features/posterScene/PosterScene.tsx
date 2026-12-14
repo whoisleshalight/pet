@@ -1,5 +1,5 @@
 import { useId, useRef } from "react";
-import type { CSSProperties, RefObject } from "react";
+import type { RefObject } from "react";
 import type { PosterSceneDirection, PosterScenePlayback } from "./posterScenePlayback";
 import { posterFallbackItems } from "./posterItems";
 import { usePosterSceneAnimation } from "./usePosterSceneAnimation";
@@ -20,7 +20,6 @@ export function PosterScene({ isPageReady, playbackReference, direction = "outwa
   return (
     <div
       className={styles.scene}
-      aria-hidden="true"
       data-poster-scene
       data-hero-scene={direction === "outward" || undefined}
       data-contact-scene={direction === "inward" || undefined}
@@ -41,28 +40,16 @@ export function PosterScene({ isPageReady, playbackReference, direction = "outwa
         </defs>
       </svg>
       {posterFallbackItems.map((poster) => {
-        const posterStyle = {
-          "--poster-x": `${poster.horizontalPosition}%`,
-          "--poster-y": `${poster.verticalPosition}%`,
-          "--poster-width": `${poster.width}%`,
-          "--poster-rotation": `${poster.rotation}deg`,
-          "--poster-tilt": `${poster.tilt ?? 0}deg`,
-          "--poster-turn": `${poster.turn ?? 0}deg`,
-          "--poster-blur": `${poster.blur ?? 0}px`,
-          "--poster-filter": poster.hasPrism ? `url(#${prismIdentifier})` : "none",
-        } as CSSProperties;
-
         return (
-          <div key={poster.id} className={styles.poster} style={posterStyle} data-outer={poster.isOuter || undefined}>
+          <div key={poster.id} className={styles.poster} data-poster={poster.id} data-outer={poster.isOuter || undefined}>
             <div className={styles.reveal} data-hero-poster>
               <div className={styles.perspective} data-prism={poster.hasPrism || undefined}>
-                <img className={styles.image} src={poster.source} width={720} height={1019} alt="" decoding="async" draggable={false} />
+                <img className={styles.image} src={poster.source} alt="" decoding="async" draggable={false} />
                 {poster.hasPrism && (
                   <img
                     className={styles.prismTrail}
+                    style={{ filter: `url(#${prismIdentifier})` }}
                     src={poster.source}
-                    width={720}
-                    height={1019}
                     alt=""
                     decoding="async"
                     draggable={false}

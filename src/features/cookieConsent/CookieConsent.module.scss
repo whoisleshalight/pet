@@ -145,7 +145,6 @@
 }
 
 .description {
-  color: $colorTextMutedCool;
   font-size: var(--consent-unit);
   font-weight: 600;
   line-height: 1.1;
@@ -164,7 +163,6 @@
 }
 
 .state {
-  color: $colorTextMutedCool;
   font-size: calc(0.9375 * var(--consent-unit));
 }
 
@@ -199,7 +197,7 @@
   clip-path: inset(0 100% 0 0);
   transition: clip-path 350ms cubic-bezier(0.16, 1, 0.3, 1);
 
-  [aria-checked="true"] > & {
+  [data-checked="true"] > & {
     clip-path: inset(0);
   }
 }
@@ -215,7 +213,7 @@
   box-shadow: 0 calc(0.125 * var(--consent-unit)) calc(0.25 * var(--consent-unit)) $colorShadowKnob;
   transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1);
 
-  [aria-checked="true"] > & {
+  [data-checked="true"] > & {
     transform: translateX(var(--consent-unit));
   }
 }
@@ -254,7 +252,6 @@
 }
 
 .policyLink {
-  color: $colorTextMutedCool;
   font-size: calc(0.9375 * var(--consent-unit));
 }
 

@@ -12,7 +12,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
   const hasContinuation = Boolean(article.continuation?.length);
 
   return (
-    <section aria-label="Article content">
+    <section>
       <Container className={`${layoutStyles.container} ${styles.body}`}>
         <div className={`${layoutStyles.column} ${styles.textRow}`}>
           <div className={styles.paragraphs}>
@@ -25,9 +25,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
               </p>
             )}
           </div>
-          <span className={styles.sectionMarker} aria-hidden="true">
-            / A
-          </span>
+          <span className={styles.sectionMarker}>/ A</span>
         </div>
 
         {article.quote && (
@@ -46,9 +44,7 @@ export function ArticleBody({ article }: ArticleBodyProps) {
                 {portfolio.firstName} {portfolio.lastName}
               </p>
             </div>
-            <span className={styles.sectionMarker} aria-hidden="true">
-              / B
-            </span>
+            <span className={styles.sectionMarker}>/ B</span>
           </div>
         )}
       </Container>

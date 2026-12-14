@@ -20,7 +20,6 @@
 }
 
 .category {
-  color: $colorTextSubtle;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -35,7 +34,6 @@
 
 .description {
   max-width: 60ch;
-  color: $colorTextSecondary;
   font-size: clamp(16px, 1.12vw, 18px);
   line-height: 1.65;
 }

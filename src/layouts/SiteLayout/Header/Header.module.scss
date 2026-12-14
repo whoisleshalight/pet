@@ -53,7 +53,7 @@
   background-size: 100% 1px;
 }
 
-.navigationLink[aria-current="page"] {
+.navigationLink[data-active="true"] {
   background-size: 100% 1px;
 }
 

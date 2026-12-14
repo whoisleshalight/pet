@@ -1,4 +1,4 @@
-import { useContext, useId, useRef } from "react";
+import { useContext, useRef } from "react";
 import { DeferredResourcesContext } from "../../../../features/resourceLoading/DeferredResourcesContext";
 import { PosterScene } from "../../../../features/posterScene/PosterScene";
 import type { PosterScenePlayback } from "../../../../features/posterScene/posterScenePlayback";
@@ -10,17 +10,16 @@ const applicationUrl = "https://app.premotio.com";
 export function Contact() {
   const sectionReference = useRef<HTMLElement>(null);
   const playbackReference = useRef<PosterScenePlayback>(null);
-  const titleIdentifier = useId();
   const isPageReady = useContext(DeferredResourcesContext);
   const isSceneEnabled = useContactAnimation(sectionReference, playbackReference);
 
   return (
-    <section ref={sectionReference} id="contact" className={styles.contact} aria-labelledby={titleIdentifier}>
+    <section ref={sectionReference} id="contact" className={styles.contact}>
       <PosterScene direction="inward" isPageReady={isPageReady && isSceneEnabled} playbackReference={playbackReference} />
       <div className={styles.content}>
         <div className={styles.words}>
-          <h2 id={titleIdentifier} className={styles.title} aria-label="Put your work in. See where it (moves)">
-            <span aria-hidden="true">
+          <h2 className={styles.title}>
+            <span>
               Put your work in. See where{" "}
               <span className={styles.bracket}>
                 it (
@@ -40,24 +39,16 @@ export function Contact() {
         <div className={styles.actions}>
           <a className={`${styles.actionLink} ${styles.primaryLink}`} href={applicationUrl} target="_blank" rel="noopener noreferrer">
             <span className={styles.actionContent}>
-              <span className={styles.leadingArrow} aria-hidden="true">
-                →
-              </span>
+              <span className={styles.leadingArrow}>→</span>
               <span className={styles.actionLabel}>Start creating</span>
-              <span className={styles.trailingArrow} aria-hidden="true">
-                →
-              </span>
+              <span className={styles.trailingArrow}>→</span>
             </span>
           </a>
           <a className={`${styles.actionLink} ${styles.secondaryLink}`} href={applicationUrl} target="_blank" rel="noopener noreferrer">
             <span className={styles.actionContent}>
-              <span className={styles.leadingArrow} aria-hidden="true">
-                →
-              </span>
+              <span className={styles.leadingArrow}>→</span>
               <span className={styles.actionLabel}>Explore presets</span>
-              <span className={styles.trailingArrow} aria-hidden="true">
-                →
-              </span>
+              <span className={styles.trailingArrow}>→</span>
             </span>
           </a>
         </div>

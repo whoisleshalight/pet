@@ -15,7 +15,7 @@ export function Hero() {
   useHeroAnimation(heroReference, isPageReady, scenePlaybackReference);
 
   return (
-    <Section ref={heroReference} className={styles.hero} aria-label="Creative portfolio">
+    <Section ref={heroReference} className={styles.hero}>
       <PosterScene isPageReady={isPageReady} playbackReference={scenePlaybackReference} />
     </Section>
   );

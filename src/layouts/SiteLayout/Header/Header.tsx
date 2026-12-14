@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import type { RefObject } from "react";
-import { NavLink, useLocation } from "react-router";
+import { Link, matchPath, useLocation } from "react-router";
 import { routePaths } from "../../../app/router/routePaths";
 import { Container } from "../../../components/ui/Container/index";
 import { HeaderBrand } from "./HeaderBrand";
@@ -45,13 +45,18 @@ export function Header({ headerReference, variant = "compact" }: HeaderProps) {
       <Container ref={containerReference} className={styles.siteHeaderContainer}>
         <HeaderBrand isExpanded={isHeaderExpanded} textReference={brandTextReference} />
         {isHeaderExpanded && <HeaderIntroduction titleReference={titleReference} descriptionReference={descriptionReference} />}
-        <nav ref={navigationReference} className={styles.siteHeaderNavigation} aria-label="Main navigation">
+        <nav ref={navigationReference} className={styles.siteHeaderNavigation}>
           <ul className={styles.siteHeaderLinks}>
             {navigationItems.map((navigationItem) => (
               <li key={navigationItem.path}>
-                <NavLink viewTransition={navigationItem.path !== pathname} to={navigationItem.path} className={styles.navigationLink}>
+                <Link
+                  viewTransition={navigationItem.path !== pathname}
+                  to={navigationItem.path}
+                  className={styles.navigationLink}
+                  data-active={Boolean(matchPath({ path: navigationItem.path, end: false }, pathname))}
+                >
                   {navigationItem.label}
-                </NavLink>
+                </Link>
               </li>
             ))}
           </ul>

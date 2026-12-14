@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import type { MouseEvent } from "react";
-import { NavLink, useLocation } from "react-router";
+import { Link, matchPath, useLocation } from "react-router";
 import { Container } from "../../../components/ui/Container/index";
 import { portfolio } from "../../../config/portfolio";
 import { scrollToTop } from "../../../lib/scroll";
@@ -48,7 +48,7 @@ export function Footer() {
           <div className={styles.masthead}>
             <div className={styles.brand}>
               <span className={styles.brandText}>{portfolio.shortName}</span>
-              <span className={styles.brandCurtain} aria-hidden="true">
+              <span className={styles.brandCurtain}>
                 {brandBlinds.map((blind) => {
                   return <span key={blind} className={styles.brandBlind} />;
                 })}
@@ -57,34 +57,36 @@ export function Footer() {
           </div>
 
           <div className={styles.columns}>
-            <nav className={styles.linkGroup} aria-label="Footer navigation">
+            <nav className={styles.linkGroup}>
               <h2 className={styles.groupTitle}>Navigation</h2>
               <ul className={styles.linkList}>
                 {navigationLinks.map((navigationLink) => {
                   return (
                     <li key={navigationLink.path}>
-                      <NavLink
+                      <Link
                         viewTransition={navigationLink.path !== pathname}
                         to={navigationLink.path}
                         className={styles.footerLink}
-                        end={navigationLink.path === routePaths.home}
+                        data-active={Boolean(
+                          matchPath({ path: navigationLink.path, end: navigationLink.path === routePaths.home }, pathname),
+                        )}
                         onClick={navigationLink.path === routePaths.home ? handleHomeClick : undefined}
                       >
                         {navigationLink.label}
-                      </NavLink>
+                      </Link>
                     </li>
                   );
                 })}
               </ul>
             </nav>
 
-            <nav className={styles.linkGroup} aria-label="Social links">
+            <nav className={styles.linkGroup}>
               <h2 className={styles.groupTitle}>Social</h2>
               <ul className={styles.linkList}>
                 {socialLinks.map((label) => {
                   return (
                     <li key={label}>
-                      <a href="#" className={styles.footerLink} aria-disabled="true" onClick={preventPlaceholderNavigation}>
+                      <a href="#" className={styles.footerLink} onClick={preventPlaceholderNavigation}>
                         {label}
                       </a>
                     </li>
@@ -93,15 +95,20 @@ export function Footer() {
               </ul>
             </nav>
 
-            <nav className={styles.linkGroup} aria-label="Legal links">
+            <nav className={styles.linkGroup}>
               <h2 className={styles.groupTitle}>Legal</h2>
               <ul className={styles.linkList}>
                 {legalLinks.map((legalLink) => {
                   return (
                     <li key={legalLink.path}>
-                      <NavLink viewTransition={legalLink.path !== pathname} to={legalLink.path} className={styles.footerLink}>
+                      <Link
+                        viewTransition={legalLink.path !== pathname}
+                        to={legalLink.path}
+                        className={styles.footerLink}
+                        data-active={Boolean(matchPath({ path: legalLink.path, end: false }, pathname))}
+                      >
                         {legalLink.label}
-                      </NavLink>
+                      </Link>
                     </li>
                   );
                 })}

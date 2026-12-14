@@ -30,7 +30,6 @@ export function useScrollbar(
 
       let measureFrame = 0;
       let activeLine: Element | null = null;
-      let previousPercentage = -1;
 
       const updateProgress = () => {
         const { maxScroll } = metricsReference.current;
@@ -46,12 +45,6 @@ export function useScrollbar(
           activeLine?.removeAttribute("data-active");
           nextLine?.setAttribute("data-active", "");
           activeLine = nextLine ?? null;
-        }
-
-        const percentage = Math.round(progress * 100);
-        if (percentage !== previousPercentage) {
-          scrollbar.setAttribute("aria-valuenow", String(percentage));
-          previousPercentage = percentage;
         }
       };
 

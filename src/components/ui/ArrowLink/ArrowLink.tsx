@@ -18,9 +18,9 @@ export function ArrowLink({ children, className, arrowDirection = "right", arrow
   const linkClassName = className ? `${styles.link} ${className}` : styles.link;
   const arrowClassName = arrowDirection === "right" ? `${styles.arrow} ${styles.right}` : styles.arrow;
   const arrow = (
-    <span className={styles.arrowViewport} aria-hidden="true">
-      <svg className={arrowClassName} viewBox="0 0 24 24" fill="none" focusable="false">
-        <path d={arrowPaths[arrowDirection]} stroke="currentColor" strokeWidth={arrowDirection === "right" ? 1.8 : 1.5} />
+    <span className={styles.arrowViewport}>
+      <svg className={arrowClassName} viewBox="0 0 24 24" focusable="false">
+        <path d={arrowPaths[arrowDirection]} />
       </svg>
     </span>
   );

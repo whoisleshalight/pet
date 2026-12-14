@@ -83,7 +83,7 @@
 .textInput,
 .messageInput {
   &::placeholder {
-    color: $colorTextSubtle;
+    color: inherit;
     opacity: 1;
   }
 }
@@ -120,7 +120,6 @@
 }
 
 .legalNotice {
-  color: $colorTextSecondary;
   font-size: clamp(14px, 1.05vw, 16px);
   line-height: 1.65;
 }
@@ -156,7 +155,6 @@
 }
 
 .previewNotice {
-  color: $colorTextSecondary;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -165,6 +163,9 @@
   flex-shrink: 0;
   width: var(--action-unit);
   height: var(--action-unit);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
 }
 
 @media (max-width: 1199px) {

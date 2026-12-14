@@ -6,7 +6,6 @@
   --select-menu-background: #{$colorSurfaceControl};
   --select-option-active-background: #{$colorSurfaceControlActive};
   --select-color: #{$colorInk};
-  --select-placeholder-color: #{$colorTextSubtle};
   --select-padding: 18px;
   --select-menu-gap: 8px;
   --select-duration: 220ms;
@@ -67,8 +66,11 @@
   overflow-wrap: anywhere;
 }
 
-.placeholder {
-  color: var(--select-placeholder-color);
+.chevron,
+.checkmark {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
 }
 
 .chevron {
@@ -125,7 +127,7 @@
   transition: opacity 160ms ease;
 }
 
-.option[aria-selected="true"] .checkmark {
+.option[data-selected="true"] .checkmark {
   opacity: 1;
 }
 

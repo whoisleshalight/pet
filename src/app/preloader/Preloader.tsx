@@ -51,7 +51,6 @@ export function Preloader({ isPageReady, onReveal, onComplete }: PreloaderProps)
       const updateCounter = () => {
         const percentage = Math.round(progress.percentage);
         counter.textContent = String(percentage);
-        preloader.setAttribute("aria-valuenow", String(percentage));
       };
 
       const revealPage = contextSafe(() => {
@@ -125,16 +124,8 @@ export function Preloader({ isPageReady, onReveal, onComplete }: PreloaderProps)
   );
 
   return (
-    <div
-      ref={preloaderReference}
-      className={styles.preloader}
-      role="progressbar"
-      aria-label="Loading page"
-      aria-valuemin={1}
-      aria-valuemax={100}
-      aria-valuenow={1}
-    >
-      <div ref={meterReference} className={styles.meter} aria-hidden="true">
+    <div ref={preloaderReference} className={styles.preloader}>
+      <div ref={meterReference} className={styles.meter}>
         <div className={styles.counter}>
           <span ref={counterReference}>1</span>
           <span>%</span>

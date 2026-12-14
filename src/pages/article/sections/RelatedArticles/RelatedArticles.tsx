@@ -1,4 +1,3 @@
-import { useId } from "react";
 import { Link } from "react-router";
 import { routePaths } from "../../../../app/router/routePaths";
 import { Container } from "../../../../components/ui/Container/index";
@@ -13,20 +12,16 @@ interface RelatedArticlesProps {
 }
 
 export function RelatedArticles({ articles }: RelatedArticlesProps) {
-  const headingId = useId();
-
   if (articles.length === 0) {
     return null;
   }
 
   return (
-    <section aria-labelledby={headingId}>
+    <section>
       <Container className={layoutStyles.container}>
         <div className={layoutStyles.column}>
           <div className={styles.headingRow}>
-            <h2 id={headingId} className={styles.title}>
-              Read More
-            </h2>
+            <h2 className={styles.title}>Read More</h2>
             <PillLink to={routePaths.news}>All News</PillLink>
           </div>
 
@@ -46,9 +41,7 @@ export function RelatedArticles({ articles }: RelatedArticlesProps) {
                         loading="lazy"
                         decoding="async"
                       />
-                      <span className={styles.cardArrow} aria-hidden="true">
-                        ↗
-                      </span>
+                      <span className={styles.cardArrow}>↗</span>
                     </div>
                     <div className={styles.cardText}>
                       <time className={styles.date} dateTime={article.date}>

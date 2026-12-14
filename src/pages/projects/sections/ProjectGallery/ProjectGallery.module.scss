@@ -53,15 +53,6 @@
 	letter-spacing: -0.05em;
 }
 
-.accessibleText {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
-}
-
 .projects {
 	display: flex;
 	flex-direction: column;

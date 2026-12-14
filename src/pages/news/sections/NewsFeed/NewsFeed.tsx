@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useRef } from "react";
 import { Link } from "react-router";
 import { routePaths } from "../../../../app/router/routePaths";
 import { Image } from "../../../../components/ui/Image/index";
@@ -8,7 +8,6 @@ import newsImageStyles from "../../../../features/news/NewsImage.module.scss";
 import styles from "./NewsFeed.module.scss";
 
 export function NewsFeed() {
-  const headingId = useId();
   const sectionReference = useRef<HTMLElement>(null);
   const galleryReference = useRef<HTMLDivElement>(null);
 
@@ -18,10 +17,7 @@ export function NewsFeed() {
   });
 
   return (
-    <section ref={sectionReference} className={styles.newsFeed} aria-labelledby={headingId}>
-      <h1 id={headingId} className={styles.accessibleTitle}>
-        News
-      </h1>
+    <section ref={sectionReference} className={styles.newsFeed}>
       <div ref={galleryReference} className={styles.gallery}>
         {newsItems.map((newsItem, itemIndex) => {
           return (
@@ -38,8 +34,8 @@ export function NewsFeed() {
                     priority={itemIndex < 3}
                     decoding="async"
                   />
-                  <svg className={styles.imageArrow} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M5 19 19 5M5 5h14v14" stroke="currentColor" strokeWidth="1.5" />
+                  <svg className={styles.imageArrow} viewBox="0 0 24 24">
+                    <path d="M5 19 19 5M5 5h14v14" />
                   </svg>
                 </div>
 

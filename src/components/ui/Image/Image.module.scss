@@ -52,7 +52,7 @@
   width: 32px;
   height: 32px;
   border: 3px solid $colorSpinnerTrack;
-  border-top-color: $colorTextSecondary;
+  border-top-color: $colorInk;
   border-radius: 50%;
   animation: spin 800ms linear infinite;
 }
@@ -64,7 +64,6 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
-  color: $colorTextImageFallback;
   font-size: 14px;
   line-height: 1.4;
   text-align: center;

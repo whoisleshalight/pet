@@ -1,4 +1,4 @@
-import { Fragment, useId, useRef } from "react";
+import { Fragment, useRef } from "react";
 import { DescriptionWords } from "../../../../components/animations/TextReveal/DescriptionWords";
 import { Container } from "../../../../components/ui/Container/index";
 import { Section } from "../../../../components/ui/Section/index";
@@ -7,22 +7,21 @@ import { serviceItems } from "./serviceItems";
 import styles from "./Services.module.scss";
 
 export function Services() {
-  const headingId = useId();
   const sectionReference = useRef<HTMLElement>(null);
 
   useServicesAnimation(sectionReference);
 
   return (
-    <Section ref={sectionReference} id="services" className={styles.services} aria-labelledby={headingId}>
+    <Section ref={sectionReference} id="services" className={styles.services}>
       <Container className={styles.layout}>
         <div className={styles.introductionColumn}>
           <div className={styles.introduction}>
-            <h2 id={headingId} className={styles.title} aria-label="My Services">
+            <h2 className={styles.title}>
               {["My", "Services"].map((word, wordIndex) => {
                 return (
                   <Fragment key={word}>
                     {wordIndex > 0 && " "}
-                    <span className={styles.titleWord} aria-hidden="true">
+                    <span className={styles.titleWord}>
                       {Array.from(word).map((letter, letterIndex) => {
                         return (
                           <span key={`${word}-${letterIndex}`} className={styles.titleLetter}>
@@ -42,12 +41,12 @@ export function Services() {
           {serviceItems.map((service) => {
             return (
               <li key={service.id} className={styles.service}>
-                <span className={styles.serviceIndex} aria-hidden="true">
+                <span className={styles.serviceIndex}>
                   <span className={styles.indexText}>{service.index} /</span>
                 </span>
 
                 <div className={styles.serviceBody}>
-                  <h3 className={styles.description} aria-label={service.description}>
+                  <h3 className={styles.description}>
                     <DescriptionWords text={service.description} />
                   </h3>
 

@@ -24,17 +24,14 @@ export function LetsTalk() {
   const [isPreviewValidated, setIsPreviewValidated] = useState(false);
 
   return (
-    <Section className={styles.letsTalk} aria-labelledby="lets-talk-title">
+    <Section className={styles.letsTalk}>
       <Container className={styles.container}>
         <div className={styles.layout}>
           <div className={styles.content}>
-            <h1 id="lets-talk-title" className={styles.title}>
-              Let’s Talk!
-            </h1>
+            <h1 className={styles.title}>Let’s Talk!</h1>
 
             <form
               className={styles.form}
-              aria-labelledby="lets-talk-title"
               onSubmit={(event) => {
                 event.preventDefault();
                 setIsPreviewValidated(true);
@@ -42,52 +39,31 @@ export function LetsTalk() {
             >
               <p className={styles.sentence}>
                 <span>Hey Oleksii, my name is</span>
-                <input
-                  className={styles.textInput}
-                  type="text"
-                  name="name"
-                  autoComplete="name"
-                  aria-label="Your name"
-                  placeholder="Your Name *"
-                  required
-                />
+                <input className={styles.textInput} type="text" name="name" autoComplete="name" placeholder="Your Name *" required />
                 <span>and I’m writing from</span>
-                <input
-                  className={styles.textInput}
-                  type="text"
-                  name="company"
-                  autoComplete="organization"
-                  aria-label="Company name"
-                  placeholder="Company Name"
-                />
+                <input className={styles.textInput} type="text" name="company" autoComplete="organization" placeholder="Company Name" />
                 <span>.</span>
                 <label htmlFor="contact-message">I’m getting in touch because I’d like to</label>
                 <textarea id="contact-message" className={styles.messageInput} name="message" placeholder="Message *" required />
               </p>
 
               <div className={styles.sentence}>
-                <label id="contact-budget-label" htmlFor="contact-budget">
-                  My budget is roughly
-                </label>
+                <label htmlFor="contact-budget">My budget is roughly</label>
                 <Select
                   id="contact-budget"
                   className={styles.budgetInput}
                   name="budget"
-                  labelledBy="contact-budget-label"
                   placeholder="Select a Budget *"
                   options={budgetOptions}
                   value={budget}
                   onChange={setBudget}
                   required
                 />
-                <label id="contact-timeframe-label" htmlFor="contact-timeframe">
-                  and I’d like to start
-                </label>
+                <label htmlFor="contact-timeframe">and I’d like to start</label>
                 <Select
                   id="contact-timeframe"
                   className={styles.timeframeInput}
                   name="timeframe"
-                  labelledBy="contact-timeframe-label"
                   placeholder="Choose a Timeframe *"
                   options={timeframeOptions}
                   value={timeframe}
@@ -123,13 +99,13 @@ export function LetsTalk() {
                 </p>
               </div>
 
-              <p className={styles.previewNotice} role="status">
+              <p className={styles.previewNotice}>
                 {isPreviewValidated ? "The form is complete. Sending is not connected yet." : "Form preview. Messages are not sent yet."}
               </p>
               <button className={styles.submitButton} type="submit">
                 <span>Get in Touch</span>
-                <svg className={styles.submitArrow} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-                  <path d="M4 12h15M12 5l7 7-7 7" stroke="currentColor" strokeWidth="1.8" />
+                <svg className={styles.submitArrow} viewBox="0 0 24 24" focusable="false">
+                  <path d="M4 12h15M12 5l7 7-7 7" />
                 </svg>
               </button>
             </form>

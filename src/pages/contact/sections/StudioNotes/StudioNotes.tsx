@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useRef } from "react";
 import { routePaths } from "../../../../app/router/routePaths";
 import { Container } from "../../../../components/ui/Container/index";
 import { PillLink } from "../../../../components/ui/PillLink/index";
@@ -9,7 +9,6 @@ import { studioNoteItems } from "./studioNoteItems";
 import styles from "./StudioNotes.module.scss";
 
 export function StudioNotes() {
-  const headingId = useId();
   const sectionReference = useRef<HTMLElement>(null);
 
   useStudioNotesAnimation({
@@ -17,13 +16,11 @@ export function StudioNotes() {
   });
 
   return (
-    <Section ref={sectionReference} className={styles.studioNotes} aria-labelledby={headingId}>
+    <Section ref={sectionReference} className={styles.studioNotes}>
       <Container className={styles.layout}>
         <div className={styles.content}>
           <div className={styles.headingRow}>
-            <h2 id={headingId} className={styles.title}>
-              News
-            </h2>
+            <h2 className={styles.title}>News</h2>
             <PillLink to={routePaths.news}>Show More</PillLink>
           </div>
 

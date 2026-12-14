@@ -12,27 +12,17 @@ interface ProjectOverviewProps {
 
 export function ProjectOverview({ project }: ProjectOverviewProps) {
   return (
-    <Section className={styles.overview} aria-labelledby="project-title">
+    <Section className={styles.overview}>
       <Container className={styles.container}>
         <header className={styles.introduction}>
           <p className={styles.category}>{project.category}</p>
-          <h1 id="project-title" className={styles.title}>
-            {project.title}
-          </h1>
+          <h1 className={styles.title}>{project.title}</h1>
           <p className={styles.description}>{project.description}</p>
         </header>
 
-        <Image
-          frameClassName={styles.imageFrame}
-          className={styles.image}
-          src={project.imageLarge}
-          alt={project.imageAlt}
-          width={1536}
-          height={1536}
-          priority
-        />
+        <Image frameClassName={styles.imageFrame} className={styles.image} src={project.imageLarge} alt={project.imageAlt} priority />
 
-        <nav className={styles.actions} aria-label="Project navigation">
+        <nav className={styles.actions}>
           <PillLink to={routePaths.projects}>All projects</PillLink>
           <PillLink to={routePaths.contact}>Start a project</PillLink>
         </nav>

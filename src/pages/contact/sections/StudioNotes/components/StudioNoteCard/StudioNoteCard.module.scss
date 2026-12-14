@@ -61,7 +61,6 @@
 }
 
 .date {
-  color: $colorTextSubtle;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.7;
@@ -81,7 +80,6 @@
 
 .noteDescription {
   max-width: 90%;
-  color: $colorTextSecondary;
   font-size: clamp(14px, 1.05vw, 16px);
   font-weight: 500;
   line-height: 1.65;

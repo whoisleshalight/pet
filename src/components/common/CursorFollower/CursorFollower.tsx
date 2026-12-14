@@ -17,7 +17,6 @@ export function CursorFollower() {
       className={styles.cursorFollower}
       data-departing={isDeparting ? "" : undefined}
       data-transitioning={isTransitioning ? "" : undefined}
-      aria-hidden="true"
     >
       <span className={styles.circle} />
       <span ref={labelReference} className={styles.label} />

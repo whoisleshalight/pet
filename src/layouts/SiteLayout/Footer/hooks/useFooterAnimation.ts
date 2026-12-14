@@ -28,8 +28,6 @@ export function useFooterAnimation(footerReference: RefObject<HTMLElement | null
 
           // Compensate for scrolling inside the footer's moving clip. The panel
           // stays visually fixed until the content above has uncovered it.
-          gsap.set(footer, { overflow: "clip" });
-
           gsap.fromTo(
             panel,
             {

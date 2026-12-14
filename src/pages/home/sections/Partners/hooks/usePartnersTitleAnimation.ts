@@ -29,7 +29,7 @@ export function usePartnersTitleAnimation(titleReference: RefObject<HTMLHeadingE
             const split = SplitText.create(title, {
               type: "words,chars",
               tag: "span",
-              aria: "auto",
+              aria: "none",
               wordsClass: textStyles.word,
               charsClass: textStyles.character,
             });

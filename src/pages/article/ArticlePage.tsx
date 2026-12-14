@@ -25,7 +25,7 @@ export function ArticlePage() {
   const relatedArticles = newsItems.filter((newsItem) => newsItem.slug !== article.slug).slice(0, 2);
 
   return (
-    <article className={styles.article} aria-labelledby="article-title">
+    <article className={styles.article}>
       <ArticleHero article={article} position={articlePosition} total={newsItems.length} />
       <ArticleBody article={article} />
       <RelatedArticles articles={relatedArticles} />

@@ -4,7 +4,6 @@ import { applicationRouter } from "./router/applicationRouter";
 import { Preloader } from "./preloader/Preloader";
 import { DeferredResourcesContext } from "../features/resourceLoading/DeferredResourcesContext";
 import { InitialLoadingContext } from "../features/resourceLoading/InitialLoadingContext";
-import styles from "./App.module.scss";
 
 function subscribeToRouter(onChange: () => void) {
   return applicationRouter.subscribe(onChange);
@@ -28,7 +27,7 @@ export function App() {
   return (
     <InitialLoadingContext.Provider value={isLoading}>
       <DeferredResourcesContext.Provider value={!isLoading}>
-        <div className={styles.pageContent} data-loading={isLoading || undefined} inert={isPreloaderVisible} aria-busy={isLoading}>
+        <div inert={isPreloaderVisible}>
           <RouterProvider router={applicationRouter} />
         </div>
         {isPreloaderVisible && <Preloader isPageReady={isPageReady} onReveal={handlePageReveal} onComplete={handleLoadingComplete} />}

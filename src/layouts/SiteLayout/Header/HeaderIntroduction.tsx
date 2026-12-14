@@ -12,9 +12,9 @@ export function HeaderIntroduction({ titleReference, descriptionReference }: Hea
   return (
     <>
       <div ref={titleReference} className={styles.siteHeaderTitle}>
-        <h1 className={styles.siteHeaderName} aria-label={`${portfolio.firstName} ${portfolio.lastName}`}>
+        <h1 className={styles.siteHeaderName}>
           {[portfolio.firstName, portfolio.lastName].map((name, nameIndex) => (
-            <span className={styles.siteHeaderWordMask} key={nameIndex} aria-hidden="true">
+            <span className={styles.siteHeaderWordMask} key={nameIndex}>
               <span className={styles.siteHeaderWord}>
                 {getAnimatedLetters(name).map((letter, letterIndex) => (
                   <span className={styles.siteHeaderLetter} key={letterIndex}>

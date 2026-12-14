@@ -104,7 +104,6 @@
 .emptyFrame {
   padding: calc(var(--frame-inset) - 1px);
   border: 1px dashed $colorCharcoal;
-  color: $colorTextMutedCool;
 }
 
 @media (prefers-reduced-motion: no-preference) {

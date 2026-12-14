@@ -18,7 +18,7 @@ export function NotFoundTimeline() {
   useNotFoundTimeline(timelineReference);
 
   return (
-    <div ref={timelineReference} className={styles.timeline} aria-hidden="true">
+    <div ref={timelineReference} className={styles.timeline}>
       <span className={styles.timecode}>0:04.04</span>
       <span className={styles.playhead} />
       <div className={styles.track}>
@@ -28,7 +28,7 @@ export function NotFoundTimeline() {
             return (
               <span key={frame.id} className={styles.frame}>
                 {frame.source ? (
-                  <img className={styles.poster} src={frame.source} alt="" width={720} height={1019} decoding="async" draggable={false} />
+                  <img className={styles.poster} src={frame.source} alt="" decoding="async" draggable={false} />
                 ) : (
                   <span className={styles.emptyFrame}>404</span>
                 )}

@@ -19,14 +19,10 @@ export function StudioNoteCard({ note }: StudioNoteCardProps) {
             className={`${styles.noteImage} ${newsImageStyles.image}`}
             data-news-image={note.id}
             src={note.image}
-            width={771}
-            height={1024}
             alt={note.imageAlt}
             decoding="async"
           />
-          <span className={styles.imageArrow} aria-hidden="true">
-            ↗
-          </span>
+          <span className={styles.imageArrow}>↗</span>
         </div>
 
         <div className={styles.noteText}>

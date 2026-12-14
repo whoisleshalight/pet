@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useRef } from "react";
 import { Link } from "react-router";
 import { routePaths } from "../../../../app/router/routePaths";
 import { Container } from "../../../../components/ui/Container/index";
@@ -13,19 +13,14 @@ const tickerGroups = ["original", "duplicate"];
 const tickerCharacters = Array.from("Featured\u00a0Project.\u00a0");
 
 export function FeaturedProject() {
-  const headingId = useId();
   const tickersReference = useRef<HTMLDivElement>(null);
 
   useFeaturedProjectTickers(tickersReference);
 
   return (
-    <Section className={styles.featuredProject} aria-labelledby={headingId}>
+    <Section className={styles.featuredProject}>
       <Container className={styles.projectContainer}>
-        <h2 id={headingId} className={styles.accessibleTitle}>
-          Featured Project
-        </h2>
-
-        <div ref={tickersReference} className={styles.tickers} aria-hidden="true">
+        <div ref={tickersReference} className={styles.tickers}>
           {["muted", "dark"].map((tone) => {
             return (
               <div
@@ -60,20 +55,12 @@ export function FeaturedProject() {
           })}
         </div>
 
-        <Link
-          viewTransition
-          className={styles.projectCard}
-          data-cursor-label="View"
-          to={`${routePaths.projects}/golden-hour`}
-          aria-label="Golden Hour — view project"
-        >
+        <Link viewTransition className={styles.projectCard} data-cursor-label="View" to={`${routePaths.projects}/golden-hour`}>
           <div className={styles.projectMedia}>
             <Image
               fill
               className={styles.projectImage}
               src={featuredProject.image}
-              width={768}
-              height={1024}
               alt="A close-up of a blue eye behind translucent, pale blue fabric."
               decoding="async"
             />

@@ -3,8 +3,7 @@ export type CursorAppearance = { mode: "hidden" | "default" | "link" } | { mode:
 const actionSelector = [
   "a[href]",
   "button",
-  '[role="button"]',
-  '[role="scrollbar"]',
+  "[data-scrollbar]",
   "summary",
   'input[type="submit"]',
   'input[type="button"]',
@@ -22,8 +21,6 @@ const nativeCursorSelector = [
   "video[controls]",
   "audio[controls]",
   ":disabled",
-  // Placeholder links retain the same cursor treatment as other text links.
-  '[aria-disabled="true"]:not(a[href])',
 ].join(", ");
 
 export function getCursorAppearance(element: Element | null): CursorAppearance {

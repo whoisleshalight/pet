@@ -1,4 +1,4 @@
-import { useCallback, useContext, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router";
 import { InitialLoadingContext } from "../resourceLoading/InitialLoadingContext";
@@ -21,8 +21,6 @@ export function CookieConsent() {
   const rootReference = useRef<HTMLDivElement>(null);
   const headingReference = useRef<HTMLHeadingElement>(null);
   const openerReference = useRef<HTMLElement | null>(null);
-  const titleIdentifier = useId();
-  const descriptionIdentifier = useId();
 
   useCookieConsentAnimation(rootReference, view, isReady);
 
@@ -96,7 +94,7 @@ export function CookieConsent() {
   return createPortal(
     <div className={styles.overlay}>
       <div ref={rootReference} className={styles.consent} inert={!isReady || view === "closed"}>
-        <div className={styles.bar} data-consent-bar role="group" aria-label="Cookie consent" inert={view !== "bar"}>
+        <div className={styles.bar} data-consent-bar inert={view !== "bar"}>
           <p className={styles.message}>Can we use analytics cookies?</p>
           <div className={styles.choice}>
             <button type="button" className={styles.textButton} onClick={openPreferences}>
@@ -111,24 +109,13 @@ export function CookieConsent() {
               </button>
             </div>
           </div>
-          {storageError && (
-            <p className={styles.barError} role="alert">
-              {storageError}
-            </p>
-          )}
+          {storageError && <p className={styles.barError}>{storageError}</p>}
         </div>
 
-        <div
-          className={styles.panel}
-          data-consent-panel
-          role="dialog"
-          aria-labelledby={titleIdentifier}
-          aria-describedby={descriptionIdentifier}
-          inert={view !== "preferences"}
-        >
+        <div className={styles.panel} data-consent-panel inert={view !== "preferences"}>
           <div className={styles.scroll}>
             <div className={styles.heading}>
-              <h2 ref={headingReference} id={titleIdentifier} tabIndex={-1} className={styles.title}>
+              <h2 ref={headingReference} tabIndex={-1} className={styles.title}>
                 Cookies
               </h2>
               <button type="button" className={styles.textButton} onClick={closePreferences}>
@@ -136,7 +123,7 @@ export function CookieConsent() {
               </button>
             </div>
 
-            <p id={descriptionIdentifier} className={styles.description}>
+            <p className={styles.description}>
               Your choice for {portfolio.shortName}. Change it any time using Cookie settings in the Privacy Policy.
             </p>
 
@@ -155,14 +142,7 @@ export function CookieConsent() {
             <div className={styles.group}>
               <div className={styles.groupHeading}>
                 <h3 className={styles.name}>Analytics</h3>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={analytics}
-                  aria-label="Allow analytics cookies"
-                  className={styles.toggle}
-                  onClick={() => setAnalytics(!analytics)}
-                >
+                <button type="button" className={styles.toggle} data-checked={analytics} onClick={() => setAnalytics(!analytics)}>
                   <span className={styles.toggleFill} />
                   <span className={styles.toggleKnob} />
                 </button>
@@ -173,11 +153,7 @@ export function CookieConsent() {
               </p>
             </div>
 
-            {storageError && (
-              <p className={styles.error} role="alert">
-                {storageError}
-              </p>
-            )}
+            {storageError && <p className={styles.error}>{storageError}</p>}
 
             <div className={styles.actions}>
               <button

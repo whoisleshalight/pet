@@ -20,9 +20,7 @@ export function ArticleHero({ article, position, total }: ArticleHeroProps) {
             {article.dateLabel}
           </time>
 
-          <h1 id="article-title" className={styles.title}>
-            {article.title}
-          </h1>
+          <h1 className={styles.title}>{article.title}</h1>
           <p className={styles.description}>{article.description}</p>
 
           <Image
@@ -37,7 +35,7 @@ export function ArticleHero({ article, position, total }: ArticleHeroProps) {
             priority
           />
 
-          <p className={styles.position} aria-label={`Article ${position} of ${total}`}>
+          <p className={styles.position}>
             {String(position).padStart(2, "0")} / {String(total).padStart(2, "0")}
           </p>
         </div>

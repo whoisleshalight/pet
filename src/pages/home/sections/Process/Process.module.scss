@@ -60,7 +60,6 @@
   flex: 0 1 300px;
   max-width: 300px;
   padding-bottom: 4px;
-  color: $colorTextSecondary;
   font-size: clamp(15px, 1.12vw, 18px);
   font-weight: 500;
   line-height: 1.6;
@@ -223,7 +222,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  color: $colorTextChart;
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -274,7 +272,6 @@
 
 .stepNumber {
   margin-bottom: 6px;
-  color: $colorTextChart;
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -289,7 +286,6 @@
 
 .stepDescription {
   max-width: 32ch;
-  color: $colorTextSecondary;
   font-size: clamp(14px, 1.05vw, 16px);
   font-weight: 500;
   line-height: 1.65;
