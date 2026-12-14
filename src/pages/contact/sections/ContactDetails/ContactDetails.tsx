@@ -11,9 +11,8 @@ import styles from "./ContactDetails.module.scss";
 export function ContactDetails() {
   const sectionReference = useRef<HTMLElement>(null);
   const imageReference = useRef<HTMLImageElement>(null);
-  const cardReference = useRef<HTMLDivElement>(null);
 
-  useContactDetailsAnimation(sectionReference, imageReference, cardReference);
+  useContactDetailsAnimation(sectionReference, imageReference);
 
   return (
     <Section ref={sectionReference} className={styles.contactDetails}>
@@ -32,7 +31,7 @@ export function ContactDetails() {
             decoding="async"
           />
 
-          <div ref={cardReference} className={styles.contactCard}>
+          <div className={styles.contactCard}>
             <dl className={styles.contactList}>
               <div className={styles.contactGroup}>
                 <dt className={styles.label}>Email</dt>

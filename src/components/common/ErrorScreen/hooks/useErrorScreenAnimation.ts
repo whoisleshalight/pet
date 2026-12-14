@@ -1,8 +1,8 @@
 import type { RefObject } from "react";
 import { gsap, useGSAP } from "../../../../lib/animation";
-import styles from "../NotFoundHero.module.scss";
+import styles from "../ErrorScreen.module.scss";
 
-export function useNotFoundAnimation(sectionReference: RefObject<HTMLElement | null>) {
+export function useErrorScreenAnimation(sectionReference: RefObject<HTMLElement | null>) {
   useGSAP(
     () => {
       const section = sectionReference.current;

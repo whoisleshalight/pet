@@ -33,8 +33,8 @@ export function getTimelineDisplacement(elapsedSeconds: number): number {
   return travelTime - smoothingDuration / 2;
 }
 
-export function formatTimelineTime(displacement: number): string {
-  const currentSeconds = wrap(timelineRestingTime + displacement, timelineFrameCount);
+export function formatTimelineTime(displacement: number, restingTime = timelineRestingTime): string {
+  const currentSeconds = wrap(restingTime + displacement, timelineFrameCount);
   const hundredths = Math.round(currentSeconds * 100);
   const seconds = Math.floor(hundredths / 100);
   const fraction = hundredths % 100;

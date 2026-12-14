@@ -1,5 +1,6 @@
 import { useContext } from "react";
 import type { RefObject } from "react";
+import { useLocation } from "react-router";
 import { InitialLoadingContext } from "../../../../features/resourceLoading/InitialLoadingContext";
 import { gsap, useGSAP } from "../../../../lib/animation";
 import brandStyles from "../HeaderBrand.module.scss";
@@ -30,6 +31,7 @@ export function useHeaderAnimation({
   descriptionReference,
   isHeaderExpanded,
 }: HeaderAnimationOptions) {
+  const { pathname } = useLocation();
   const isLoading = useContext(InitialLoadingContext);
 
   useGSAP(
@@ -39,7 +41,7 @@ export function useHeaderAnimation({
       const brandText = brandTextReference.current;
       const title = titleReference.current;
 
-      if (isLoading || !header || !navigation || !brandText) {
+      if (isLoading || !header || !navigation || !brandText || !document.querySelector("[data-page-entrance]")) {
         return;
       }
 
@@ -100,7 +102,7 @@ export function useHeaderAnimation({
     },
     {
       scope: headerReference,
-      dependencies: [isLoading, isHeaderExpanded],
+      dependencies: [isLoading, isHeaderExpanded, pathname],
       revertOnUpdate: true,
     },
   );

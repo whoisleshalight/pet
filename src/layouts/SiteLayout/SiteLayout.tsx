@@ -10,6 +10,7 @@ import { CookieConsent } from "../../features/cookieConsent/CookieConsent";
 import { Header } from "./Header/index";
 import { Footer } from "./Footer/Footer.tsx";
 import { getRouteMetadata } from "../../app/router/routeMetadata";
+import { routePaths } from "../../app/router/routePaths";
 import { SmoothScroll } from "./SmoothScroll/index";
 import { RouteScrollReset } from "./SmoothScroll/RouteScrollReset";
 import { usePageTransition } from "./PageTransition/usePageTransition";
@@ -31,6 +32,7 @@ export function SiteLayout() {
   const scrollContentReference = useRef<HTMLDivElement>(null);
   const mainContentReference = useRef<HTMLElement>(null);
   const currentPage = getRouteMetadata(location.pathname);
+  const isHomePage = location.pathname === routePaths.home;
   const pageTitle = currentPage.title;
   const headerVariant = currentPage?.headerVariant ?? "compact";
   const isFullscreenPage = currentPage?.isFullscreen ?? false;
@@ -56,6 +58,7 @@ export function SiteLayout() {
           <main
             className={`${styles.siteMain}${headerVariant === "expanded" ? ` ${styles.siteMainExpandedHeader}` : ""}`}
             id="main-content"
+            data-page-entrance={isHomePage || undefined}
             ref={mainContentReference}
             tabIndex={-1}
           >

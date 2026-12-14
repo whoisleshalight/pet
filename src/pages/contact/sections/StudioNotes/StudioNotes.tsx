@@ -1,22 +1,14 @@
-import { useRef } from "react";
 import { routePaths } from "../../../../app/router/routePaths";
 import { Container } from "../../../../components/ui/Container/index";
 import { PillLink } from "../../../../components/ui/PillLink/index";
 import { Section } from "../../../../components/ui/Section/index";
 import { StudioNoteCard } from "./components/StudioNoteCard/StudioNoteCard";
-import { useStudioNotesAnimation } from "./hooks/useStudioNotesAnimation";
 import { studioNoteItems } from "./studioNoteItems";
 import styles from "./StudioNotes.module.scss";
 
 export function StudioNotes() {
-  const sectionReference = useRef<HTMLElement>(null);
-
-  useStudioNotesAnimation({
-    sectionReference,
-  });
-
   return (
-    <Section ref={sectionReference} className={styles.studioNotes}>
+    <Section className={styles.studioNotes}>
       <Container className={styles.layout}>
         <div className={styles.content}>
           <div className={styles.headingRow}>

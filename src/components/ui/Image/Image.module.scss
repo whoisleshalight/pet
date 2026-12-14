@@ -29,10 +29,6 @@
   visibility: hidden;
 }
 
-.image[data-image-state="loaded"] {
-  animation: revealImage 300ms ease-out;
-}
-
 .loader {
   position: absolute;
   z-index: -1;
@@ -86,8 +82,13 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :global([data-page-entrance]) .image[data-image-state="loaded"] {
+    animation: revealImage 300ms ease-out;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .image[data-image-state="loaded"],
   .spinner {
     animation: none;
   }

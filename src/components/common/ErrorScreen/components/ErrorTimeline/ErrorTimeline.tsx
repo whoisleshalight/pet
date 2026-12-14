@@ -1,10 +1,15 @@
 import { useRef } from "react";
-import { posterSources } from "../../../../posterScene/posterItems";
-import { timelineFrameCount, timelineLeadingFrameCount } from "./timelinePlayback";
-import { useNotFoundTimeline } from "./useNotFoundTimeline";
-import styles from "./NotFoundTimeline.module.scss";
+import { posterSources } from "../../../../../features/posterScene/posterItems";
+import { formatTimelineTime, timelineFrameCount, timelineLeadingFrameCount } from "./timelinePlayback";
+import { useErrorTimeline } from "./useErrorTimeline";
+import styles from "./ErrorTimeline.module.scss";
 
-// Start with Signal so the tenth frame is the empty 404 frame. The strip
+interface ErrorTimelineProps {
+  statusCode: 404 | 500;
+  restingTime: number;
+}
+
+// Start with Signal so the tenth frame is the error frame. The strip
 // repeats after ten frames, keeping the loop seamless underneath the playhead.
 const timelineFrames = [...posterSources.slice(4), ...posterSources.slice(0, 4), null];
 const repeatedFrames = Array.from({ length: timelineLeadingFrameCount * 2 + timelineFrameCount + 1 }, (_unused, frameIndex) => ({
@@ -12,14 +17,14 @@ const repeatedFrames = Array.from({ length: timelineLeadingFrameCount * 2 + time
   source: timelineFrames[frameIndex % timelineFrameCount],
 }));
 
-export function NotFoundTimeline() {
+export function ErrorTimeline({ statusCode, restingTime }: ErrorTimelineProps) {
   const timelineReference = useRef<HTMLDivElement>(null);
 
-  useNotFoundTimeline(timelineReference);
+  useErrorTimeline(timelineReference, restingTime);
 
   return (
     <div ref={timelineReference} className={styles.timeline}>
-      <span className={styles.timecode}>0:04.04</span>
+      <span className={styles.timecode}>{formatTimelineTime(0, restingTime)}</span>
       <span className={styles.playhead} />
       <div className={styles.track}>
         <div className={styles.ruler} />
@@ -30,7 +35,7 @@ export function NotFoundTimeline() {
                 {frame.source ? (
                   <img className={styles.poster} src={frame.source} alt="" decoding="async" draggable={false} />
                 ) : (
-                  <span className={styles.emptyFrame}>404</span>
+                  <span className={styles.emptyFrame}>{statusCode}</span>
                 )}
               </span>
             );

@@ -1,9 +1,9 @@
 import type { RefObject } from "react";
 import { gsap, useGSAP } from "../../../../../lib/animation";
 import { formatTimelineTime, getTimelineDisplacement } from "./timelinePlayback";
-import styles from "./NotFoundTimeline.module.scss";
+import styles from "./ErrorTimeline.module.scss";
 
-export function useNotFoundTimeline(timelineReference: RefObject<HTMLDivElement | null>) {
+export function useErrorTimeline(timelineReference: RefObject<HTMLDivElement | null>, restingTime: number) {
   useGSAP(
     () => {
       const timeline = timelineReference.current;
@@ -26,7 +26,7 @@ export function useNotFoundTimeline(timelineReference: RefObject<HTMLDivElement 
           elapsedSeconds += Math.min(deltaMilliseconds, 100) / 1000;
 
           const displacement = getTimelineDisplacement(elapsedSeconds);
-          const label = formatTimelineTime(displacement);
+          const label = formatTimelineTime(displacement, restingTime);
 
           track.style.setProperty("--played", displacement.toFixed(4));
 
@@ -65,12 +65,16 @@ export function useNotFoundTimeline(timelineReference: RefObject<HTMLDivElement 
           intersectionObserver.disconnect();
           document.removeEventListener("visibilitychange", updatePlayback);
           track.style.removeProperty("--played");
-          timecode.textContent = "0:04.04";
+          timecode.textContent = formatTimelineTime(0, restingTime);
         };
       });
 
       return () => mediaQueries.revert();
     },
-    { scope: timelineReference },
+    {
+      scope: timelineReference,
+      dependencies: [restingTime],
+      revertOnUpdate: true,
+    },
   );
 }
