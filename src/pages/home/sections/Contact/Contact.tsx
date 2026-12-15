@@ -11,21 +11,22 @@ export function Contact() {
   const sectionReference = useRef<HTMLElement>(null);
   const playbackReference = useRef<PosterScenePlayback>(null);
   const isPageReady = useContext(DeferredResourcesContext);
-  const isSceneEnabled = useContactAnimation(sectionReference, playbackReference);
+  useContactAnimation(sectionReference, playbackReference);
 
   return (
     <section ref={sectionReference} id="contact" className={styles.contact}>
-      <PosterScene direction="inward" isPageReady={isPageReady && isSceneEnabled} playbackReference={playbackReference} />
+      <PosterScene direction="inward" isPageReady={isPageReady} playbackReference={playbackReference} />
       <div className={styles.content}>
         <div className={styles.words}>
           <h2 className={styles.title} aria-label="Your next website starts with a (hello).">
             <span aria-hidden="true">
-              Your next website starts with{" "}
+              Your next website starts with a{" "}
               <span className={styles.bracket}>
-                a (
+                (
                 <span className={styles.marquee}>
                   <span className={styles.marqueeSizer}>hello</span>
                   <span className={styles.marqueeTrack} data-contact-marquee>
+                    <span className={styles.marqueeWord}>hello</span>
                     <span className={styles.marqueeWord}>hello</span>
                     <span className={styles.marqueeWord}>hello</span>
                   </span>

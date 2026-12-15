@@ -1,58 +1,41 @@
 import type { RefObject } from "react";
-import { gsap, useGSAP } from "../../../../../lib/animation";
-import type { PosterScenePlayback } from "../../../../../features/posterScene/posterScenePlayback";
+import { gsap, ScrollTrigger, useGSAP } from "../../../../../lib/animation";
 
-export function useHeroAnimation(
-  heroReference: RefObject<HTMLElement | null>,
-  isPageReady: boolean,
-  scenePlaybackReference: RefObject<PosterScenePlayback | null>,
-) {
+export function useHeroAnimation(heroReference: RefObject<HTMLElement | null>, isPageReady: boolean) {
   useGSAP(
     () => {
       const hero = heroReference.current;
-      const scene = hero?.querySelector<HTMLElement>("[data-hero-scene]");
+      if (!hero || !isPageReady) {
+        return;
+      }
 
-      if (!hero || !scene || !isPageReady) {
+      const nextSection = hero.nextElementSibling;
+
+      if (!(nextSection instanceof HTMLElement)) {
         return;
       }
 
       const mediaQueries = gsap.matchMedia();
 
       mediaQueries.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          scene,
-          { opacity: 1 },
-          {
-            opacity: 0,
-            ease: "none",
-            onUpdate: () => {
-              if (Number(gsap.getProperty(scene, "opacity")) === 0) {
-                scenePlaybackReference.current?.pause();
-              } else {
-                scenePlaybackReference.current?.resume();
-              }
-            },
-            scrollTrigger: {
-              trigger: hero,
-              start: "top top",
-              end: "bottom center",
-              scrub: 0.6,
-              invalidateOnRefresh: true,
-              onUpdate: (trigger) => {
-                if (trigger.progress < 1) {
-                  scenePlaybackReference.current?.resume();
-                }
-              },
-            },
-          },
-        );
+        // Release the scene when the next section's bottom reaches the viewport bottom,
+        // keeping Services directly below the scene even when the photo is shorter.
+        ScrollTrigger.create({
+          trigger: hero,
+          start: "top top",
+          endTrigger: nextSection,
+          end: "bottom bottom",
+          pin: true,
+          pinSpacing: false,
+          invalidateOnRefresh: true,
+        });
       });
 
       return () => mediaQueries.revert();
     },
     {
       scope: heroReference,
-      dependencies: [isPageReady, scenePlaybackReference],
+      dependencies: [isPageReady],
       revertOnUpdate: true,
     },
   );

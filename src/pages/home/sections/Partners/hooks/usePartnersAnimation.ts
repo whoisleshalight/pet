@@ -15,9 +15,8 @@ export function usePartnersAnimation(sectionReference: RefObject<HTMLElement | n
       const title = section.querySelector<HTMLElement>(`.${styles.title}`);
       const logoStage = section.querySelector<HTMLElement>(`.${styles.logoStage}`);
       const imageFrame = section.querySelector<HTMLElement>(`.${styles.imageFrame}`);
-      const teamImage = section.querySelector<HTMLImageElement>(`.${styles.teamImage}`);
 
-      if (!introduction || !title || !logoStage || !imageFrame || !teamImage) {
+      if (!introduction || !title || !logoStage || !imageFrame) {
         return;
       }
 
@@ -58,22 +57,6 @@ export function usePartnersAnimation(sectionReference: RefObject<HTMLElement | n
                 trigger: logoStage,
                 start: "top bottom",
                 end: "top 30%",
-                scrub: true,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
-
-          gsap.fromTo(
-            teamImage,
-            { y: 0 },
-            {
-              y: () => imageFrame.clientHeight - teamImage.offsetHeight,
-              ease: "none",
-              scrollTrigger: {
-                trigger: imageFrame,
-                start: "top bottom",
-                end: "bottom top",
                 scrub: true,
                 invalidateOnRefresh: true,
               },

@@ -12,7 +12,7 @@ export function Hero() {
   const scenePlaybackReference = useRef<PosterScenePlayback>(null);
   const isPageReady = useContext(DeferredResourcesContext);
 
-  useHeroAnimation(heroReference, isPageReady, scenePlaybackReference);
+  useHeroAnimation(heroReference, isPageReady);
 
   return (
     <Section ref={heroReference} className={styles.hero}>

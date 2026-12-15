@@ -1,5 +1,6 @@
 import type { PosterSortState, SceneFrame, ScenePointer, Vector2 } from "./reference/auDzjcX3.js";
 import type { PosterSceneDirection } from "./posterScenePlayback";
+import { waitForScenePreparation } from "./waitForScenePreparation";
 
 export interface PosterSceneRenderer {
   resize: (width: number, height: number, pixelRatio: number) => void;
@@ -14,6 +15,10 @@ export async function createPosterSceneRenderer(
   signal: AbortSignal,
   direction: PosterSceneDirection = "outward",
 ): Promise<PosterSceneRenderer> {
+  if (direction === "inward") {
+    await waitForScenePreparation(signal);
+  }
+
   const {
     cameraClipping,
     cameraDistance,
@@ -91,7 +96,8 @@ export async function createPosterSceneRenderer(
   let layers: Awaited<ReturnType<typeof createTextureLayers>>;
 
   try {
-    layers = await createTextureLayers(pictures);
+    await waitForScenePreparation(signal);
+    layers = await createTextureLayers(pictures, () => waitForScenePreparation(signal));
   } catch (error) {
     pictures.forEach((picture) => picture.texture.dispose());
     renderer.dispose();
@@ -119,19 +125,26 @@ export async function createPosterSceneRenderer(
   const pointer: ScenePointer = { x: 0, y: 0, vx: 0, vy: 0, active: false };
   let previousPointer: Vector2 | null = null;
   let previousElapsed = 0;
-  let pixelRatio = 1;
+  let pixelRatio = 0;
   let target: InstanceType<typeof WebGLRenderTarget> | null = null;
   let previousOrder: PosterSortState | undefined;
   let isDisposed = false;
 
   function resize(width: number, height: number, requestedPixelRatio: number) {
-    frame = { width: Math.max(1, width), height: Math.max(1, height) };
+    const nextFrame = { width: Math.max(1, width), height: Math.max(1, height) };
 
     // Respect the device's render-target limits at large desktop resolutions.
     const maximumTextureSize = Number(context?.getParameter(context.MAX_TEXTURE_SIZE));
     const maximumRenderbufferSize = Number(context?.getParameter(context.MAX_RENDERBUFFER_SIZE));
     const maximumSide = Math.min(maximumTextureSize, maximumRenderbufferSize);
-    pixelRatio = Math.min(requestedPixelRatio, maximumSide / frame.width, maximumSide / frame.height);
+    const nextPixelRatio = Math.min(requestedPixelRatio, maximumSide / nextFrame.width, maximumSide / nextFrame.height);
+
+    if (frame.width === nextFrame.width && frame.height === nextFrame.height && pixelRatio === nextPixelRatio) {
+      return;
+    }
+
+    frame = nextFrame;
+    pixelRatio = nextPixelRatio;
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(frame.width, frame.height, false);
     camera.fov = (2 * Math.atan(frame.height / 2 / cameraDistance) * 180) / Math.PI;
@@ -203,7 +216,8 @@ export async function createPosterSceneRenderer(
     renderer.clear();
     renderer.render(paperRenderer.scene, camera);
 
-    const appearance = 1 - (1 - Math.min(1, elapsed / 1.1)) ** 3;
+    // Contact enters through its scroll fade; its first visible frame is already complete.
+    const appearance = direction === "inward" ? 1 : 1 - (1 - Math.min(1, elapsed / 1.1)) ** 3;
     lensRenderer.draw(
       renderer,
       target.texture,
@@ -239,7 +253,10 @@ export async function createPosterSceneRenderer(
   signal.addEventListener("abort", dispose, { once: true });
 
   try {
-    resize(frame.width, frame.height, Math.min(window.devicePixelRatio || 1, 1.5));
+    // Upload the texture array in a separate idle task, before Contact enters the viewport.
+    await waitForScenePreparation(signal);
+    const maximumPixelRatio = window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2;
+    resize(frame.width, frame.height, Math.min(window.devicePixelRatio || 1, maximumPixelRatio));
 
     if (target) {
       await paperRenderer.prepare(renderer, camera, target);

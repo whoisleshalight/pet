@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { RefObject } from "react";
 import type { PosterScenePlayback } from "../../../../../features/posterScene/posterScenePlayback";
 import { gsap, useGSAP } from "../../../../../lib/animation";
@@ -7,8 +6,6 @@ export function useContactAnimation(
   sectionReference: RefObject<HTMLElement | null>,
   playbackReference: RefObject<PosterScenePlayback | null>,
 ) {
-  const [isSceneEnabled, setIsSceneEnabled] = useState(false);
-
   useGSAP(
     () => {
       const section = sectionReference.current;
@@ -20,17 +17,6 @@ export function useContactAnimation(
       const scene = section.querySelector<HTMLElement>("[data-contact-scene]");
       const track = section.querySelector<HTMLElement>("[data-contact-marquee]");
       const mediaQueries = gsap.matchMedia();
-      const preloadObserver = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            setIsSceneEnabled(true);
-            preloadObserver.disconnect();
-          }
-        },
-        { rootMargin: "50% 0px" },
-      );
-      preloadObserver.observe(section);
-
       if (scene) {
         gsap.fromTo(
           scene,
@@ -67,7 +53,8 @@ export function useContactAnimation(
         }
 
         const marquee = gsap.to(track, {
-          xPercent: -50,
+          // Move by one of the three copies to keep the wider window filled.
+          xPercent: -100 / 3,
           duration: 3,
           repeat: -1,
           ease: "none",
@@ -86,12 +73,9 @@ export function useContactAnimation(
       });
 
       return () => {
-        preloadObserver.disconnect();
         mediaQueries.revert();
       };
     },
     { scope: sectionReference },
   );
-
-  return isSceneEnabled;
 }

@@ -3,11 +3,17 @@ import { SiteLayout } from "../../layouts/SiteLayout/SiteLayout";
 import { SiteErrorLayout } from "../../layouts/SiteLayout/SiteErrorLayout";
 import { routePaths } from "./routePaths";
 
+function InitialRouteFallback() {
+  // App renders the preloader while the initial lazy route is loading.
+  return null;
+}
+
 // The layout persists between pages. Each page loads its JavaScript on demand.
 export const applicationRouter = createBrowserRouter([
   {
     Component: SiteLayout,
     ErrorBoundary: SiteErrorLayout,
+    HydrateFallback: InitialRouteFallback,
     children: [
       {
         index: true,

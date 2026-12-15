@@ -36,6 +36,8 @@ export function usePosterSceneAnimation(
         const scene = canvas.closest<HTMLElement>("[data-poster-scene]");
         let isPlaybackRequested = !scene || Number(gsap.getProperty(scene, "opacity")) > 0;
         let hasPendingResize = true;
+        let renderedWidth = 0;
+        let renderedHeight = 0;
         let shouldSkipFirstDelta = false;
         const bounds = canvas.getBoundingClientRect();
         let isInViewport = bounds.top < window.innerHeight && bounds.bottom > 0;
@@ -43,7 +45,9 @@ export function usePosterSceneAnimation(
         const resizeRenderer = () => {
           const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
           const pixelRatio = Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.5 : 2);
-          renderer?.resize(canvas.clientWidth, canvas.clientHeight, pixelRatio);
+          renderedWidth = canvas.clientWidth;
+          renderedHeight = canvas.clientHeight;
+          renderer?.resize(renderedWidth, renderedHeight, pixelRatio);
           hasPendingResize = false;
         };
 
@@ -116,6 +120,10 @@ export function usePosterSceneAnimation(
         viewportObserver.observe(canvas);
 
         const resizeObserver = new ResizeObserver(() => {
+          if (canvas.clientWidth === renderedWidth && canvas.clientHeight === renderedHeight) {
+            return;
+          }
+
           hasPendingResize = true;
 
           if (isTicking) {
@@ -167,7 +175,10 @@ export function usePosterSceneAnimation(
 
             renderer = createdRenderer;
             elapsed = 0;
-            hasPendingResize = true;
+
+            // Prepare the canvas and compile its first draw before it enters the viewport.
+            resizeRenderer();
+            renderer.render(elapsed);
             canvas.setAttribute("data-ready", "");
             canvas.removeAttribute("data-pending");
             resizeObserver.observe(canvas);

@@ -56,6 +56,8 @@
 }
 
 .marqueeSizer {
+  display: inline-block;
+  padding-right: 1em;
   visibility: hidden;
 }
 
@@ -219,6 +221,12 @@
 @media (max-width: 389px) {
   .contact {
     --contact-unit: max(12px, 4.10256vw);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marqueeTrack {
+    will-change: transform;
   }
 }
 

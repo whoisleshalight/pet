@@ -4,6 +4,7 @@ import { routePaths } from "../../../../app/router/routePaths";
 import { Container } from "../../../../components/ui/Container/index";
 import { Image } from "../../../../components/ui/Image/index";
 import { Section } from "../../../../components/ui/Section/index";
+import { useFeaturedProjectImageAnimation } from "./hooks/useFeaturedProjectImageAnimation";
 import { useFeaturedProjectTickers } from "./hooks/useFeaturedProjectTickers";
 import { featuredProject } from "../../../../features/projects/projectItems";
 import styles from "./FeaturedProject.module.scss";
@@ -14,8 +15,10 @@ const tickerCharacters = Array.from("Featured\u00a0Project.\u00a0");
 
 export function FeaturedProject() {
   const tickersReference = useRef<HTMLDivElement>(null);
+  const projectCardReference = useRef<HTMLAnchorElement>(null);
 
   useFeaturedProjectTickers(tickersReference);
+  useFeaturedProjectImageAnimation(projectCardReference, tickersReference);
 
   return (
     <Section className={styles.featuredProject}>
@@ -55,7 +58,13 @@ export function FeaturedProject() {
           })}
         </div>
 
-        <Link viewTransition className={styles.projectCard} data-cursor-label="View" to={`${routePaths.projects}/golden-hour`}>
+        <Link
+          ref={projectCardReference}
+          viewTransition
+          className={styles.projectCard}
+          data-cursor-label="View"
+          to={`${routePaths.projects}/golden-hour`}
+        >
           <div className={styles.projectMedia}>
             <Image
               fill

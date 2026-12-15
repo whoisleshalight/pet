@@ -126,7 +126,10 @@ export function sortPosterCards(
   viewport?: Vector2[],
 ): { order: number[]; last: PosterSortState }
 
-export function createTextureLayers(pictures: ScenePicture[]): Promise<TextureLayers | null>
+export function createTextureLayers(
+  pictures: ScenePicture[],
+  yieldTask?: () => Promise<void>,
+): Promise<TextureLayers | null>
 
 export function createPaperRenderer(
   pictures: ScenePicture[],
