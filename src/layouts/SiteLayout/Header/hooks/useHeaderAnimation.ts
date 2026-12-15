@@ -1,8 +1,11 @@
 import { useContext } from "react";
 import type { RefObject } from "react";
+import { prepareTransformTargets } from "../../../../components/animations/prepareTransformTargets";
+import { addCharacterReveal } from "../../../../components/animations/TextReveal/characterReveal";
 import { InitialLoadingContext } from "../../../../features/resourceLoading/InitialLoadingContext";
 import { gsap, useGSAP } from "../../../../lib/animation";
 import brandStyles from "../HeaderBrand.module.scss";
+import headerStyles from "../Header.module.scss";
 import introductionStyles from "../HeaderIntroduction.module.scss";
 import { headerAnimationMediaQuery, introScrollDistance, introScrollSmoothingDuration } from "../headerAnimationSettings";
 
@@ -47,40 +50,36 @@ export function useHeaderAnimation({
 
       mediaQueries.add("(prefers-reduced-motion: no-preference)", () => {
         const entrance = gsap.timeline({ paused: true });
+        const restoreLetterStyles: Array<() => void> = [];
+        const navigationItems = Array.from(navigation.querySelectorAll<HTMLElement>(`.${headerStyles.navigationItemReveal}`));
+        const descriptionLines = Array.from(header.querySelectorAll<HTMLElement>(`.${introductionStyles.siteHeaderDescriptionReveal}`));
+        prepareTransformTargets([...navigationItems, ...descriptionLines]);
 
         entrance.fromTo(
-          navigation.querySelectorAll("li"),
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: "power3.out" },
-          0.2,
+          navigationItems,
+          { opacity: 0, yPercent: 110, scaleY: 1.12 },
+          { opacity: 1, yPercent: 0, scaleY: 1, duration: 0.85, stagger: 0.08, ease: "back.out(1.1)" },
+          0.32,
         );
 
         if (isHeaderExpanded && title) {
           const words = gsap.utils.toArray<HTMLElement>(`.${introductionStyles.siteHeaderWord}`, title);
 
           words.forEach((word, wordIndex) => {
-            entrance.fromTo(
-              word.querySelectorAll(`.${introductionStyles.siteHeaderLetterReveal}`),
-              { yPercent: 120, rotation: 6 },
-              {
-                yPercent: 0,
-                rotation: 0,
-                duration: 1.2,
-                ease: "power4.out",
-                stagger: {
-                  amount: 0.35,
-                  from: wordIndex === 0 ? "start" : "end",
-                },
-              },
-              wordIndex * 0.16,
-            );
+            const letters = Array.from(word.querySelectorAll<HTMLElement>(`.${introductionStyles.siteHeaderLetterReveal}`));
+
+            if (wordIndex > 0) {
+              letters.reverse();
+            }
+
+            restoreLetterStyles.push(addCharacterReveal(entrance, letters, wordIndex * 0.1));
           });
 
           entrance.fromTo(
-            header.querySelectorAll(`.${introductionStyles.siteHeaderDescriptionContent}`),
-            { opacity: 0, y: 16 },
-            { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
-            0.3,
+            descriptionLines,
+            { opacity: 0, yPercent: 100 },
+            { opacity: 1, yPercent: 0, duration: 0.75, stagger: 0.09, ease: "power3.out" },
+            0.22,
           );
         } else {
           const brandAnimation = brandText.closest(`.${brandStyles.brandAnimation}`);
@@ -107,7 +106,16 @@ export function useHeaderAnimation({
         });
         startEntrance();
 
-        return () => readyObserver.disconnect();
+        const revealNavigationOnFocus = () => {
+          entrance.progress(1).pause();
+        };
+        navigation.addEventListener("focusin", revealNavigationOnFocus);
+
+        return () => {
+          readyObserver.disconnect();
+          navigation.removeEventListener("focusin", revealNavigationOnFocus);
+          restoreLetterStyles.forEach((restoreStyles) => restoreStyles());
+        };
       });
 
       return () => mediaQueries.revert();

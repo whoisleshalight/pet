@@ -33,7 +33,18 @@
   list-style: none;
 }
 
-.siteHeaderLinks li:not(:last-child)::after {
+.navigationItem {
+  overflow: clip;
+  padding: 6px;
+  margin: -6px;
+}
+
+.navigationItemReveal {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+.navigationItem:not(:last-child) .navigationItemReveal::after {
   content: ",";
 }
 

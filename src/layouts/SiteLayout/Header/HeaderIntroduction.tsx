@@ -30,9 +30,10 @@ export function HeaderIntroduction({ titleReference, descriptionReference }: Hea
       </div>
       <div ref={descriptionReference} className={styles.siteHeaderDescription}>
         <p className={styles.siteHeaderDescriptionContent}>
-          <span>{portfolio.role}</span>
-          {portfolio.introduction.map((line) => (
-            <span key={line}>{line}</span>
+          {[portfolio.role, ...portfolio.introduction].map((line) => (
+            <span key={line} className={styles.siteHeaderDescriptionLine}>
+              <span className={styles.siteHeaderDescriptionReveal}>{line}</span>
+            </span>
           ))}
         </p>
       </div>

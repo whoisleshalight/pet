@@ -48,15 +48,17 @@ export function Header({ headerReference, variant = "compact" }: HeaderProps) {
         <nav ref={navigationReference} className={styles.siteHeaderNavigation}>
           <ul className={styles.siteHeaderLinks}>
             {navigationItems.map((navigationItem) => (
-              <li key={navigationItem.path}>
-                <Link
-                  viewTransition={navigationItem.path !== pathname}
-                  to={navigationItem.path}
-                  className={styles.navigationLink}
-                  data-active={Boolean(matchPath({ path: navigationItem.path, end: false }, pathname))}
-                >
-                  {navigationItem.label}
-                </Link>
+              <li key={navigationItem.path} className={styles.navigationItem}>
+                <span className={styles.navigationItemReveal}>
+                  <Link
+                    viewTransition={navigationItem.path !== pathname}
+                    to={navigationItem.path}
+                    className={styles.navigationLink}
+                    data-active={Boolean(matchPath({ path: navigationItem.path, end: false }, pathname))}
+                  >
+                    {navigationItem.label}
+                  </Link>
+                </span>
               </li>
             ))}
           </ul>
