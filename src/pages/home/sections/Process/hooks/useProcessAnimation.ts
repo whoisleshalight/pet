@@ -1,10 +1,10 @@
 import type { RefObject } from "react";
 import { SplitText } from "gsap/SplitText";
-import { addCharacterReveal, getSpringProgress } from "../../../../../components/animations/TextReveal/characterReveal";
+import { observeViewportReveal } from "../../../../../components/animations/observeViewportReveal";
+import { observeLineReveal } from "../../../../../components/animations/TextReveal/observeLineReveal";
 import { observeTitleReveal } from "../../../../../components/animations/TextReveal/observeTitleReveal";
-import { gsap, ScrollTrigger, useGSAP } from "../../../../../lib/animation";
-import { createProcessChartProgress } from "./createProcessChartProgress";
-import { createProcessEntranceTimeline } from "./createProcessEntranceTimeline";
+import { gsap, useGSAP } from "../../../../../lib/animation";
+import { createProcessChartReveal } from "./createProcessChartReveal";
 import styles from "../Process.module.scss";
 
 gsap.registerPlugin(SplitText);
@@ -38,20 +38,17 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
             }
 
             const splits: SplitText[] = [];
-            const titleRevealCleanups: Array<() => void> = [];
-            const select = gsap.utils.selector(section);
-            const chart = section.querySelector<HTMLElement>(`.${styles.timelineChart}`);
+            const textRevealCleanups: Array<() => void> = [];
             const timelineElement = section.querySelector<HTMLElement>(`.${styles.timeline}`);
-            const stepsElement = section.querySelector<HTMLElement>(`.${styles.steps}`);
 
-            if (!chart || !timelineElement || !stepsElement) {
+            if (!timelineElement) {
               return;
             }
 
             const title = section.querySelector<HTMLElement>(`.${styles.title}`);
 
             if (title) {
-              titleRevealCleanups.push(
+              textRevealCleanups.push(
                 observeTitleReveal({
                   title,
                   characters: Array.from(title.querySelectorAll<HTMLElement>(`.${styles.titleLetter}`)),
@@ -59,10 +56,24 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
               );
             }
 
+            const introductionCopy = section.querySelector<HTMLElement>(`.${styles.introductionCopy}`);
+
+            if (introductionCopy) {
+              textRevealCleanups.push(observeLineReveal({ element: introductionCopy, context, linesClass: styles.textLine }));
+            }
+
             const stepGroups = gsap.utils.toArray<HTMLElement>(`.${styles.step}`, section);
-            const stepsReveal = createProcessEntranceTimeline({ trigger: stepsElement });
+            let stepColumns = 4;
+
+            if (context.conditions?.isMobile) {
+              stepColumns = 1;
+            } else if (context.conditions?.isTablet) {
+              stepColumns = 2;
+            }
 
             stepGroups.forEach((step, stepIndex) => {
+              // Stagger each visible row without delaying cards further down the page.
+              const revealDelay = (stepIndex % stepColumns) * 0.12;
               const headings = step.querySelectorAll<HTMLElement>('[data-process-text="heading"]');
 
               headings.forEach((heading) => {
@@ -74,12 +85,27 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
                   charsClass: styles.textCharacter,
                 });
                 splits.push(split);
-                titleRevealCleanups.push(observeTitleReveal({ title: heading, characters: split.chars }));
+                textRevealCleanups.push(observeTitleReveal({ title: heading, characters: split.chars, trigger: step, delay: revealDelay }));
               });
+
+              const description = step.querySelector<HTMLElement>(`.${styles.stepDescription}`);
+
+              if (description) {
+                textRevealCleanups.push(
+                  observeLineReveal({
+                    element: description,
+                    context,
+                    linesClass: styles.textLine,
+                    trigger: step,
+                    delay: revealDelay + 0.12,
+                  }),
+                );
+              }
 
               const rule = step.querySelector<HTMLElement>(`.${styles.stepRule}`);
 
               if (rule) {
+                const stepsReveal = gsap.timeline({ paused: true });
                 stepsReveal.fromTo(
                   rule,
                   { scaleX: 0 },
@@ -88,186 +114,16 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
                     duration: 0.55,
                     ease: "power3.inOut",
                   },
-                  stepIndex * 0.14,
+                  revealDelay,
                 );
+                textRevealCleanups.push(observeViewportReveal({ trigger: step, timeline: stepsReveal }));
               }
             });
 
-            const chartReveal = createProcessEntranceTimeline({
-              trigger: timelineElement,
-            });
-            chartReveal.timeScale(1.5);
-
-            const visibleGuides = gsap.utils
-              .toArray<HTMLElement>(`.${styles.guide}`, section)
-              .filter((guide) => guide.getClientRects().length > 0);
-            const visibleTicks = gsap.utils
-              .toArray<HTMLElement>(`.${styles.tick}`, section)
-              .filter((tick) => tick.getClientRects().length > 0);
-
-            chartReveal.fromTo(
-              select(`.${styles.timelineRule}`),
-              {
-                scaleX: 0,
-              },
-              {
-                scaleX: 1,
-                duration: 0.8,
-                ease: "power3.inOut",
-              },
-              0,
-            );
-
-            chartReveal.fromTo(
-              visibleGuides,
-              {
-                scaleY: 0,
-                opacity: 0,
-              },
-              {
-                scaleY: 1,
-                opacity: 1,
-                duration: 0.9,
-                stagger: 0.045,
-                ease: "power3.inOut",
-              },
-              0.1,
-            );
-
-            const bars = gsap.utils.toArray<HTMLElement>(`.${styles.bar}`, section);
-
-            const barReveals = bars.flatMap((bar) => {
-              const title = bar.querySelector<HTMLElement>(`.${styles.barTitle}`);
-              const number = bar.querySelector<HTMLElement>(`.${styles.barNumber}`);
-              const arrow = bar.querySelector<HTMLElement>(`.${styles.barArrow}`);
-
-              if (!title || !number || !arrow) {
-                return [];
-              }
-
-              const textTimeline = gsap.timeline({ paused: true });
-              const arrowTimeline = gsap.timeline({ paused: true });
-              const titleSplit = SplitText.create(title, {
-                type: "chars",
-                tag: "span",
-                charsClass: styles.textCharacter,
-                aria: "none",
-              });
-              splits.push(titleSplit);
-
-              addCharacterReveal(textTimeline, titleSplit.chars, 0);
-
-              textTimeline.fromTo(
-                number,
-                { yPercent: 110, opacity: 0 },
-                {
-                  yPercent: 0,
-                  opacity: 1,
-                  duration: 0.45,
-                  ease: "power3.out",
-                },
-                0,
-              );
-
-              arrowTimeline.fromTo(
-                arrow,
-                {
-                  yPercent: 80,
-                  rotation: -45,
-                  scale: 0.5,
-                  opacity: 0,
-                },
-                {
-                  yPercent: 0,
-                  rotation: 0,
-                  scale: 1,
-                  opacity: 1,
-                  duration: 0.55,
-                  ease: getSpringProgress,
-                },
-                0,
-              );
-
-              return [{ bar, title, arrow, textTimeline, arrowTimeline }];
-            });
-
-            const chartProgress = createProcessChartProgress(chart, chartReveal, barReveals);
-
-            visibleTicks.forEach((tick, tickIndex) => {
-              const label = tick.querySelector<HTMLElement>(`.${styles.tickLabel}`);
-              const mark = tick.querySelector<HTMLElement>(`.${styles.tickMark}`);
-
-              if (!label || !mark) {
-                return;
-              }
-
-              const tickSplit = SplitText.create(label, {
-                type: "chars",
-                tag: "span",
-                charsClass: styles.textCharacter,
-                aria: "none",
-              });
-              splits.push(tickSplit);
-
-              const startPosition = 0.15 + tickIndex * 0.025;
-              addCharacterReveal(chartReveal, tickSplit.chars, startPosition);
-              chartReveal.fromTo(
-                mark,
-                { scaleY: 0 },
-                {
-                  scaleY: 1,
-                  duration: 0.5,
-                  ease: "power3.out",
-                },
-                startPosition,
-              );
-            });
-
-            chartReveal.fromTo(
-              select(`.${styles.playhead}`),
-              { opacity: 0 },
-              {
-                opacity: 0.4,
-                duration: 0.35,
-                ease: "power2.out",
-              },
-              0,
-            );
-
-            // Fonts are ready and the chart labels now have their final dimensions.
-            ScrollTrigger.refresh();
-            let previousWidth = section.clientWidth;
-            let previousHeight = section.clientHeight;
-            let refreshFrame: number | undefined;
-            const resizeObserver = new ResizeObserver(() => {
-              const width = section.clientWidth;
-              const height = section.clientHeight;
-
-              if (width === previousWidth && height === previousHeight) {
-                return;
-              }
-
-              previousWidth = width;
-              previousHeight = height;
-
-              // Refresh outside ResizeObserver's layout delivery phase.
-              if (refreshFrame === undefined) {
-                refreshFrame = requestAnimationFrame(() => {
-                  refreshFrame = undefined;
-                  chartProgress?.refresh();
-                  ScrollTrigger.refresh();
-                });
-              }
-            });
-            resizeObserver.observe(section);
+            textRevealCleanups.push(createProcessChartReveal(timelineElement));
 
             return () => {
-              resizeObserver.disconnect();
-              if (refreshFrame !== undefined) {
-                cancelAnimationFrame(refreshFrame);
-              }
-              chartProgress?.revert();
-              titleRevealCleanups.forEach((revertReveal) => revertReveal());
+              textRevealCleanups.forEach((revertReveal) => revertReveal());
               splits.forEach((split) => split.revert());
             };
           },

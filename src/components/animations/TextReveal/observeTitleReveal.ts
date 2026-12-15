@@ -1,56 +1,42 @@
 import { gsap } from "../../../lib/animation";
+import { observeViewportReveal } from "../observeViewportReveal";
 import { addCharacterReveal } from "./characterReveal";
 
 interface TitleRevealOptions {
   title: HTMLElement;
   characters: Element[];
+  trigger?: HTMLElement;
+  delay?: number;
   timeScale?: number;
   onComplete?: () => void;
   onReset?: () => void;
 }
 
-export function observeTitleReveal({ title, characters, timeScale = 1, onComplete, onReset }: TitleRevealOptions): () => void {
+export function observeTitleReveal({
+  title,
+  characters,
+  trigger = title,
+  delay = 0,
+  timeScale = 1,
+  onComplete,
+  onReset,
+}: TitleRevealOptions): () => void {
   const animatedCharacters = characters.filter((character) => character instanceof HTMLElement);
 
   if (animatedCharacters.length === 0) {
     return () => undefined;
   }
 
-  let hasStarted = false;
-  let isDisposed = false;
   const titleReveal = gsap.timeline({
     paused: true,
     onComplete,
   });
-  addCharacterReveal(titleReveal, animatedCharacters, 0);
+  addCharacterReveal(titleReveal, animatedCharacters, delay);
   titleReveal.timeScale(timeScale);
 
-  const observer = new IntersectionObserver((entries) => {
-    if (isDisposed) {
-      return;
-    }
-
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        hasStarted = true;
-        titleReveal.play();
-        return;
-      }
-
-      // Replay only after scrolling up until the title is below the viewport.
-      const viewportBottom = entry.rootBounds?.bottom ?? window.innerHeight;
-      if (entry.boundingClientRect.top >= viewportBottom && hasStarted) {
-        hasStarted = false;
-        titleReveal.pause(0);
-        onReset?.();
-      }
-    });
+  return observeViewportReveal({
+    trigger,
+    timeline: titleReveal,
+    onReset,
   });
-  observer.observe(title);
-
-  return () => {
-    isDisposed = true;
-    observer.disconnect();
-    titleReveal.revert();
-  };
 }

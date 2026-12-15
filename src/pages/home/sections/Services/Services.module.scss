@@ -91,6 +91,10 @@
 	overflow-wrap: anywhere;
 }
 
+.descriptionLine {
+	display: block;
+}
+
 .capabilities {
 	display: flex;
 	flex-wrap: wrap;
@@ -109,6 +113,10 @@
 	font-size: 14px;
 	font-weight: 700;
 	line-height: 1.7;
+}
+
+.capabilityLabel {
+	display: inline-block;
 }
 
 @media (min-width: 1025px) and (min-height: 600px) and (prefers-reduced-motion: reduce) {

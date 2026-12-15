@@ -56,6 +56,10 @@
   transform-origin: 50% 0%;
 }
 
+.textLine {
+  display: block;
+}
+
 .introductionCopy {
   flex: 0 1 300px;
   max-width: 300px;
@@ -112,9 +116,10 @@
   z-index: 2;
   top: -28px;
   bottom: 0;
-  left: 0;
+  right: 0;
   width: 1px;
   background: $colorChartMarker;
+  transform-origin: center top;
   pointer-events: none;
 
   &::before {

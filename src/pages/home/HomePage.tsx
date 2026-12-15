@@ -11,7 +11,7 @@ export function HomePage() {
       <Hero />
       <FeaturedProject />
       <Services />
-      {/* <Process /> */}
+      <Process />
       <Partners />
       <Contact />
     </>

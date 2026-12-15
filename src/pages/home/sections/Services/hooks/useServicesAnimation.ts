@@ -1,4 +1,7 @@
 import type { RefObject } from "react";
+import { observeViewportReveal } from "../../../../../components/animations/observeViewportReveal";
+import { createPillReveal } from "../../../../../components/animations/PillReveal/createPillReveal";
+import { observeLineReveal } from "../../../../../components/animations/TextReveal/observeLineReveal";
 import { observeTitleReveal } from "../../../../../components/animations/TextReveal/observeTitleReveal";
 import { gsap, ScrollTrigger, useGSAP } from "../../../../../lib/animation";
 import styles from "../Services.module.scss";
@@ -42,55 +45,58 @@ export function useServicesAnimation(sectionReference: RefObject<HTMLElement | n
           }
 
           const title = introduction.querySelector<HTMLElement>(`.${styles.title}`);
-          let revertTitleReveal: (() => void) | undefined;
+          const revealCleanups: Array<() => void> = [];
 
           if (title) {
-            revertTitleReveal = observeTitleReveal({
-              title,
-              characters: Array.from(title.querySelectorAll<HTMLElement>(`.${styles.titleLetter}`)),
-            });
-          }
-
-          if (!conditions?.isDesktop) {
-            return revertTitleReveal;
+            revealCleanups.push(
+              observeTitleReveal({
+                title,
+                characters: Array.from(title.querySelectorAll<HTMLElement>(`.${styles.titleLetter}`)),
+              }),
+            );
           }
 
           const services = gsap.utils.toArray<HTMLElement>(`.${styles.service}`, section);
 
           services.forEach((service) => {
-            const index = service.querySelector<HTMLElement>(`.${styles.indexText}`);
-            const capabilities = service.querySelectorAll(`.${styles.capability}`);
-            const textReveal = gsap.timeline({
-              scrollTrigger: {
-                trigger: service,
-                start: "top 90%",
-                once: true,
-              },
-            });
+            const description = service.querySelector<HTMLElement>(`.${styles.description}`);
+            const capabilitiesList = service.querySelector<HTMLElement>(`.${styles.capabilities}`);
 
-            if (index) {
+            if (description) {
+              revealCleanups.push(
+                observeLineReveal({ element: description, context, linesClass: styles.descriptionLine }),
+              );
+            }
+
+            if (capabilitiesList) {
+              createPillReveal({
+                trigger: capabilitiesList,
+                elements: Array.from(capabilitiesList.querySelectorAll<HTMLElement>(`.${styles.capability}`)),
+                stagger: 0.08,
+                intensity: 0.55,
+                ease: "elastic.out(1, 0.8)",
+              });
+            }
+
+            if (!conditions?.isDesktop) {
+              return;
+            }
+
+            const index = service.querySelector<HTMLElement>(`.${styles.indexText}`);
+            const indexContainer = service.querySelector<HTMLElement>(`.${styles.serviceIndex}`);
+
+            if (index && indexContainer) {
+              const textReveal = gsap.timeline({ paused: true });
               textReveal.from(index, {
                 yPercent: 110,
                 duration: 0.8,
                 ease: "power3.out",
               });
+              revealCleanups.push(observeViewportReveal({ trigger: indexContainer, timeline: textReveal }));
             }
-
-            gsap.from(capabilities, {
-              y: 20,
-              opacity: 0,
-              duration: 0.6,
-              stagger: 0.06,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: service.querySelector(`.${styles.capabilities}`),
-                start: "top 95%",
-                once: true,
-              },
-            });
           });
 
-          return revertTitleReveal;
+          return () => revealCleanups.forEach((cleanup) => cleanup());
         },
         section,
       );

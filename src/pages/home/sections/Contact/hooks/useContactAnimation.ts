@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+import { createPillReveal } from "../../../../../components/animations/PillReveal/createPillReveal";
 import { observeTitleReveal } from "../../../../../components/animations/TextReveal/observeTitleReveal";
 import type { PosterScenePlayback } from "../../../../../features/posterScene/posterScenePlayback";
 import { gsap, useGSAP } from "../../../../../lib/animation";
@@ -59,47 +60,11 @@ export function useContactAnimation(
         });
 
         if (actions) {
-          const buttons = actions.querySelectorAll<HTMLAnchorElement>("[data-contact-action]");
-          const buttonContents = actions.querySelectorAll<HTMLElement>("[data-contact-action-content]");
-          const buttonStagger = 0.16;
-          const actionsReveal = gsap.timeline({
-            scrollTrigger: {
-              trigger: actions,
-              start: "top bottom",
-              toggleActions: "play none none reset",
-            },
+          const actionsReveal = createPillReveal({
+            trigger: actions,
+            elements: Array.from(actions.querySelectorAll<HTMLAnchorElement>("[data-contact-action]")),
+            contents: Array.from(actions.querySelectorAll<HTMLElement>("[data-contact-action-content]")),
           });
-
-          actionsReveal.fromTo(
-            buttons,
-            {
-              x: (buttonIndex: number) => (buttonIndex === 0 ? -24 : 24),
-              y: 88,
-              scaleX: 0.78,
-              scaleY: 1.18,
-              rotation: (buttonIndex: number) => (buttonIndex === 0 ? -7 : 7),
-              transformOrigin: "50% 100%",
-            },
-            {
-              x: 0,
-              y: 0,
-              scaleX: 1,
-              scaleY: 1,
-              rotation: 0,
-              duration: 1.1,
-              stagger: buttonStagger,
-              ease: "elastic.out(1, 0.6)",
-              force3D: false,
-            },
-            0,
-          );
-          actionsReveal.fromTo(buttons, { opacity: 0 }, { opacity: 1, duration: 0.22, stagger: buttonStagger, ease: "power2.out" }, 0);
-          actionsReveal.fromTo(
-            buttonContents,
-            { x: -10, y: 18, opacity: 0 },
-            { x: 0, y: 0, opacity: 1, duration: 0.65, stagger: buttonStagger, ease: "power3.out" },
-            0.14,
-          );
 
           const revealActionsOnFocus = () => {
             actionsReveal.progress(1).pause();

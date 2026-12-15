@@ -51,7 +51,7 @@ export function Services() {
                     {service.capabilities.map((capability) => {
                       return (
                         <li key={capability} className={styles.capability}>
-                          {capability}
+                          <span className={styles.capabilityLabel}>{capability}</span>
                         </li>
                       );
                     })}
