@@ -1,5 +1,4 @@
 import { gsap } from "../../../lib/animation";
-import { prepareTransformTargets } from "../prepareTransformTargets";
 
 export const characterRevealTiming = { duration: 1.4, stagger: 0.025 };
 
@@ -25,37 +24,59 @@ function getSmoothProgress(progress: number, start: number, end: number): number
   return normalizedProgress ** 2 * (3 - 2 * normalizedProgress);
 }
 
-function getCharacterOpacity(progress: number): number {
-  return getSmoothProgress(progress, 0.03, 0.3) * getSmoothProgress(getSpringProgress(progress), 0.2, 0.8);
+function getCharacterOpacity(progress: number, springProgress: number): number {
+  return getSmoothProgress(progress, 0.03, 0.3) * getSmoothProgress(springProgress, 0.2, 0.8);
 }
 
-export function addCharacterReveal(timeline: gsap.core.Timeline, characters: Element[], position: number) {
-  prepareTransformTargets(characters);
+export function addCharacterReveal(timeline: gsap.core.Timeline, characters: HTMLElement[], position: number): () => void {
+  const states = characters.map((element) => {
+    const originalTransform = element.style.transform;
+    const originalOpacity = element.style.opacity;
+    let progress = 0;
 
-  timeline.fromTo(
-    characters,
+    const renderCharacter = (nextProgress: number) => {
+      const springProgress = getSpringProgress(nextProgress);
+      const remainingProgress = 1 - springProgress;
+      const verticalOffset = remainingProgress * 50;
+      const verticalScale = 1 + remainingProgress * 0.4;
+
+      element.style.transform = `translateY(${verticalOffset}%) scaleY(${verticalScale})`;
+      element.style.opacity = String(getCharacterOpacity(nextProgress, springProgress));
+    };
+    renderCharacter(0);
+
+    return {
+      element,
+      originalTransform,
+      originalOpacity,
+      get progress() {
+        return progress;
+      },
+      set progress(nextProgress: number) {
+        if (nextProgress !== progress) {
+          progress = nextProgress;
+          // Setters also run when GSAP rewinds with callbacks suppressed.
+          renderCharacter(nextProgress);
+        }
+      },
+    };
+  });
+
+  // Animate plain numbers: CSSPlugin need not measure every letter at startup.
+  timeline.to(
+    states,
     {
-      yPercent: 50,
-      scaleY: 1.4,
-    },
-    {
-      yPercent: 0,
-      scaleY: 1,
+      progress: 1,
       ...characterRevealTiming,
-      ease: getSpringProgress,
-      force3D: false,
+      ease: "none",
     },
     position,
   );
 
-  timeline.fromTo(
-    characters,
-    { opacity: 0 },
-    {
-      opacity: 1,
-      ...characterRevealTiming,
-      ease: getCharacterOpacity,
-    },
-    position,
-  );
+  return () => {
+    states.forEach((state) => {
+      state.element.style.transform = state.originalTransform;
+      state.element.style.opacity = state.originalOpacity;
+    });
+  };
 }

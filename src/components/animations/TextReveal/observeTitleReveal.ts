@@ -31,12 +31,17 @@ export function observeTitleReveal({
     paused: true,
     onComplete,
   });
-  addCharacterReveal(titleReveal, animatedCharacters, delay);
+  const restoreCharacters = addCharacterReveal(titleReveal, animatedCharacters, delay);
   titleReveal.timeScale(timeScale);
 
-  return observeViewportReveal({
+  const revertReveal = observeViewportReveal({
     trigger,
     timeline: titleReveal,
     onReset,
   });
+
+  return () => {
+    revertReveal();
+    restoreCharacters();
+  };
 }

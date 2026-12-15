@@ -77,6 +77,19 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
               const headings = step.querySelectorAll<HTMLElement>('[data-process-text="heading"]');
 
               headings.forEach((heading) => {
+                if (heading.classList.contains(styles.stepTitle)) {
+                  textRevealCleanups.push(
+                    observeLineReveal({
+                      element: heading,
+                      context,
+                      linesClass: styles.textLine,
+                      trigger: step,
+                      delay: revealDelay,
+                    }),
+                  );
+                  return;
+                }
+
                 const split = SplitText.create(heading, {
                   type: "words,chars",
                   tag: "span",

@@ -19,6 +19,7 @@ export function useFeaturedProjectTickers(tickersReference: RefObject<HTMLDivEle
           const rows = tickers.querySelectorAll<HTMLElement>("[data-ticker-direction]");
           const settleLetter = gsap.parseEase("elastic.out(1, 0.6)");
           const resizeObservers: ResizeObserver[] = [];
+          const restoreCharacterStyles: Array<() => void> = [];
           const rowPlaybacks = new Map<Element, { tween: gsap.core.Tween; isVisible: boolean }>();
           const viewportObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -53,16 +54,9 @@ export function useFeaturedProjectTickers(tickersReference: RefObject<HTMLDivEle
             let groupWidth = 0;
             let rowWidth = 0;
 
-            // Register initial styles in the GSAP context so media changes and
-            // StrictMode cleanup also restore styles written by quickSetter.
-            prepareTransformTargets([track, ...characters]);
+            // Only the track uses CSSPlugin. Letter styles are restored explicitly.
+            prepareTransformTargets([track]);
             gsap.set(track, { x: 0 });
-            gsap.set(characters, {
-              xPercent: 0,
-              yPercent: 0,
-              scaleY: 1,
-              opacity: 1,
-            });
 
             const setTrackPosition = gsap.quickSetter(track, "x", "px");
             const letterAnimations = characters.map((character) => {
@@ -70,7 +64,15 @@ export function useFeaturedProjectTickers(tickersReference: RefObject<HTMLDivEle
                 element: character,
                 center: 0,
                 previousProgress: -1,
+                originalTransform: character.style.transform,
+                originalOpacity: character.style.opacity,
               };
+            });
+            restoreCharacterStyles.push(() => {
+              letterAnimations.forEach((letter) => {
+                letter.element.style.transform = letter.originalTransform;
+                letter.element.style.opacity = letter.originalOpacity;
+              });
             });
 
             const updateTickers = () => {
@@ -140,6 +142,7 @@ export function useFeaturedProjectTickers(tickersReference: RefObject<HTMLDivEle
             viewportObserver.disconnect();
             document.removeEventListener("visibilitychange", synchronizeVisibility);
             resizeObservers.forEach((observer) => observer.disconnect());
+            restoreCharacterStyles.forEach((restoreStyles) => restoreStyles());
             rowPlaybacks.clear();
           };
         },
