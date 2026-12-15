@@ -1,40 +1,47 @@
-import styles from "./TitleReveal.module.scss";
+import { gsap } from "../../../lib/animation";
+import { addCharacterReveal } from "./characterReveal";
 
 interface TitleRevealOptions {
   title: HTMLElement;
   characters: Element[];
+  timeScale?: number;
   onComplete?: () => void;
   onReset?: () => void;
 }
 
-export function observeTitleReveal({ title, characters, onComplete, onReset }: TitleRevealOptions): () => void {
+export function observeTitleReveal({ title, characters, timeScale = 1, onComplete, onReset }: TitleRevealOptions): () => void {
   const animatedCharacters = characters.filter((character) => character instanceof HTMLElement);
-  const lastCharacter = animatedCharacters[animatedCharacters.length - 1];
 
-  const handleAnimationEnd = (event: AnimationEvent) => {
-    if (event.target === lastCharacter && title.classList.contains(styles.isVisible)) {
-      onComplete?.();
-    }
-  };
+  if (animatedCharacters.length === 0) {
+    return () => undefined;
+  }
 
-  title.addEventListener("animationend", handleAnimationEnd);
-  title.classList.add(styles.titleReveal);
-  animatedCharacters.forEach((character, characterIndex) => {
-    character.classList.add(styles.revealCharacter);
-    character.style.setProperty("--title-reveal-delay", `${characterIndex * 25}ms`);
+  let hasStarted = false;
+  let isDisposed = false;
+  const titleReveal = gsap.timeline({
+    paused: true,
+    onComplete,
   });
+  addCharacterReveal(titleReveal, animatedCharacters, 0);
+  titleReveal.timeScale(timeScale);
 
   const observer = new IntersectionObserver((entries) => {
+    if (isDisposed) {
+      return;
+    }
+
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        title.classList.add(styles.isVisible);
+        hasStarted = true;
+        titleReveal.play();
         return;
       }
 
       // Replay only after scrolling up until the title is below the viewport.
       const viewportBottom = entry.rootBounds?.bottom ?? window.innerHeight;
-      if (entry.boundingClientRect.top >= viewportBottom && title.classList.contains(styles.isVisible)) {
-        title.classList.remove(styles.isVisible);
+      if (entry.boundingClientRect.top >= viewportBottom && hasStarted) {
+        hasStarted = false;
+        titleReveal.pause(0);
         onReset?.();
       }
     });
@@ -42,12 +49,8 @@ export function observeTitleReveal({ title, characters, onComplete, onReset }: T
   observer.observe(title);
 
   return () => {
+    isDisposed = true;
     observer.disconnect();
-    title.removeEventListener("animationend", handleAnimationEnd);
-    title.classList.remove(styles.titleReveal, styles.isVisible);
-    animatedCharacters.forEach((character) => {
-      character.classList.remove(styles.revealCharacter);
-      character.style.removeProperty("--title-reveal-delay");
-    });
+    titleReveal.revert();
   };
 }

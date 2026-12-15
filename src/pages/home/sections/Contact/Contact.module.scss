@@ -45,34 +45,13 @@
   mix-blend-mode: difference;
 }
 
-.bracket {
+.textWord {
+  display: inline-block;
   white-space: nowrap;
 }
 
-.marquee {
-  position: relative;
+.textCharacter {
   display: inline-block;
-  clip-path: inset(-0.5em 0);
-}
-
-.marqueeSizer {
-  display: inline-block;
-  padding-right: 1em;
-  visibility: hidden;
-}
-
-.marqueeTrack {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: flex;
-  width: max-content;
-  white-space: nowrap;
-}
-
-.marqueeWord {
-  flex: 0 0 auto;
-  padding-right: 0.25em;
 }
 
 .description {
@@ -83,6 +62,16 @@
   font-weight: 500;
   line-height: 1.1;
   text-align: center;
+}
+
+.descriptionAccessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .actions {
@@ -221,12 +210,6 @@
 @media (max-width: 389px) {
   .contact {
     --contact-unit: max(12px, 4.10256vw);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .marqueeTrack {
-    will-change: transform;
   }
 }
 
