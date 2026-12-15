@@ -1,4 +1,5 @@
 import { gsap, ScrollTrigger } from "../../../lib/animation";
+import { prepareTransformTargets } from "../prepareTransformTargets";
 
 interface PillRevealOptions {
   trigger: HTMLElement;
@@ -17,6 +18,8 @@ export function createPillReveal({
   intensity = 1,
   ease = "elastic.out(1, 0.6)",
 }: PillRevealOptions): gsap.core.Timeline {
+  prepareTransformTargets([...elements, ...contents]);
+
   // Apply the complete hidden state before connecting the timeline to scroll.
   gsap.set(elements, {
     x: (elementIndex: number) => (elementIndex % 2 === 0 ? -24 : 24) * intensity,
@@ -52,11 +55,7 @@ export function createPillReveal({
   reveal.to(elements, { opacity: 1, duration: 0.22, stagger, ease: "power2.out" }, 0);
 
   if (contents.length > 0) {
-    reveal.to(
-      contents,
-      { x: 0, y: 0, opacity: 1, duration: 0.65, stagger, ease: "power3.out" },
-      0.14,
-    );
+    reveal.to(contents, { x: 0, y: 0, opacity: 1, duration: 0.65, stagger, ease: "power3.out" }, 0.14);
   }
 
   ScrollTrigger.create({

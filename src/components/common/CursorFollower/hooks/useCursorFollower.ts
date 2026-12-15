@@ -5,6 +5,7 @@ import { getCursorAppearance } from "../cursorAppearance";
 import type { CursorAppearance } from "../cursorAppearance";
 
 const pointerListenerOptions = { capture: true, passive: true };
+const hoverHitTestInterval = 50;
 
 export function useCursorFollower(
   cursorReference: RefObject<HTMLDivElement | null>,
@@ -42,6 +43,7 @@ export function useCursorFollower(
           let pointerY = 0;
           let isPointerActive = false;
           let hoverFrame = 0;
+          let lastHitTestTime = -Infinity;
           let currentMode: CursorAppearance["mode"] = "hidden";
           let currentLabel = "";
 
@@ -60,13 +62,21 @@ export function useCursorFollower(
             }
           };
 
-          const updateHoveredElement = () => {
+          const updateHoveredElement = (frameTime: number) => {
             hoverFrame = 0;
 
             if (!isPointerActive || cursor.hasAttribute("data-departing")) {
               return;
             }
 
+            // Hit testing can flush layout while ScrollSmoother is writing transforms.
+            // Pointer events already supply their target; only scroll/DOM changes need this.
+            if (frameTime - lastHitTestTime < hoverHitTestInterval) {
+              hoverFrame = requestAnimationFrame(updateHoveredElement);
+              return;
+            }
+
+            lastHitTestTime = frameTime;
             const element = document.elementFromPoint(pointerX, pointerY);
             applyAppearance(getCursorAppearance(element));
           };
@@ -88,6 +98,7 @@ export function useCursorFollower(
             isPointerActive = false;
             cancelAnimationFrame(hoverFrame);
             hoverFrame = 0;
+            lastHitTestTime = -Infinity;
             mutationObserver.disconnect();
             moveCursorX.tween.pause();
             moveCursorY.tween.pause();
@@ -133,7 +144,13 @@ export function useCursorFollower(
               moveCursorY(pointerY);
             }
 
-            scheduleHoverUpdate();
+            applyAppearance(getCursorAppearance(event.target instanceof Element ? event.target : null));
+          };
+
+          const handlePointerOver = (event: PointerEvent) => {
+            if (isPointerActive && !cursor.hasAttribute("data-departing")) {
+              applyAppearance(getCursorAppearance(event.target instanceof Element ? event.target : null));
+            }
           };
 
           const handlePointerOut = (event: PointerEvent) => {
@@ -154,7 +171,7 @@ export function useCursorFollower(
           // Capture keeps component event handlers from interrupting the follower.
           document.addEventListener("pointermove", updatePointerPosition, pointerListenerOptions);
           document.addEventListener("pointerdown", updatePointerPosition, pointerListenerOptions);
-          document.addEventListener("pointerover", scheduleHoverUpdate, true);
+          document.addEventListener("pointerover", handlePointerOver, true);
           document.addEventListener("pointerout", handlePointerOut, true);
           document.addEventListener("pointercancel", deactivatePointer, true);
           document.addEventListener("dragstart", deactivatePointer, true);
@@ -168,7 +185,7 @@ export function useCursorFollower(
           return () => {
             document.removeEventListener("pointermove", updatePointerPosition, true);
             document.removeEventListener("pointerdown", updatePointerPosition, true);
-            document.removeEventListener("pointerover", scheduleHoverUpdate, true);
+            document.removeEventListener("pointerover", handlePointerOver, true);
             document.removeEventListener("pointerout", handlePointerOut, true);
             document.removeEventListener("pointercancel", deactivatePointer, true);
             document.removeEventListener("dragstart", deactivatePointer, true);

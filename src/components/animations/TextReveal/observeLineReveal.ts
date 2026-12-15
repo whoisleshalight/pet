@@ -1,6 +1,7 @@
 import { SplitText } from "gsap/SplitText";
 import { gsap } from "../../../lib/animation";
 import { observeViewportReveal } from "../observeViewportReveal";
+import { prepareTransformTargets } from "../prepareTransformTargets";
 
 gsap.registerPlugin(SplitText);
 
@@ -25,6 +26,7 @@ export function observeLineReveal({ element, context, linesClass, trigger = elem
     onSplit: (textSplit: SplitText) =>
       context.add(() => {
         revertReveal?.();
+        prepareTransformTargets(textSplit.lines);
         const lineReveal = gsap.timeline({ paused: true });
         lineReveal.fromTo(
           textSplit.lines,

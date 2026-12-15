@@ -75,6 +75,10 @@
 	transform-origin: 50% 0%;
 }
 
+.tickerRow[data-ticker-reveal-from="top"] .tickerCharacter {
+	transform-origin: 50% 100%;
+}
+
 .projectCard {
 	position: relative;
 	display: block;

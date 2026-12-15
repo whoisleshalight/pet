@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+import { prepareTransformTargets } from "../../../../../components/animations/prepareTransformTargets";
 import { gsap, useGSAP } from "../../../../../lib/animation";
 
 export function useFeaturedProjectTickers(tickersReference: RefObject<HTMLDivElement | null>) {
@@ -18,6 +19,23 @@ export function useFeaturedProjectTickers(tickersReference: RefObject<HTMLDivEle
           const rows = tickers.querySelectorAll<HTMLElement>("[data-ticker-direction]");
           const settleLetter = gsap.parseEase("elastic.out(1, 0.6)");
           const resizeObservers: ResizeObserver[] = [];
+          const rowPlaybacks = new Map<Element, { tween: gsap.core.Tween; isVisible: boolean }>();
+          const viewportObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              const playback = rowPlaybacks.get(entry.target);
+
+              if (playback) {
+                playback.isVisible = entry.isIntersecting;
+                playback.tween.paused(!playback.isVisible || document.hidden);
+              }
+            });
+          });
+          const synchronizeVisibility = () => {
+            rowPlaybacks.forEach((playback) => {
+              playback.tween.paused(!playback.isVisible || document.hidden);
+            });
+          };
+          document.addEventListener("visibilitychange", synchronizeVisibility);
 
           rows.forEach((row) => {
             const track = row.querySelector<HTMLElement>("[data-ticker-track]");
@@ -37,13 +55,13 @@ export function useFeaturedProjectTickers(tickersReference: RefObject<HTMLDivEle
 
             // Register initial styles in the GSAP context so media changes and
             // StrictMode cleanup also restore styles written by quickSetter.
+            prepareTransformTargets([track, ...characters]);
             gsap.set(track, { x: 0 });
             gsap.set(characters, {
               xPercent: 0,
               yPercent: 0,
               scaleY: 1,
               opacity: 1,
-              transformOrigin: revealsFromBottom ? "50% 0%" : "50% 100%",
             });
 
             const setTrackPosition = gsap.quickSetter(track, "x", "px");
@@ -52,10 +70,6 @@ export function useFeaturedProjectTickers(tickersReference: RefObject<HTMLDivEle
                 element: character,
                 center: 0,
                 previousProgress: -1,
-                setHorizontalPosition: gsap.quickSetter(character, "xPercent"),
-                setVerticalPosition: gsap.quickSetter(character, "yPercent"),
-                setVerticalScale: gsap.quickSetter(character, "scaleY"),
-                setOpacity: gsap.quickSetter(character, "opacity"),
               };
             });
 
@@ -80,10 +94,14 @@ export function useFeaturedProjectTickers(tickersReference: RefObject<HTMLDivEle
                 letter.previousProgress = progress;
                 const settledProgress = settleLetter(progress);
 
-                letter.setHorizontalPosition((1 - settledProgress) * -35);
-                letter.setVerticalPosition((1 - settledProgress) * initialVerticalOffset);
-                letter.setVerticalScale(1 + (1 - settledProgress) * 0.4);
-                letter.setOpacity(Math.min(1, progress / 0.3));
+                const remainingProgress = 1 - settledProgress;
+                const horizontalOffset = remainingProgress * -35;
+                const verticalOffset = remainingProgress * initialVerticalOffset;
+                const verticalScale = 1 + remainingProgress * 0.4;
+
+                // Write the combined transform once, rather than rendering it three times.
+                letter.element.style.transform = `translate(${horizontalOffset}%, ${verticalOffset}%) scaleY(${verticalScale})`;
+                letter.element.style.opacity = String(Math.min(1, progress / 0.3));
               });
             };
 
@@ -101,13 +119,16 @@ export function useFeaturedProjectTickers(tickersReference: RefObject<HTMLDivEle
 
             measureTickers();
 
-            gsap.to(motion, {
+            const motionTween = gsap.to(motion, {
               progress: 1,
               duration: 50,
               repeat: -1,
               ease: "none",
+              paused: true,
               onUpdate: updateTickers,
             });
+            rowPlaybacks.set(row, { tween: motionTween, isVisible: false });
+            viewportObserver.observe(row);
 
             const resizeObserver = new ResizeObserver(measureTickers);
             resizeObserver.observe(row);
@@ -116,7 +137,10 @@ export function useFeaturedProjectTickers(tickersReference: RefObject<HTMLDivEle
           });
 
           return () => {
+            viewportObserver.disconnect();
+            document.removeEventListener("visibilitychange", synchronizeVisibility);
             resizeObservers.forEach((observer) => observer.disconnect());
+            rowPlaybacks.clear();
           };
         },
         tickers,

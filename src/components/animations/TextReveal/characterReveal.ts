@@ -1,4 +1,5 @@
 import { gsap } from "../../../lib/animation";
+import { prepareTransformTargets } from "../prepareTransformTargets";
 
 export const characterRevealTiming = { duration: 1.4, stagger: 0.025 };
 
@@ -29,12 +30,13 @@ function getCharacterOpacity(progress: number): number {
 }
 
 export function addCharacterReveal(timeline: gsap.core.Timeline, characters: Element[], position: number) {
+  prepareTransformTargets(characters);
+
   timeline.fromTo(
     characters,
     {
       yPercent: 50,
       scaleY: 1.4,
-      transformOrigin: "50% 0%",
     },
     {
       yPercent: 0,
