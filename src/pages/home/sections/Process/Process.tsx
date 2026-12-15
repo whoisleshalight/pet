@@ -1,5 +1,4 @@
 import { Fragment, useRef } from "react";
-import { DescriptionWords } from "../../../../components/animations/TextReveal/DescriptionWords";
 import { Container } from "../../../../components/ui/Container/index";
 import { Section } from "../../../../components/ui/Section/index";
 import { useProcessAnimation } from "./hooks/useProcessAnimation";
@@ -40,9 +39,7 @@ export function Process() {
             })}
           </h2>
 
-          <p className={styles.introductionCopy} data-process-text="body">
-            <DescriptionWords text={introductionCopy} />
-          </p>
+          <p className={styles.introductionCopy}>{introductionCopy}</p>
         </header>
 
         <div className={styles.timeline}>
@@ -95,9 +92,7 @@ export function Process() {
                 <h3 className={styles.stepTitle} data-process-text="heading">
                   {step.title}
                 </h3>
-                <p className={styles.stepDescription} data-process-text="body">
-                  <DescriptionWords text={step.description} />
-                </p>
+                <p className={styles.stepDescription}>{step.description}</p>
               </li>
             );
           })}

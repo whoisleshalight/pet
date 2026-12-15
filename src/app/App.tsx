@@ -1,9 +1,10 @@
-import { useCallback, useState, useSyncExternalStore } from "react";
+import { useCallback, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { RouterProvider } from "react-router/dom";
 import { applicationRouter } from "./router/applicationRouter";
 import { Preloader } from "./preloader/Preloader";
 import { DeferredResourcesContext } from "../features/resourceLoading/DeferredResourcesContext";
 import { InitialLoadingContext } from "../features/resourceLoading/InitialLoadingContext";
+import styles from "./App.module.scss";
 
 function subscribeToRouter(onChange: () => void) {
   return applicationRouter.subscribe(onChange);
@@ -15,22 +16,27 @@ function getInitialPageSnapshot() {
 
 export function App() {
   const [isLoading, setIsLoading] = useState(true);
-  const [isPreloaderVisible, setIsPreloaderVisible] = useState(true);
   const isPageReady = useSyncExternalStore(subscribeToRouter, getInitialPageSnapshot);
-  const handlePageReveal = useCallback(() => {
+  const handleLoadingComplete = useCallback(() => {
     setIsLoading(false);
   }, []);
-  const handleLoadingComplete = useCallback(() => {
-    setIsPreloaderVisible(false);
-  }, []);
+
+  useLayoutEffect(() => {
+    const documentElement = document.documentElement;
+    documentElement.dataset.pageReady = String(!isLoading);
+
+    return () => {
+      delete documentElement.dataset.pageReady;
+    };
+  }, [isLoading]);
 
   return (
     <InitialLoadingContext.Provider value={isLoading}>
       <DeferredResourcesContext.Provider value={!isLoading}>
-        <div inert={isPreloaderVisible}>
+        <div className={styles.content} inert={isLoading}>
           <RouterProvider router={applicationRouter} />
         </div>
-        {isPreloaderVisible && <Preloader isPageReady={isPageReady} onReveal={handlePageReveal} onComplete={handleLoadingComplete} />}
+        {isLoading && <Preloader isPageReady={isPageReady} onComplete={handleLoadingComplete} />}
       </DeferredResourcesContext.Provider>
     </InitialLoadingContext.Provider>
   );

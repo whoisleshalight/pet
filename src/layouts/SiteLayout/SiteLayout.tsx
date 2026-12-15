@@ -3,10 +3,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import { Outlet, useLocation } from "react-router";
 import { portfolio } from "../../config/portfolio";
 import { fullscreenPageMediaQuery } from "../../constants/mediaQueries";
-import { Scrollbar } from "../../components/common/Scrollbar/index";
 import { CursorFollower } from "../../components/common/CursorFollower/CursorFollower";
-import { LocalClock } from "../../components/common/LocalClock/index";
-import { CookieConsent } from "../../features/cookieConsent/CookieConsent";
 import { Header } from "./Header/index";
 import { Footer } from "./Footer/Footer.tsx";
 import { getRouteMetadata } from "../../app/router/routeMetadata";
@@ -14,6 +11,7 @@ import { routePaths } from "../../app/router/routePaths";
 import { SmoothScroll } from "./SmoothScroll/index";
 import { RouteScrollReset } from "./SmoothScroll/RouteScrollReset";
 import { usePageTransition } from "./PageTransition/usePageTransition";
+import { ViewportControls } from "./ViewportControls/ViewportControls";
 
 function subscribeToFullscreenViewport(onChange: () => void) {
   const mediaQuery = window.matchMedia(fullscreenPageMediaQuery);
@@ -67,11 +65,9 @@ export function SiteLayout() {
           {shouldShowFooter && <Footer />}
         </div>
       </SmoothScroll>
-      {!isFullscreen && <Scrollbar contentReference={scrollContentReference} navigationKey={location.key} />}
+      <ViewportControls contentReference={scrollContentReference} navigationKey={location.key} isScrollbarVisible={!isFullscreen} />
       <RouteScrollReset navigationKey={location.key} />
       <CursorFollower />
-      <LocalClock className={styles.localClock} />
-      <CookieConsent />
     </>
   );
 }

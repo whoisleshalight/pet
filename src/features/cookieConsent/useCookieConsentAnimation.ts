@@ -83,6 +83,11 @@ export function useCookieConsentAnimation(rootReference: RefObject<HTMLDivElemen
 
         const previousView = currentView;
         const wasClosed = currentView === "closed";
+
+        if (nextView !== "closed") {
+          gsap.set(container, { display: "block" });
+        }
+
         const previousBounds = container.getBoundingClientRect();
         const outgoingContent = previousView === "preferences" ? panel : bar;
         // CSS caps pill radii at half the box size; animate from that visible value.
@@ -99,13 +104,15 @@ export function useCookieConsentAnimation(rootReference: RefObject<HTMLDivElemen
         if (nextView === "closed") {
           const bottomOffset = parseFloat(getComputedStyle(container).bottom);
 
-          transition = gsap.timeline().to(container, {
+          transition = gsap.timeline();
+          transition.to(container, {
             yPercent: 100,
             y: bottomOffset + 40,
             autoAlpha: 0,
             duration: reducedMotion.matches ? 0 : 0.4,
             ease: "power2.in",
           });
+          transition.set(container, { display: "none" });
           return;
         }
 
@@ -221,6 +228,7 @@ export function useCookieConsentAnimation(rootReference: RefObject<HTMLDivElemen
         gsap.set(container, {
           clearProps: "height,borderRadius",
           autoAlpha: currentView === "closed" ? 0 : 1,
+          display: currentView === "closed" ? "none" : "block",
           y: 0,
           yPercent: 0,
         });

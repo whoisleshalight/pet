@@ -1,5 +1,4 @@
 import type { RefObject } from "react";
-import { observeDescriptionReveal } from "../../../../../components/animations/TextReveal/observeDescriptionReveal";
 import { observeTitleReveal } from "../../../../../components/animations/TextReveal/observeTitleReveal";
 import { gsap, ScrollTrigger, useGSAP } from "../../../../../lib/animation";
 import styles from "../Services.module.scss";
@@ -52,16 +51,8 @@ export function useServicesAnimation(sectionReference: RefObject<HTMLElement | n
             });
           }
 
-          const descriptions = section.querySelectorAll<HTMLElement>(`.${styles.description}`);
-          const revertDescriptionReveals = observeDescriptionReveal(descriptions);
-
-          const revertTextReveals = () => {
-            revertTitleReveal?.();
-            revertDescriptionReveals();
-          };
-
           if (!conditions?.isDesktop) {
-            return revertTextReveals;
+            return revertTitleReveal;
           }
 
           const services = gsap.utils.toArray<HTMLElement>(`.${styles.service}`, section);
@@ -99,7 +90,7 @@ export function useServicesAnimation(sectionReference: RefObject<HTMLElement | n
             });
           });
 
-          return revertTextReveals;
+          return revertTitleReveal;
         },
         section,
       );

@@ -1,5 +1,5 @@
 function waitForImage(image: HTMLImageElement, signal: AbortSignal): Promise<void> {
-  if (image.complete || signal.aborted) {
+  if (signal.aborted) {
     return Promise.resolve();
   }
 
@@ -8,13 +8,24 @@ function waitForImage(image: HTMLImageElement, signal: AbortSignal): Promise<voi
       image.removeEventListener("load", finish);
       image.removeEventListener("error", finish);
       signal.removeEventListener("abort", finish);
-      resolve();
+
+      if (signal.aborted || image.naturalWidth === 0) {
+        resolve();
+        return;
+      }
+
+      // Loading alone does not guarantee that the first visible frame is decoded.
+      void image.decode().then(resolve, resolve);
     }
 
     // A failed image must leave the page accessible, just like a loaded image.
     image.addEventListener("load", finish, { once: true });
     image.addEventListener("error", finish, { once: true });
     signal.addEventListener("abort", finish, { once: true });
+
+    if (image.complete) {
+      finish();
+    }
   });
 }
 

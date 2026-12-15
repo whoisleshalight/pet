@@ -1,5 +1,4 @@
 import { Fragment, useRef } from "react";
-import { DescriptionWords } from "../../../../components/animations/TextReveal/DescriptionWords";
 import { Container } from "../../../../components/ui/Container/index";
 import { Section } from "../../../../components/ui/Section/index";
 import { useServicesAnimation } from "./hooks/useServicesAnimation";
@@ -46,9 +45,7 @@ export function Services() {
                 </span>
 
                 <div className={styles.serviceBody}>
-                  <h3 className={styles.description}>
-                    <DescriptionWords text={service.description} />
-                  </h3>
+                  <h3 className={styles.description}>{service.description}</h3>
 
                   <ul className={styles.capabilities}>
                     {service.capabilities.map((capability) => {

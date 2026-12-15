@@ -15,7 +15,7 @@ export function Scrollbar({ contentReference, navigationKey }: ScrollbarProps) {
   return (
     <div className={styles.scrollbar} ref={scrollbarReference} data-scrollbar tabIndex={0} hidden={!isScrollable} {...handlers}>
       {Array.from({ length: lineCount }, (_, index) => (
-        <span className={styles.scrollbarLine} key={index} />
+        <span className={styles.scrollbarLine} key={index} style={{ transitionDelay: `${100 + index * 10}ms` }} />
       ))}
     </div>
   );

@@ -1,23 +1,22 @@
-﻿import { useRef } from "react";
-import { gsap, ScrollSmoother, useGSAP } from "../../lib/animation";
+import { useEffect, useRef, useState } from "react";
 import { getInitialPageResources } from "./initialPageResources";
 import styles from "./Preloader.module.scss";
 
+const maximumResourceWaitMs = 15000;
+
 interface PreloaderProps {
   isPageReady: boolean;
-  onReveal: () => void;
   onComplete: () => void;
 }
 
-export function Preloader({ isPageReady, onReveal, onComplete }: PreloaderProps) {
+export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
   const preloaderReference = useRef<HTMLDivElement>(null);
-  const meterReference = useRef<HTMLDivElement>(null);
-  const counterReference = useRef<HTMLSpanElement>(null);
+  const [percentage, setPercentage] = useState(1);
+  const [isLeaving, setIsLeaving] = useState(false);
 
-  useGSAP(() => {
+  useEffect(() => {
     const body = document.body;
     const wasScrollLocked = body.classList.contains(styles.scrollLocked);
-
     body.classList.add(styles.scrollLocked);
 
     return () => {
@@ -25,109 +24,99 @@ export function Preloader({ isPageReady, onReveal, onComplete }: PreloaderProps)
         body.classList.remove(styles.scrollLocked);
       }
     };
-  });
+  }, []);
 
-  useGSAP(
-    (_context, contextSafe) => {
-      const preloader = preloaderReference.current;
-      const meter = meterReference.current;
-      const counter = counterReference.current;
+  useEffect(() => {
+    if (!isPageReady) {
+      return;
+    }
 
-      if (!isPageReady || !preloader || !meter || !counter || !contextSafe) {
+    const abortController = new AbortController();
+    const resources = getInitialPageResources(abortController.signal);
+    let settledResources = 0;
+
+    const finishLoading = () => {
+      if (abortController.signal.aborted) {
         return;
       }
 
-      const abortController = new AbortController();
-      const scrollSmoother = ScrollSmoother.get();
-      const wasScrollPaused = scrollSmoother?.paused() ?? false;
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const progress = { percentage: 1 };
-      const resources = getInitialPageResources(abortController.signal);
-      let settledResources = 0;
-      let hasRevealed = false;
+      window.clearTimeout(resourceTimeout);
+      setPercentage(100);
+      setIsLeaving(true);
+      abortController.abort();
+    };
 
-      scrollSmoother?.paused(true);
+    // A stalled image or font must not leave the entire site inaccessible.
+    const resourceTimeout = window.setTimeout(() => {
+      console.warn("Initial resources did not settle in time. Opening the page with available assets.");
+      finishLoading();
+    }, maximumResourceWaitMs);
 
-      const updateCounter = () => {
-        const percentage = Math.round(progress.percentage);
-        counter.textContent = String(percentage);
-      };
-
-      const revealPage = contextSafe(() => {
-        if (abortController.signal.aborted || hasRevealed) {
-          return;
-        }
-
-        hasRevealed = true;
-        onReveal();
-
-        gsap.to(meter, {
-          opacity: 0,
-          y: -24,
-          duration: reducedMotion.matches ? 0 : 0.55,
-          ease: "power3.inOut",
-          onComplete,
-        });
-      });
-
-      const animateProgress = contextSafe((percentage: number) => {
-        if (abortController.signal.aborted) {
-          return;
-        }
-
-        gsap.to(progress, {
-          percentage,
-          duration: reducedMotion.matches ? 0 : 0.7,
-          ease: "power1.out",
-          overwrite: true,
-          onUpdate: updateCounter,
-          onComplete: () => {
-            if (percentage === 100) {
-              revealPage();
-            }
-          },
-        });
-      });
-
-      const handleSettledResource = () => {
-        if (abortController.signal.aborted) {
-          return;
-        }
-
-        settledResources += 1;
-        const percentage =
-          settledResources === resources.length ? 100 : Math.min(99, Math.round((settledResources / resources.length) * 100));
-        animateProgress(percentage);
-      };
-
-      updateCounter();
-
-      if (resources.length === 0) {
-        animateProgress(100);
+    const handleSettledResource = () => {
+      if (abortController.signal.aborted) {
+        return;
       }
 
+      settledResources += 1;
+
+      if (settledResources === resources.length) {
+        finishLoading();
+        return;
+      }
+
+      const nextPercentage = Math.max(1, Math.min(99, Math.round((settledResources / resources.length) * 100)));
+      setPercentage(nextPercentage);
+    };
+
+    if (resources.length === 0) {
+      finishLoading();
+    } else {
       resources.forEach((resource) => {
-        // Failed resources also settle so that an unavailable asset cannot block the page.
+        // Failed assets settle as well, so their fallbacks can be displayed.
         void resource.then(handleSettledResource, handleSettledResource);
       });
+    }
 
-      return () => {
-        abortController.abort();
-        scrollSmoother?.paused(wasScrollPaused);
-      };
-    },
-    {
-      scope: preloaderReference,
-      dependencies: [isPageReady, onReveal, onComplete],
-      revertOnUpdate: true,
-    },
-  );
+    return () => {
+      window.clearTimeout(resourceTimeout);
+      abortController.abort();
+    };
+  }, [isPageReady]);
+
+  useEffect(() => {
+    const preloader = preloaderReference.current;
+
+    if (!isLeaving || !preloader) {
+      return;
+    }
+
+    let isDisposed = false;
+    const transitions = preloader.getAnimations();
+
+    // Also settles when reduced motion removes the transition or it is cancelled.
+    void Promise.allSettled(transitions.map((transition) => transition.finished)).then(() => {
+      if (!isDisposed) {
+        onComplete();
+      }
+    });
+
+    return () => {
+      isDisposed = true;
+    };
+  }, [isLeaving, onComplete]);
 
   return (
-    <div ref={preloaderReference} className={styles.preloader}>
-      <div ref={meterReference} className={styles.meter}>
-        <div className={styles.counter}>
-          <span ref={counterReference}>1</span>
+    <div ref={preloaderReference} className={styles.preloader} data-leaving={isLeaving || undefined}>
+      <div
+        className={styles.meter}
+        role="progressbar"
+        aria-label="Loading page"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percentage}
+      >
+        <div className={styles.counter} aria-hidden="true">
+          <span>{percentage}</span>
           <span>%</span>
         </div>
       </div>

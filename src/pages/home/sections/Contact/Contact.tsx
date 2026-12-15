@@ -1,11 +1,11 @@
 import { useContext, useRef } from "react";
+import { Link } from "react-router";
+import { routePaths } from "../../../../app/router/routePaths";
 import { DeferredResourcesContext } from "../../../../features/resourceLoading/DeferredResourcesContext";
 import { PosterScene } from "../../../../features/posterScene/PosterScene";
 import type { PosterScenePlayback } from "../../../../features/posterScene/posterScenePlayback";
 import { useContactAnimation } from "./hooks/useContactAnimation";
 import styles from "./Contact.module.scss";
-
-const applicationUrl = "https://app.premotio.com";
 
 export function Contact() {
   const sectionReference = useRef<HTMLElement>(null);
@@ -18,39 +18,39 @@ export function Contact() {
       <PosterScene direction="inward" isPageReady={isPageReady && isSceneEnabled} playbackReference={playbackReference} />
       <div className={styles.content}>
         <div className={styles.words}>
-          <h2 className={styles.title}>
-            <span>
-              Put your work in. See where{" "}
+          <h2 className={styles.title} aria-label="Your next website starts with a (hello).">
+            <span aria-hidden="true">
+              Your next website starts with{" "}
               <span className={styles.bracket}>
-                it (
+                a (
                 <span className={styles.marquee}>
-                  <span className={styles.marqueeSizer}>moves</span>
+                  <span className={styles.marqueeSizer}>hello</span>
                   <span className={styles.marqueeTrack} data-contact-marquee>
-                    <span className={styles.marqueeWord}>moves</span>
-                    <span className={styles.marqueeWord}>moves</span>
+                    <span className={styles.marqueeWord}>hello</span>
+                    <span className={styles.marqueeWord}>hello</span>
                   </span>
                 </span>
-                )
+                ).
               </span>
             </span>
           </h2>
-          <p className={styles.description}>No signup. No setup. Nothing to configure first.</p>
+          <p className={styles.description}>From the first idea to launch, I design and build websites that work for you.</p>
         </div>
         <div className={styles.actions}>
-          <a className={`${styles.actionLink} ${styles.primaryLink}`} href={applicationUrl} target="_blank" rel="noopener noreferrer">
+          <Link viewTransition className={`${styles.actionLink} ${styles.primaryLink}`} to={routePaths.contact}>
             <span className={styles.actionContent}>
               <span className={styles.leadingArrow}>→</span>
-              <span className={styles.actionLabel}>Start creating</span>
+              <span className={styles.actionLabel}>Start a project</span>
               <span className={styles.trailingArrow}>→</span>
             </span>
-          </a>
-          <a className={`${styles.actionLink} ${styles.secondaryLink}`} href={applicationUrl} target="_blank" rel="noopener noreferrer">
+          </Link>
+          <Link viewTransition className={`${styles.actionLink} ${styles.secondaryLink}`} to={routePaths.projects}>
             <span className={styles.actionContent}>
               <span className={styles.leadingArrow}>→</span>
-              <span className={styles.actionLabel}>Explore presets</span>
+              <span className={styles.actionLabel}>View my work</span>
               <span className={styles.trailingArrow}>→</span>
             </span>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

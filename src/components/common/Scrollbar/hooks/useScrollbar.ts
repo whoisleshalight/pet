@@ -27,6 +27,7 @@ export function useScrollbar(
       const scrollbar = scrollbarReference.current;
       const content = contentReference.current;
       if (!scrollbar || !content) return;
+      const scrollRegion = scrollbar.parentElement;
 
       let measureFrame = 0;
       let activeLine: Element | null = null;
@@ -55,7 +56,11 @@ export function useScrollbar(
         metricsReference.current = { maxScroll, viewportHeight };
 
         // Read the CSS dimensions so breakpoints and mark spacing stay in SCSS.
-        const availableHeight = parseFloat(getComputedStyle(scrollbar).maxHeight);
+        const maximumHeight = parseFloat(getComputedStyle(scrollbar).maxHeight);
+        const regionStyles = scrollRegion ? getComputedStyle(scrollRegion) : null;
+        const regionPadding = regionStyles ? parseFloat(regionStyles.paddingTop) + parseFloat(regionStyles.paddingBottom) : 0;
+        const regionHeight = Math.max(0, (scrollRegion?.clientHeight ?? viewportHeight) - regionPadding);
+        const availableHeight = Math.min(maximumHeight, regionHeight);
         const firstLine = scrollbar.firstElementChild;
         const lineHeight = firstLine ? parseFloat(getComputedStyle(firstLine).height) : 10;
         const capacity = Math.max(scrollbarSettings.minimumLines, Math.floor(availableHeight / lineHeight));
@@ -64,7 +69,7 @@ export function useScrollbar(
           scrollbarSettings.minimumLines,
           capacity,
         );
-        const isScrollable = maxScroll > 1;
+        const isScrollable = maxScroll > 1 && availableHeight >= scrollbarSettings.minimumLines * lineHeight;
 
         setLayout((previous) =>
           previous.lineCount === lineCount && previous.isScrollable === isScrollable ? previous : { lineCount, isScrollable },
@@ -80,6 +85,9 @@ export function useScrollbar(
       resizeObserver.observe(content);
       resizeObserver.observe(document.body);
       resizeObserver.observe(document.documentElement);
+      if (scrollRegion) {
+        resizeObserver.observe(scrollRegion);
+      }
       window.addEventListener("resize", scheduleMeasure);
       ScrollTrigger.addEventListener("refresh", scheduleMeasure);
       gsap.ticker.add(updateProgress);

@@ -1,7 +1,6 @@
 import type { RefObject } from "react";
 import { SplitText } from "gsap/SplitText";
 import { addCharacterReveal, getSpringProgress } from "../../../../../components/animations/TextReveal/characterReveal";
-import { observeDescriptionReveal } from "../../../../../components/animations/TextReveal/observeDescriptionReveal";
 import { observeTitleReveal } from "../../../../../components/animations/TextReveal/observeTitleReveal";
 import { gsap, ScrollTrigger, useGSAP } from "../../../../../lib/animation";
 import { createProcessChartProgress } from "./createProcessChartProgress";
@@ -60,8 +59,6 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
               );
             }
 
-            const descriptions = section.querySelectorAll<HTMLElement>('[data-process-text="body"]');
-            const revertDescriptionReveals = observeDescriptionReveal(descriptions);
             const stepGroups = gsap.utils.toArray<HTMLElement>(`.${styles.step}`, section);
             const stepsReveal = createProcessEntranceTimeline({ trigger: stepsElement });
 
@@ -270,7 +267,6 @@ export function useProcessAnimation(sectionReference: RefObject<HTMLElement | nu
                 cancelAnimationFrame(refreshFrame);
               }
               chartProgress?.revert();
-              revertDescriptionReveals();
               titleRevealCleanups.forEach((revertReveal) => revertReveal());
               splits.forEach((split) => split.revert());
             };

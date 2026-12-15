@@ -15,7 +15,13 @@
   align-items: center;
   justify-content: center;
   color: $colorInk;
+  opacity: 1;
   touch-action: none;
+  transition: opacity 0.35s ease;
+}
+
+.preloader[data-leaving="true"] {
+  opacity: 0;
 }
 
 .meter {
@@ -32,4 +38,10 @@
   font-weight: 500;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    transition: none;
+  }
 }

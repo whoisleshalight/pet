@@ -10,6 +10,12 @@
   width: 100%;
   flex: 1 1 auto;
   padding-top: var(--site-header-height);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+:global(html[data-page-ready="true"]) .siteMain {
+  opacity: 1;
 }
 
 .siteMainExpandedHeader {
@@ -22,23 +28,6 @@
   min-height: 100vh;
 }
 
-.localClock {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 20;
-  color: $colorPaper;
-  visibility: hidden;
-  mix-blend-mode: difference;
-  pointer-events: none;
-}
-
-@media (min-width: 1200px) {
-  .localClock {
-    visibility: visible;
-  }
-}
-
 @media (max-width: $mobileBreakpoint) {
   .siteMain {
     --site-header-height: 100px;
@@ -49,5 +38,11 @@
 @media (max-width: $tabletBreakpoint), (prefers-reduced-motion: reduce) {
   .siteMainExpandedHeader {
     --site-header-height: 0px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siteMain {
+    transition: none;
   }
 }

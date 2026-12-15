@@ -1,0 +1,9 @@
+.content {
+  visibility: hidden;
+  opacity: 0;
+}
+
+:global(html[data-page-ready="true"]) .content {
+  visibility: visible;
+  opacity: 1;
+}

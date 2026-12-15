@@ -1,6 +1,5 @@
 import { useContext } from "react";
 import type { RefObject } from "react";
-import { useLocation } from "react-router";
 import { InitialLoadingContext } from "../../../../features/resourceLoading/InitialLoadingContext";
 import { gsap, useGSAP } from "../../../../lib/animation";
 import brandStyles from "../HeaderBrand.module.scss";
@@ -31,7 +30,6 @@ export function useHeaderAnimation({
   descriptionReference,
   isHeaderExpanded,
 }: HeaderAnimationOptions) {
-  const { pathname } = useLocation();
   const isLoading = useContext(InitialLoadingContext);
 
   useGSAP(
@@ -41,68 +39,82 @@ export function useHeaderAnimation({
       const brandText = brandTextReference.current;
       const title = titleReference.current;
 
-      if (isLoading || !header || !navigation || !brandText || !document.querySelector("[data-page-entrance]")) {
+      if (!header || !navigation || !brandText) {
         return;
       }
 
       const mediaQueries = gsap.matchMedia();
 
       mediaQueries.add("(prefers-reduced-motion: no-preference)", () => {
-        const entrance = gsap.timeline();
+        const entrance = gsap.timeline({ paused: true });
 
-        entrance.from(
-          navigation.querySelectorAll("a"),
-          {
-            opacity: 0,
-            y: 16,
-            duration: 0.8,
-            stagger: 0.08,
-            ease: "power3.out",
-          },
+        entrance.fromTo(
+          navigation.querySelectorAll("li"),
+          { opacity: 0, y: 16 },
+          { opacity: 1, y: 0, duration: 0.8, stagger: 0.08, ease: "power3.out" },
           0.2,
         );
 
-        if (!isHeaderExpanded) {
-          entrance.from(brandText, { opacity: 0, y: 16, duration: 0.9, ease: "power3.out" }, 0);
-          return;
-        }
+        if (isHeaderExpanded && title) {
+          const words = gsap.utils.toArray<HTMLElement>(`.${introductionStyles.siteHeaderWord}`, title);
 
-        if (!title) {
-          return;
-        }
-
-        const words = gsap.utils.toArray<HTMLElement>(`.${introductionStyles.siteHeaderWord}`, title);
-
-        words.forEach((word, wordIndex) => {
-          entrance.fromTo(
-            word.querySelectorAll(`.${introductionStyles.siteHeaderLetterReveal}`),
-            { yPercent: 120, rotation: 6 },
-            {
-              yPercent: 0,
-              rotation: 0,
-              duration: 1.2,
-              ease: "power4.out",
-              stagger: {
-                amount: 0.35,
-                from: wordIndex === 0 ? "start" : "end",
+          words.forEach((word, wordIndex) => {
+            entrance.fromTo(
+              word.querySelectorAll(`.${introductionStyles.siteHeaderLetterReveal}`),
+              { yPercent: 120, rotation: 6 },
+              {
+                yPercent: 0,
+                rotation: 0,
+                duration: 1.2,
+                ease: "power4.out",
+                stagger: {
+                  amount: 0.35,
+                  from: wordIndex === 0 ? "start" : "end",
+                },
               },
-            },
-            0.12 + wordIndex * 0.16,
-          );
-        });
+              wordIndex * 0.16,
+            );
+          });
 
-        entrance.from(
-          header.querySelectorAll(`.${introductionStyles.siteHeaderDescriptionContent}`),
-          { opacity: 0, y: 16, duration: 0.9, ease: "power3.out" },
-          0.4,
-        );
+          entrance.fromTo(
+            header.querySelectorAll(`.${introductionStyles.siteHeaderDescriptionContent}`),
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" },
+            0.3,
+          );
+        } else {
+          const brandAnimation = brandText.closest(`.${brandStyles.brandAnimation}`);
+
+          if (brandAnimation) {
+            entrance.fromTo(brandAnimation, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0);
+          }
+        }
+
+        const readyObserver = new MutationObserver(startEntrance);
+
+        function startEntrance() {
+          if (document.documentElement.dataset.pageReady !== "true") {
+            return;
+          }
+
+          readyObserver.disconnect();
+          entrance.play();
+        }
+
+        readyObserver.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["data-page-ready"],
+        });
+        startEntrance();
+
+        return () => readyObserver.disconnect();
       });
 
       return () => mediaQueries.revert();
     },
     {
       scope: headerReference,
-      dependencies: [isLoading, isHeaderExpanded, pathname],
+      dependencies: [isHeaderExpanded],
       revertOnUpdate: true,
     },
   );

@@ -1,0 +1,103 @@
+@use "../../../styles/variables" as *;
+
+.viewportControls {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+  visibility: hidden;
+  opacity: 0;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+:global(html[data-page-ready="true"]) .viewportControls,
+:global(html[data-page-ready="true"]) .cookieLayer {
+  visibility: visible;
+  opacity: 1;
+}
+
+.scrollRegion {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 0;
+  padding-top: var(--scrollbar-top-padding, 0px);
+}
+
+.bottomBar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 26px;
+}
+
+.cookieSlot {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.cookieLayer {
+  position: fixed;
+  z-index: 31;
+  width: max-content;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.localClock {
+  display: none;
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: $colorPaper;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition:
+    opacity 0.6s ease 0.5s,
+    transform 0.6s ease 0.5s;
+}
+
+:global(html[data-page-ready="true"]) .localClock {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 1200px) {
+  .localClock {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) and (max-aspect-ratio: 1 / 1) {
+  .viewportControls {
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .localClock {
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .viewportControls {
+    mix-blend-mode: normal;
+  }
+
+  .localClock {
+    color: CanvasText;
+  }
+}

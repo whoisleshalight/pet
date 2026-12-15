@@ -1,5 +1,4 @@
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { Link } from "react-router";
 import { InitialLoadingContext } from "../resourceLoading/InitialLoadingContext";
 import { routePaths } from "../../app/router/routePaths";
@@ -9,7 +8,7 @@ import { useCookieConsentAnimation } from "./useCookieConsentAnimation";
 import type { CookieConsentView } from "./useCookieConsentAnimation";
 import styles from "./CookieConsent.module.scss";
 
-const cookieBannerDelayMs = 4000;
+const cookieBannerDelayMs = 300;
 
 export function CookieConsent() {
   const isLoading = useContext(InitialLoadingContext);
@@ -91,7 +90,7 @@ export function CookieConsent() {
     return () => window.removeEventListener("keydown", handleEscape);
   }, [view, closePreferences]);
 
-  return createPortal(
+  return (
     <div className={styles.overlay}>
       <div ref={rootReference} className={styles.consent} inert={!isReady || view === "closed"}>
         <div className={styles.bar} data-consent-bar inert={view !== "bar"}>
@@ -192,7 +191,6 @@ export function CookieConsent() {
           </div>
         </div>
       </div>
-    </div>,
-    document.body,
+    </div>
   );
 }
