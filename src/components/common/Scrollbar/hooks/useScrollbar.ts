@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, RefObject } from "react";
-import { gsap, useGSAP, ScrollSmoother, ScrollTrigger } from "../../../../lib/animation";
+import { gsap, useGSAP, ScrollTrigger } from "../../../../lib/animation";
 import { scrollToPosition } from "../../../../lib/scroll";
 import { scrollbarSettings } from "../scrollbarSettings";
 
@@ -36,8 +36,7 @@ export function useScrollbar(
         const { maxScroll } = metricsReference.current;
         if (maxScroll <= 1) return;
 
-        // Follow the rendered content while ScrollSmoother catches up to the wheel.
-        const position = ScrollSmoother.get()?.scrollTop() ?? window.scrollY;
+        const position = window.scrollY;
         const progress = clamp(position / maxScroll, 0, 1);
         const lines = scrollbar.children;
         const nextLine = lines[Math.round(progress * (lines.length - 1))];
@@ -163,7 +162,7 @@ export function useScrollbar(
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const { maxScroll, viewportHeight } = metricsReference.current;
-    const position = ScrollSmoother.get()?.scrollTop() ?? window.scrollY;
+    const position = window.scrollY;
     const step = scrollbarSettings.keyboardStep;
     const destinations: Record<string, number> = {
       ArrowDown: position + step,

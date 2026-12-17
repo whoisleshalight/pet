@@ -17,7 +17,6 @@ export function useDocumentMetadataPin(
       const mediaQueries = gsap.matchMedia();
 
       mediaQueries.add("(min-width: 1200px) and (prefers-reduced-motion: no-preference)", () => {
-        // ScrollTrigger keeps the date pinned inside the transformed ScrollSmoother content.
         ScrollTrigger.create({
           trigger: metadata,
           start: "bottom bottom-=40",

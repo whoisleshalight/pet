@@ -1,8 +1,10 @@
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollSmoother } from "gsap/ScrollSmoother";
 
-gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollSmoother);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-export { gsap, useGSAP, ScrollTrigger, ScrollSmoother };
+// Lenis and scroll-driven animations must advance on the same elapsed time.
+gsap.ticker.lagSmoothing(0);
+
+export { gsap, useGSAP, ScrollTrigger };

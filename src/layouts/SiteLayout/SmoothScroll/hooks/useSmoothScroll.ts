@@ -1,5 +1,7 @@
 import type { RefObject } from "react";
-import { gsap, useGSAP, ScrollSmoother, ScrollTrigger } from "../../../../lib/animation";
+import Lenis from "lenis";
+import { gsap, useGSAP, ScrollTrigger } from "../../../../lib/animation";
+import { getLenis, setLenis } from "../../../../lib/scroll";
 
 export function useSmoothScroll(
   wrapperReference: RefObject<HTMLDivElement | null>,
@@ -10,33 +12,44 @@ export function useSmoothScroll(
     () => {
       const wrapper = wrapperReference.current;
       const content = contentReference.current;
-      if (!wrapper || !content) return;
+      if (!wrapper || !content) {
+        return;
+      }
 
       const mediaQueries = gsap.matchMedia();
 
       mediaQueries.add(
-        "(min-width: 1025px) and (prefers-reduced-motion: no-preference)",
+        "(min-width: 992px) and (prefers-reduced-motion: no-preference)",
         () => {
-          const scrollSmoother = ScrollSmoother.create({
-            wrapper,
-            content,
-            smooth: 1,
-            smoothTouch: 0,
-            effects: true,
-            onFocusIn: (_scrollSmoother, event: Event) => {
-              const focusedElement = event.target;
-
-              if (!(focusedElement instanceof HTMLElement)) {
-                return false;
-              }
-
-              // Fixed controls outside the content must not move the page on focus.
-              // The router also restores main-content focus without scrolling.
-              return content.contains(focusedElement) && focusedElement.tagName !== "MAIN";
-            },
+          // Keep window as the scroller so fixed elements and ScrollTrigger pins
+          // use native document coordinates without a transformed content wrapper.
+          const lenis = new Lenis({
+            autoRaf: false,
+            smoothWheel: true,
+            syncTouch: false,
+            allowNestedScroll: true,
           });
 
-          return () => scrollSmoother.kill();
+          const updateScroll = (time: number) => {
+            lenis.raf(time * 1000);
+          };
+
+          const resizeScroll = () => {
+            lenis.resize();
+          };
+
+          setLenis(lenis);
+          lenis.on("scroll", ScrollTrigger.update);
+          ScrollTrigger.addEventListener("refresh", resizeScroll);
+          gsap.ticker.add(updateScroll);
+
+          return () => {
+            gsap.ticker.remove(updateScroll);
+            ScrollTrigger.removeEventListener("refresh", resizeScroll);
+            lenis.off("scroll", ScrollTrigger.update);
+            setLenis(null);
+            lenis.destroy();
+          };
         },
         wrapper,
       );
@@ -48,7 +61,8 @@ export function useSmoothScroll(
 
   useGSAP(
     () => {
-      // Update the page height before resetting the new route's scroll position.
+      // Measure the new route and any pin spacers before resetting its scroll.
+      getLenis()?.resize();
       ScrollTrigger.refresh();
     },
     {

@@ -1,4 +1,5 @@
-import { ScrollSmoother, useGSAP } from "../../../lib/animation";
+import { useGSAP } from "../../../lib/animation";
+import { scrollToPosition } from "../../../lib/scroll";
 
 interface RouteScrollResetProps {
   navigationKey: string;
@@ -6,7 +7,7 @@ interface RouteScrollResetProps {
 
 function resetScrollPosition(): void {
   window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  ScrollSmoother.get()?.scrollTo(0, false);
+  scrollToPosition(0, false);
 }
 
 export function RouteScrollReset({ navigationKey }: RouteScrollResetProps) {

@@ -33,7 +33,6 @@ export function useServicesAnimation(sectionReference: RefObject<HTMLElement | n
           }
 
           if (conditions?.canPin) {
-            // Pinning also works inside the existing ScrollSmoother transform.
             ScrollTrigger.create({
               trigger: section,
               start: "top top",
@@ -63,9 +62,7 @@ export function useServicesAnimation(sectionReference: RefObject<HTMLElement | n
             const capabilitiesList = service.querySelector<HTMLElement>(`.${styles.capabilities}`);
 
             if (description) {
-              revealCleanups.push(
-                observeLineReveal({ element: description, context, linesClass: styles.descriptionLine }),
-              );
+              revealCleanups.push(observeLineReveal({ element: description, context, linesClass: styles.descriptionLine }));
             }
 
             if (capabilitiesList) {

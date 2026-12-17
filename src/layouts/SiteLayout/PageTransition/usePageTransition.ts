@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
 import { useLocation, useViewTransitionState } from "react-router";
-import { ScrollSmoother, useGSAP } from "../../../lib/animation";
+import { useGSAP } from "../../../lib/animation";
+import { getLenis } from "../../../lib/scroll";
 
 const scrollKeys = new Set(["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "]);
 
@@ -18,11 +19,11 @@ export function usePageTransition(mainContentReference: RefObject<HTMLElement | 
         return;
       }
 
-      const scrollSmoother = ScrollSmoother.get();
+      const lenis = getLenis();
 
-      // Stop pending momentum without paused(), whose scroll observer would
-      // also reject the router's programmatic scroll restoration.
-      scrollSmoother?.scrollTo(scrollSmoother.scrollTop(), false);
+      // Cancel momentum and block new wheel input while route snapshots animate.
+      // Programmatic route resets use force: true to work while Lenis is stopped.
+      lenis?.stop();
 
       const preventScroll = (event: Event) => {
         if (event.cancelable) {
@@ -44,6 +45,7 @@ export function usePageTransition(mainContentReference: RefObject<HTMLElement | 
       window.addEventListener("keydown", preventScrollKey);
 
       return () => {
+        lenis?.start();
         window.removeEventListener("wheel", preventScroll);
         window.removeEventListener("touchmove", preventScroll);
         window.removeEventListener("keydown", preventScrollKey);

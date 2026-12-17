@@ -25,7 +25,6 @@ export function usePartnersAnimation(sectionReference: RefObject<HTMLElement | n
       mediaQueries.add(
         "(min-width: 1200px) and (prefers-reduced-motion: no-preference)",
         () => {
-          // ScrollTrigger pins also work inside the existing ScrollSmoother transform.
           // The Grid supplies the scroll space, so neither pin adds its own spacing.
           ScrollTrigger.create({
             trigger: introduction,

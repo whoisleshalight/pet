@@ -69,7 +69,7 @@ export function useCursorFollower(
               return;
             }
 
-            // Hit testing can flush layout while ScrollSmoother is writing transforms.
+            // Hit testing during scroll animations can force a layout calculation.
             // Pointer events already supply their target; only scroll/DOM changes need this.
             if (frameTime - lastHitTestTime < hoverHitTestInterval) {
               hoverFrame = requestAnimationFrame(updateHoveredElement);
@@ -159,8 +159,7 @@ export function useCursorFollower(
             }
           };
 
-          // ScrollSmoother updates ScrollTrigger as the rendered content moves.
-          // This also covers the easing after native scroll events have stopped.
+          // Lenis updates ScrollTrigger throughout the smooth scroll animation.
           ScrollTrigger.create({
             start: 0,
             end: "max",
