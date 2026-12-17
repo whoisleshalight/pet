@@ -13,9 +13,9 @@ interface PosterSceneProps {
 
 export function PosterScene({ isPageReady, playbackReference, direction = "outward" }: PosterSceneProps) {
   const prismIdentifier = useId();
-  const canvasReference = useRef<HTMLCanvasElement>(null);
+  const hostReference = useRef<HTMLDivElement>(null);
 
-  usePosterSceneAnimation(canvasReference, isPageReady, playbackReference, direction);
+  usePosterSceneAnimation(hostReference, isPageReady, playbackReference, direction);
 
   return (
     <div
@@ -24,7 +24,7 @@ export function PosterScene({ isPageReady, playbackReference, direction = "outwa
       data-hero-scene={direction === "outward" || undefined}
       data-contact-scene={direction === "inward" || undefined}
     >
-      <canvas ref={canvasReference} className={styles.canvas} />
+      <div ref={hostReference} className={styles.canvasHost} />
       <svg className={styles.filterDefinitions} xmlns="http://www.w3.org/2000/svg">
         <defs>
           <filter id={prismIdentifier} x="-30%" y="-15%" width="160%" height="130%" colorInterpolationFilters="sRGB">

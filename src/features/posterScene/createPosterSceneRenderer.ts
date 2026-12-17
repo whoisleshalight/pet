@@ -1,10 +1,10 @@
-import type { PosterSortState, SceneFrame, ScenePointer, Vector2 } from "./reference/auDzjcX3.js";
+import type { PosterSortState, PosterWorld, SceneFrame, ScenePointer, Vector2 } from "./reference/auDzjcX3.js";
 import type { PosterSceneDirection } from "./posterScenePlayback";
 import { waitForScenePreparation } from "./waitForScenePreparation";
 
 export interface PosterSceneRenderer {
   resize: (width: number, height: number, pixelRatio: number) => void;
-  render: (elapsed: number) => void;
+  render: (elapsed: number, direction: PosterSceneDirection) => void;
   setPointer: (x: number, y: number, isActive: boolean) => void;
   dispose: () => void;
 }
@@ -13,12 +13,7 @@ export async function createPosterSceneRenderer(
   canvas: HTMLCanvasElement,
   sources: string[],
   signal: AbortSignal,
-  direction: PosterSceneDirection = "outward",
 ): Promise<PosterSceneRenderer> {
-  if (direction === "inward") {
-    await waitForScenePreparation(signal);
-  }
-
   const {
     cameraClipping,
     cameraDistance,
@@ -116,18 +111,19 @@ export async function createPosterSceneRenderer(
   camera.position.set(0, 0, cameraDistance);
 
   let frame: SceneFrame = { width: Math.max(1, canvas.clientWidth), height: Math.max(1, canvas.clientHeight) };
-  const world = createPosterWorld({
-    frame,
-    aspects: pictures.map((picture) => picture.aspect),
-    count: window.innerWidth < 700 ? 12 : 20,
-    backward: direction === "inward",
-  });
+  interface SimulationState {
+    world: PosterWorld;
+    previousElapsed: number;
+    previousOrder: PosterSortState | undefined;
+  }
+
+  // Motion state is inexpensive; textures, shaders and render targets are shared.
+  const simulations = new Map<PosterSceneDirection, SimulationState>();
   const pointer: ScenePointer = { x: 0, y: 0, vx: 0, vy: 0, active: false };
   let previousPointer: Vector2 | null = null;
-  let previousElapsed = 0;
+  let activeDirection: PosterSceneDirection | null = null;
   let pixelRatio = 0;
   let target: InstanceType<typeof WebGLRenderTarget> | null = null;
-  let previousOrder: PosterSortState | undefined;
   let isDisposed = false;
 
   function resize(width: number, height: number, requestedPixelRatio: number) {
@@ -152,28 +148,56 @@ export async function createPosterSceneRenderer(
     camera.updateProjectionMatrix();
     target?.dispose();
     target = new WebGLRenderTarget(canvas.width, canvas.height, { depthBuffer: true });
-    world.resize(frame);
-    previousOrder = undefined;
+    simulations.forEach((simulation) => {
+      simulation.world.resize(frame);
+      simulation.previousOrder = undefined;
+    });
   }
 
-  function render(elapsed: number) {
+  function render(elapsed: number, direction: PosterSceneDirection) {
     if (!target || isDisposed) {
       return;
     }
 
-    const delta = Math.min(0.1, Math.max(0, elapsed - previousElapsed));
-    previousElapsed = elapsed;
+    let simulation = simulations.get(direction);
+
+    if (!simulation) {
+      simulation = {
+        world: createPosterWorld({
+          frame,
+          aspects: pictures.map((picture) => picture.aspect),
+          count: window.innerWidth < 700 ? 12 : 20,
+          backward: direction === "inward",
+        }),
+        previousElapsed: elapsed,
+        previousOrder: undefined,
+      };
+      simulations.set(direction, simulation);
+    }
+
+    const isSceneChanged = activeDirection !== direction;
+
+    if (isSceneChanged) {
+      activeDirection = direction;
+      previousPointer = null;
+      pointer.vx = 0;
+      pointer.vy = 0;
+      pointer.active = false;
+    }
+
+    const delta = Math.min(0.1, Math.max(0, elapsed - simulation.previousElapsed));
+    simulation.previousElapsed = elapsed;
     const velocityX = previousPointer && delta > 0 ? (pointer.x - previousPointer[0]) / delta : 0;
     const velocityY = previousPointer && delta > 0 ? (pointer.y - previousPointer[1]) / delta : 0;
     pointer.vx += (velocityX - pointer.vx) * 0.35;
     pointer.vy += (velocityY - pointer.vy) * 0.35;
     previousPointer = pointer.active ? [pointer.x, pointer.y] : null;
 
-    // Keep the original Hero simulation at its initial scene. Scrolling only moves the section.
+    // Each section retains its simulation while the shared renderer serves another section.
     const centeredX = pointer.x - frame.width / 2;
     const centeredY = pointer.y - frame.height / 2;
     const pointerWeight = 1 - getPointerLensWeight(Math.hypot(centeredX, centeredY), Math.min(frame.width, frame.height));
-    world.step(delta, {
+    simulation.world.step(delta, {
       ...pointer,
       x: frame.width / 2 + centeredX * pointerWeight,
       y: frame.height / 2 + centeredY * pointerWeight,
@@ -181,7 +205,7 @@ export async function createPosterSceneRenderer(
       vy: pointer.vy * pointerWeight,
     });
     const posterSize = 325 * getSceneScale(frame);
-    const cards = world.poses().map((pose) => createPosterCard(pose, posterSize));
+    const cards = simulation.world.poses().map((pose) => createPosterCard(pose, posterSize));
     const sortInputs = cards.map((card) => {
       const aspect = pictures[card.picture].aspect;
       const width = aspect >= 1 ? 1 : aspect;
@@ -201,10 +225,16 @@ export async function createPosterSceneRenderer(
       [frame.width / 2, frame.height / 2],
       [-frame.width / 2, frame.height / 2],
     ];
-    const sortedCards = sortPosterCards(sortInputs, [0, 0, cameraDistance], previousOrder, false, viewport);
-    previousOrder = sortedCards.last;
+    const sortedCards = sortPosterCards(sortInputs, [0, 0, cameraDistance], simulation.previousOrder, false, viewport);
+    simulation.previousOrder = sortedCards.last;
     const ring = getRingSize(frame);
     const clipping = [0, 0, target.width, target.height];
+
+    if (isSceneChanged) {
+      // Discard bending history from the other world without rebuilding GPU resources.
+      paperRenderer.update([], ring, { ...frame, zoom: 1, shift: [0, 0] }, { box: clipping, frame: clipping }, 0);
+    }
+
     paperRenderer.update(
       sortedCards.order.map((index) => cards[index]),
       ring,
@@ -242,6 +272,7 @@ export async function createPosterSceneRenderer(
     }
 
     isDisposed = true;
+    simulations.clear();
     signal.removeEventListener("abort", dispose);
     target?.dispose();
     paperRenderer.dispose();

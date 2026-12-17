@@ -2,6 +2,9 @@ import { observeViewportReveal } from "../../../../../components/animations/obse
 import { gsap } from "../../../../../lib/animation";
 import styles from "../Process.module.scss";
 
+const barsRevealDelay = 0.15;
+const barsRevealStagger = 0.06;
+
 export function createProcessChartReveal(element: HTMLElement): () => void {
   const select = gsap.utils.selector(element);
   const guides = gsap.utils.toArray<HTMLElement>(`.${styles.guide}`, element).filter((guide) => guide.getClientRects().length > 0);
@@ -15,31 +18,22 @@ export function createProcessChartReveal(element: HTMLElement): () => void {
   bars.forEach((bar, barIndex) => {
     const fill = bar.querySelector<HTMLElement>(`.${styles.barFill}`);
     const label = bar.querySelector<HTMLElement>(`.${styles.barLabel}`);
+    const text = label ? Array.from(label.querySelectorAll<HTMLElement>(`.${styles.barNumber}, .${styles.barTitle}`)) : [];
     const arrow = bar.querySelector<HTMLElement>(`.${styles.barArrow}`);
-    const start = 0.1 + barIndex * 0.13;
+    const start = barsRevealDelay + barIndex * barsRevealStagger;
 
-    reveal.fromTo(bar, { y: 24 }, { y: 0, duration: 0.85, ease: "back.out(1.3)" }, start);
+    reveal.fromTo(bar, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, start);
 
     if (fill) {
-      reveal.fromTo(fill, { scaleX: 0, scaleY: 0.65 }, { scaleX: 1, scaleY: 1, duration: 0.85, ease: "power3.out" }, start);
+      reveal.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out" }, start);
     }
 
-    if (label) {
-      reveal.fromTo(
-        label,
-        { x: -12, y: 22, opacity: 0 },
-        { x: 0, y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
-        start + 0.14,
-      );
+    if (text.length > 0) {
+      reveal.fromTo(text, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }, start + 0.2);
     }
 
     if (arrow) {
-      reveal.fromTo(
-        arrow,
-        { x: -16, y: 10, rotation: -55, scale: 0.6 },
-        { x: 0, y: 0, rotation: 0, scale: 1, duration: 0.7, ease: "back.out(1.8)" },
-        start + 0.22,
-      );
+      reveal.fromTo(arrow, { x: -6, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, start + 0.5);
     }
   });
 

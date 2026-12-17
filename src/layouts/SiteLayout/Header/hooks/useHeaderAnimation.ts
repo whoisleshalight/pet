@@ -7,7 +7,12 @@ import { gsap, useGSAP } from "../../../../lib/animation";
 import brandStyles from "../HeaderBrand.module.scss";
 import headerStyles from "../Header.module.scss";
 import introductionStyles from "../HeaderIntroduction.module.scss";
-import { headerAnimationMediaQuery, introScrollDistance, introScrollSmoothingDuration } from "../headerAnimationSettings";
+import {
+  headerAnimationMediaQuery,
+  heroBackgroundStartDelay,
+  introScrollDistance,
+  introScrollSmoothingDuration,
+} from "../headerAnimationSettings";
 
 const brandLetterEasings = ["power1.inOut", "power2.inOut", "power3.inOut", "power4.inOut"];
 
@@ -49,7 +54,18 @@ export function useHeaderAnimation({
       const mediaQueries = gsap.matchMedia();
 
       mediaQueries.add("(prefers-reduced-motion: no-preference)", () => {
-        const entrance = gsap.timeline({ paused: true });
+        const documentElement = document.documentElement;
+        const releaseBackground = () => {
+          if (isHeaderExpanded) {
+            documentElement.removeAttribute("data-header-entering");
+          }
+        };
+
+        if (isHeaderExpanded) {
+          documentElement.setAttribute("data-header-entering", "");
+        }
+
+        const entrance = gsap.timeline({ paused: true, onComplete: releaseBackground });
         const restoreLetterStyles: Array<() => void> = [];
         const navigationItems = Array.from(navigation.querySelectorAll<HTMLElement>(`.${headerStyles.navigationItemReveal}`));
         const descriptionLines = Array.from(header.querySelectorAll<HTMLElement>(`.${introductionStyles.siteHeaderDescriptionReveal}`));
@@ -89,6 +105,8 @@ export function useHeaderAnimation({
           }
         }
 
+        entrance.call(releaseBackground, [], Math.min(heroBackgroundStartDelay, entrance.duration()));
+
         const readyObserver = new MutationObserver(startEntrance);
 
         function startEntrance() {
@@ -115,6 +133,7 @@ export function useHeaderAnimation({
           readyObserver.disconnect();
           navigation.removeEventListener("focusin", revealNavigationOnFocus);
           restoreLetterStyles.forEach((restoreStyles) => restoreStyles());
+          releaseBackground();
         };
       });
 
