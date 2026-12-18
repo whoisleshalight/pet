@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { getInitialPageResources } from "./initialPageResources";
+import { getInitialPageResources } from "../../features/resourceLoading/initialPageResources";
 import styles from "./Preloader.module.scss";
 
 const maximumResourceWaitMs = 15000;
@@ -32,7 +32,7 @@ export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
     }
 
     const abortController = new AbortController();
-    const resources = getInitialPageResources(abortController.signal);
+    let resources: Promise<unknown>[] = [];
     let settledResources = 0;
 
     const finishLoading = () => {
@@ -68,16 +68,22 @@ export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
       setPercentage(nextPercentage);
     };
 
-    if (resources.length === 0) {
-      finishLoading();
-    } else {
-      resources.forEach((resource) => {
-        // Failed assets settle as well, so their fallbacks can be displayed.
-        void resource.then(handleSettledResource, handleSettledResource);
-      });
-    }
+    const frameIdentifier = window.requestAnimationFrame(() => {
+      // Viewport image refs must attach their sources before collecting critical resources.
+      resources = getInitialPageResources(abortController.signal);
+
+      if (resources.length === 0) {
+        finishLoading();
+      } else {
+        resources.forEach((resource) => {
+          // Failed assets settle as well, so their fallbacks can be displayed.
+          void resource.then(handleSettledResource, handleSettledResource);
+        });
+      }
+    });
 
     return () => {
+      window.cancelAnimationFrame(frameIdentifier);
       window.clearTimeout(resourceTimeout);
       abortController.abort();
     };

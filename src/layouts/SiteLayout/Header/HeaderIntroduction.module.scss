@@ -1,75 +1,114 @@
 @use "../../../styles/variables" as *;
 
 .siteHeaderTitle {
-  grid-area: title;
-  min-width: 0;
-  min-height: 0;
-  font-size: 18px;
+	width: 100%;
+	min-width: 0;
+	min-height: 0;
+	font-size: 18px;
 }
 
 .siteHeaderName {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: $pageGutter;
-  font-size: calc(9.5vw - 4px);
-  font-weight: 700;
-  line-height: 0.9;
-  text-transform: uppercase;
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: $pageGutter;
+	font-size: calc(9.5vw - 4px);
+	font-weight: 700;
+	line-height: 0.9;
+	text-transform: uppercase;
 }
 
 .siteHeaderWordMask {
-  display: block;
+	display: block;
 }
 
 .siteHeaderLetter {
-  display: block;
-  overflow: hidden;
+	display: block;
+	overflow: hidden;
 }
 
 .siteHeaderWord {
-  display: flex;
+	display: flex;
 }
 
 .siteHeaderLetterContent,
 .siteHeaderLetterReveal {
-  display: block;
+	display: block;
+	will-change: transform, opacity;
 }
 
 .siteHeaderLetterReveal {
-  transform-origin: 50% 0%;
+	transform-origin: 50% 0%;
 }
 
 .siteHeaderDescription {
-  grid-area: description;
-  min-height: 0;
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.4375;
-  text-transform: uppercase;
+	width: calc((100% - #{$pageGutter}) / 2);
+	min-height: 0;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 1.4375;
+	text-transform: uppercase;
 }
 
 .siteHeaderDescriptionContent {
-  margin: 0;
+	margin: 0;
 }
 
 .siteHeaderDescriptionLine {
-  display: block;
-  overflow: clip;
+	display: block;
+	overflow: clip;
 }
 
 .siteHeaderDescriptionReveal {
-  display: block;
+	display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.siteHeaderLetterReveal {
+		opacity: 0;
+		transform: translateY(50%) scaleY(1.2);
+		transition:
+			opacity 0.5s ease,
+			transform .6s ease;
+		transition-delay: calc(var(--word-index, 0) * 0.1s + var(--reveal-index, 0) * 0.025s);
+	}
+
+	.siteHeaderDescriptionReveal {
+		opacity: 0;
+		transform: translateY(100%);
+		transition:
+			opacity 0.35s ease,
+			transform 0.75s ease;
+		transition-delay: calc(0.22s + var(--reveal-index, 0) * 0.09s);
+	}
+
+	:global(html[data-page-ready="true"]) .siteHeaderLetterReveal {
+		opacity: 1;
+		transform: translateY(0) scaleY(1);
+	}
+
+	:global(html[data-page-ready="true"]) .siteHeaderDescriptionReveal {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	[data-header-entrance-complete] .siteHeaderLetterReveal,
+	[data-header-entrance-complete] .siteHeaderDescriptionReveal {
+		opacity: 1;
+		transform: translateY(0) scaleY(1);
+		transition: none;
+	}
 }
 
 @media (max-width: $tabletBreakpoint) {
-  .siteHeaderDescription {
-    order: 1;
-  }
+	.siteHeaderDescription {
+		order: 1;
+		width: 100%;
+	}
 }
 
 @media (max-width: $mobileBreakpoint) {
-  .siteHeaderDescription {
-    font-size: 14px;
-  }
+	.siteHeaderDescription {
+		font-size: 14px;
+	}
 }

@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { routePaths } from "../../../../app/router/routePaths";
 import { Container } from "../../../../components/ui/Container/index";
+import { Image } from "../../../../components/ui/Image/index";
 import { PillLink } from "../../../../components/ui/PillLink/index";
 import type { NewsItem } from "../../../../features/news/newsItems";
 import newsImageStyles from "../../../../features/news/NewsImage.module.scss";
@@ -31,14 +32,14 @@ export function RelatedArticles({ articles }: RelatedArticlesProps) {
                 <article key={article.slug} className={styles.card}>
                   <Link viewTransition className={styles.cardLink} to={`${routePaths.news}/${article.slug}`}>
                     <div className={styles.imageFrame} data-cursor-label="Read">
-                      <img
+                      <Image
+                        fill
                         className={`${styles.image} ${newsImageStyles.image}`}
                         data-news-image={article.slug}
                         src={article.image}
                         width={article.imageWidth}
                         height={article.imageHeight}
                         alt={article.imageAlt}
-                        loading="lazy"
                         decoding="async"
                       />
                       <span className={styles.cardArrow}>↗</span>

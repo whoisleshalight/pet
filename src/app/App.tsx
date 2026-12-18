@@ -2,7 +2,6 @@ import { useCallback, useLayoutEffect, useState, useSyncExternalStore } from "re
 import { RouterProvider } from "react-router/dom";
 import { applicationRouter } from "./router/applicationRouter";
 import { Preloader } from "./preloader/Preloader";
-import { DeferredResourcesContext } from "../features/resourceLoading/DeferredResourcesContext";
 import { InitialLoadingContext } from "../features/resourceLoading/InitialLoadingContext";
 import styles from "./App.module.scss";
 
@@ -32,12 +31,10 @@ export function App() {
 
   return (
     <InitialLoadingContext.Provider value={isLoading}>
-      <DeferredResourcesContext.Provider value={!isLoading}>
-        <div className={styles.content} inert={isLoading}>
-          <RouterProvider router={applicationRouter} />
-        </div>
-        {isLoading && <Preloader isPageReady={isPageReady} onComplete={handleLoadingComplete} />}
-      </DeferredResourcesContext.Provider>
+      <div className={styles.content} inert={isLoading}>
+        <RouterProvider router={applicationRouter} />
+      </div>
+      {isLoading && <Preloader isPageReady={isPageReady} onComplete={handleLoadingComplete} />}
     </InitialLoadingContext.Provider>
   );
 }

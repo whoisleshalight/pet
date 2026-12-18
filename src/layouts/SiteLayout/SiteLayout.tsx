@@ -1,5 +1,5 @@
 import styles from "./SiteLayout.module.scss";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useContext, useEffect, useRef, useSyncExternalStore } from "react";
 import { Outlet, useLocation } from "react-router";
 import { portfolio } from "../../config/portfolio";
 import { fullscreenPageMediaQuery } from "../../constants/mediaQueries";
@@ -8,6 +8,9 @@ import { Header } from "./Header/index";
 import { Footer } from "./Footer/Footer.tsx";
 import { getRouteMetadata } from "../../app/router/routeMetadata";
 import { routePaths } from "../../app/router/routePaths";
+import { DeferredResourcesContext } from "../../features/resourceLoading/DeferredResourcesContext";
+import { InitialLoadingContext } from "../../features/resourceLoading/InitialLoadingContext";
+import { useDeferredResources } from "../../features/resourceLoading/useDeferredResources";
 import { SmoothScroll } from "./SmoothScroll/index";
 import { RouteScrollReset } from "./SmoothScroll/RouteScrollReset";
 import { usePageTransition } from "./PageTransition/usePageTransition";
@@ -26,6 +29,8 @@ function getFullscreenViewportSnapshot() {
 
 export function SiteLayout() {
   const location = useLocation();
+  const isLoading = useContext(InitialLoadingContext);
+  const canLoadDeferredResources = useDeferredResources(location.key, isLoading);
   const headerReference = useRef<HTMLElement>(null);
   const scrollContentReference = useRef<HTMLDivElement>(null);
   const mainContentReference = useRef<HTMLElement>(null);
@@ -49,7 +54,7 @@ export function SiteLayout() {
   }, [pageTitle]);
 
   return (
-    <>
+    <DeferredResourcesContext.Provider value={canLoadDeferredResources}>
       <Header headerReference={headerReference} variant={headerVariant} />
       <SmoothScroll contentReference={scrollContentReference} navigationKey={location.key}>
         <div className={styles.scrollContent} ref={scrollContentReference}>
@@ -68,6 +73,6 @@ export function SiteLayout() {
       <ViewportControls contentReference={scrollContentReference} navigationKey={location.key} isScrollbarVisible={!isFullscreen} />
       <RouteScrollReset navigationKey={location.key} />
       <CursorFollower />
-    </>
+    </DeferredResourcesContext.Provider>
   );
 }

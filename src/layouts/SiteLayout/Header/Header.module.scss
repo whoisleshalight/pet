@@ -69,20 +69,36 @@
 }
 
 .siteHeaderExpanded .siteHeaderContainer {
-  // The title, compact brand, and moving navigation share the first row.
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-areas:
-    "title title title title title title title title title title title title"
-    "description description description description description description . . . . . .";
+  position: relative;
+  flex-wrap: wrap;
   row-gap: $pageGutter;
 }
 
 .siteHeaderExpanded .siteHeaderNavigation {
-  grid-area: title;
-  justify-self: end;
-  align-self: end;
-  transform: translateY(calc(100% + #{$pageGutter}));
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navigationItemReveal {
+    opacity: 0;
+    transform: translateY(110%) scaleY(1.2);
+    transition:
+      opacity 0.35s ease,
+      transform 0.85s ease;
+    transition-delay: calc(0.32s + var(--navigation-index, 0) * 0.08s);
+  }
+
+  :global(html[data-page-ready="true"]) .navigationItemReveal {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+
+  .siteHeader[data-header-entrance-complete] .navigationItemReveal {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+    transition: none;
+  }
 }
 
 @media (max-width: $tabletBreakpoint) {
@@ -91,14 +107,14 @@
   }
 
   .siteHeaderExpanded .siteHeaderContainer {
-    display: flex;
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
   }
 
   .siteHeaderExpanded .siteHeaderNavigation {
     align-self: flex-end;
-    transform: none;
+    margin-left: 0;
   }
 }
 

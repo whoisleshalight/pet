@@ -7,6 +7,7 @@
   max-height: inherit;
   isolation: isolate;
   background: $colorImagePlaceholder;
+  transition: background-color 0.5s ease;
 }
 
 .fill {
@@ -18,13 +19,18 @@
   width: 100%;
   // Native width and height attributes reserve the ratio before the source loads.
   height: auto;
+  opacity: 0;
+  transition: opacity 0.5s ease;
 }
 
 .frame[data-image-state="loaded"]:has(> .image) {
   background: $colorTransparent;
 }
 
-.image[data-image-state="loading"],
+.image[data-image-state="loaded"] {
+  opacity: 1;
+}
+
 .image[data-image-state="error"] {
   visibility: hidden;
 }
@@ -36,12 +42,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  opacity: 1;
   pointer-events: none;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s linear 0.5s;
 }
 
 .frame[data-image-state="loaded"]:has(> .image) > .loader,
 .frame[data-image-state="error"] > .loader {
-  display: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.frame[data-image-state="loaded"] > .loader > .spinner,
+.frame[data-image-state="error"] > .loader > .spinner {
+  animation-play-state: paused;
 }
 
 .spinner {
@@ -66,29 +82,19 @@
   pointer-events: none;
 }
 
-@keyframes revealImage {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :global([data-page-entrance]) .image[data-image-state="loaded"] {
-    animation: revealImage 300ms ease-out;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
+  .frame,
+  .image,
+  .loader {
+    transition: none;
+  }
+
   .spinner {
     animation: none;
   }

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import type { RefObject } from "react";
+import type { CSSProperties, RefObject } from "react";
 import { Link, matchPath, useLocation } from "react-router";
 import { routePaths } from "../../../app/router/routePaths";
 import { Container } from "../../../components/ui/Container/index";
@@ -47,20 +47,26 @@ export function Header({ headerReference, variant = "compact" }: HeaderProps) {
         {isHeaderExpanded && <HeaderIntroduction titleReference={titleReference} descriptionReference={descriptionReference} />}
         <nav ref={navigationReference} className={styles.siteHeaderNavigation}>
           <ul className={styles.siteHeaderLinks}>
-            {navigationItems.map((navigationItem) => (
-              <li key={navigationItem.path} className={styles.navigationItem}>
-                <span className={styles.navigationItemReveal}>
-                  <Link
-                    viewTransition={navigationItem.path !== pathname}
-                    to={navigationItem.path}
-                    className={styles.navigationLink}
-                    data-active={Boolean(matchPath({ path: navigationItem.path, end: false }, pathname))}
-                  >
-                    {navigationItem.label}
-                  </Link>
-                </span>
-              </li>
-            ))}
+            {navigationItems.map((navigationItem, navigationIndex) => {
+              const revealStyle: CSSProperties & { "--navigation-index": number } = {
+                "--navigation-index": navigationIndex,
+              };
+
+              return (
+                <li key={navigationItem.path} className={styles.navigationItem} style={revealStyle}>
+                  <span className={styles.navigationItemReveal}>
+                    <Link
+                      viewTransition={navigationItem.path !== pathname}
+                      to={navigationItem.path}
+                      className={styles.navigationLink}
+                      data-active={Boolean(matchPath({ path: navigationItem.path, end: false }, pathname))}
+                    >
+                      {navigationItem.label}
+                    </Link>
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       </Container>

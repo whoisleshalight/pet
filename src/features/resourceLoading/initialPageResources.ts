@@ -1,3 +1,5 @@
+import { isInViewport } from "./isInViewport";
+
 function waitForImage(image: HTMLImageElement, signal: AbortSignal): Promise<void> {
   if (signal.aborted) {
     return Promise.resolve();
@@ -27,12 +29,6 @@ function waitForImage(image: HTMLImageElement, signal: AbortSignal): Promise<voi
       finish();
     }
   });
-}
-
-function isInViewport(element: Element): boolean {
-  const bounds = element.getBoundingClientRect();
-
-  return bounds.top < window.innerHeight && bounds.bottom > 0;
 }
 
 export function getInitialPageResources(signal: AbortSignal): Promise<unknown>[] {

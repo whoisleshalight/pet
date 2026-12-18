@@ -1,5 +1,5 @@
 import { useContext, useRef } from "react";
-import { DeferredResourcesContext } from "../../../../features/resourceLoading/DeferredResourcesContext";
+import { InitialLoadingContext } from "../../../../features/resourceLoading/InitialLoadingContext";
 import { Section } from "../../../../components/ui/Section/index";
 import { PosterScene } from "../../../../features/posterScene/PosterScene";
 import type { PosterScenePlayback } from "../../../../features/posterScene/posterScenePlayback";
@@ -10,7 +10,7 @@ import styles from "./Hero.module.scss";
 export function Hero() {
   const heroReference = useRef<HTMLElement>(null);
   const scenePlaybackReference = useRef<PosterScenePlayback>(null);
-  const isPageReady = useContext(DeferredResourcesContext);
+  const isPageReady = !useContext(InitialLoadingContext);
 
   useHeroAnimation(heroReference, isPageReady);
 

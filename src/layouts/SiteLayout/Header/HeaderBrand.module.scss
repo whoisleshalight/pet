@@ -29,8 +29,9 @@
 }
 
 .siteHeaderBrandExpanded {
-  grid-area: title;
-  justify-self: start;
+  position: absolute;
+  top: $pageMargin;
+  left: var(--container-padding-inline);
   z-index: 1;
 }
 
@@ -56,6 +57,28 @@
 
 .siteHeaderBrand:focus-visible .focusLabel {
   display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brandAnimation {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.9s ease;
+  }
+
+  :global(html[data-page-ready="true"]) .brandAnimation {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .siteHeaderBrandExpanded .brandAnimation,
+  [data-header-entrance-complete] .brandAnimation {
+    opacity: 1;
+    transform: translateY(0);
+    transition: none;
+  }
 }
 
 @media (max-width: $tabletBreakpoint) {

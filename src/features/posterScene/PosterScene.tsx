@@ -1,5 +1,6 @@
 import { useId, useRef } from "react";
 import type { RefObject } from "react";
+import { useDeferredResource } from "../resourceLoading/useDeferredResource";
 import type { PosterSceneDirection, PosterScenePlayback } from "./posterScenePlayback";
 import { posterFallbackItems } from "./posterItems";
 import { usePosterSceneAnimation } from "./usePosterSceneAnimation";
@@ -14,11 +15,13 @@ interface PosterSceneProps {
 export function PosterScene({ isPageReady, playbackReference, direction = "outward" }: PosterSceneProps) {
   const prismIdentifier = useId();
   const hostReference = useRef<HTMLDivElement>(null);
+  const { canLoad: canLoadPosters, resourceReference } = useDeferredResource(direction === "outward");
 
   usePosterSceneAnimation(hostReference, isPageReady, playbackReference, direction);
 
   return (
     <div
+      ref={resourceReference}
       className={styles.scene}
       data-poster-scene
       data-hero-scene={direction === "outward" || undefined}
@@ -44,12 +47,12 @@ export function PosterScene({ isPageReady, playbackReference, direction = "outwa
           <div key={poster.id} className={styles.poster} data-poster={poster.id} data-outer={poster.isOuter || undefined}>
             <div className={styles.reveal} data-hero-poster>
               <div className={styles.perspective} data-prism={poster.hasPrism || undefined}>
-                <img className={styles.image} src={poster.source} alt="" decoding="async" draggable={false} />
+                <img className={styles.image} src={canLoadPosters ? poster.source : undefined} alt="" decoding="async" draggable={false} />
                 {poster.hasPrism && (
                   <img
                     className={styles.prismTrail}
                     style={{ filter: `url(#${prismIdentifier})` }}
-                    src={poster.source}
+                    src={canLoadPosters ? poster.source : undefined}
                     alt=""
                     decoding="async"
                     draggable={false}
