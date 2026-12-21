@@ -8,7 +8,7 @@
 .noteLink {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--text-spacing);
 
   &:focus-visible {
     outline: 2px solid currentColor;
@@ -117,17 +117,13 @@
 
 @media (max-width: $tabletBreakpoint) {
   .note {
-    flex: 0 1 calc((100% - 40px) / 2);
+    flex: 0 1 calc((100% - var(--group-spacing)) / 2);
   }
 }
 
 @media (max-width: $mobileBreakpoint) {
   .note {
     flex: none;
-  }
-
-  .noteLink {
-    gap: 24px;
   }
 
   .noteTitle {

@@ -1,15 +1,13 @@
 @use "../../../../styles/variables" as *;
 
 .studioNotes {
-  --section-padding-block: clamp(64px, 6.945vw, 100px);
+  padding-bottom: var(--section-spacing);
 
   color: $colorInk;
   background: $colorPaper;
 }
 
 .layout {
-  --container-padding-inline: clamp(20px, 5.556vw, 120px);
-
   display: flex;
 }
 
@@ -26,8 +24,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: clamp(40px, 4.45vw, 72px);
+  gap: var(--group-spacing);
+  margin-bottom: var(--content-spacing);
 }
 
 .title {
@@ -40,7 +38,7 @@
 .notesList {
   display: flex;
   align-items: flex-start;
-  gap: 40px;
+  gap: var(--group-spacing);
 }
 
 @media (max-width: $tabletBreakpoint) {
@@ -54,10 +52,6 @@
 }
 
 @media (max-width: $mobileBreakpoint) {
-  .layout {
-    --container-padding-inline: #{$pageMargin};
-  }
-
   .title {
     font-size: clamp(48px, 12vw, 76px);
   }
@@ -65,6 +59,6 @@
   .notesList {
     flex-direction: column;
     align-items: stretch;
-    gap: 56px;
+    gap: var(--content-spacing);
   }
 }

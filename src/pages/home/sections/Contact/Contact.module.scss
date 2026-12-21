@@ -1,7 +1,7 @@
 @use "../../../../styles/variables" as *;
 
 .contact {
-  --contact-unit: max(12px, 1.111111vw);
+  --contact-unit: var(--action-unit);
 
   position: relative;
   height: 100svh;
@@ -17,12 +17,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(3.25 * var(--contact-unit));
+  gap: var(--content-spacing);
   height: 100%;
   min-height: inherit;
-  padding-left: calc(4 * var(--contact-unit));
-
-  padding-right: calc(4 * var(--contact-unit));
+  padding-left: var(--layout-gutter);
+  padding-right: var(--layout-gutter);
   pointer-events: none;
 }
 
@@ -30,7 +29,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: calc(2.5 * var(--contact-unit));
+  gap: var(--text-spacing);
   width: 100%;
 }
 
@@ -169,16 +168,6 @@
 }
 
 @media (max-width: $tabletBreakpoint) {
-  .contact {
-    --contact-unit: 16px;
-  }
-
-  .content {
-    padding-left: calc(2 * var(--contact-unit));
-
-    padding-right: calc(2 * var(--contact-unit));
-  }
-
   .title {
     font-size: calc(5 * var(--contact-unit));
   }
@@ -187,14 +176,6 @@
 @media (max-width: 640px) {
   .title {
     font-size: calc(3.5 * var(--contact-unit));
-  }
-}
-
-@media (max-width: 640px) and (max-aspect-ratio: 1) {
-  .content {
-    padding-left: var(--contact-unit);
-
-    padding-right: var(--contact-unit);
   }
 }
 

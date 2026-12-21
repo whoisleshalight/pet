@@ -1,22 +1,19 @@
-@use "../../../../styles/variables" as *;
-
 .overview {
-  padding-top: clamp(120px, 11.12vw, 200px);
+  padding-top: var(--page-padding-top);
+  padding-bottom: var(--section-spacing);
 }
 
 .container {
-  --container-padding-inline: clamp(20px, 5.556vw, 120px);
-
   display: flex;
   flex-direction: column;
-  gap: clamp(40px, 4.45vw, 72px);
+  gap: var(--content-spacing);
 }
 
 .introduction {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 24px;
+  gap: var(--text-spacing);
 }
 
 .category {
@@ -53,10 +50,4 @@
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-}
-
-@media (max-width: $mobileBreakpoint) {
-  .overview {
-    padding-top: 64px;
-  }
 }

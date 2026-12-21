@@ -54,7 +54,7 @@ export function Partners() {
             className={styles.teamImage}
             src={teamImage}
             srcSet={`${teamImageSmall} 960w, ${teamImage} 1920w`}
-            sizes="calc(100vw - 160px)"
+            sizes="(max-width: 660px) calc(100vw - 40px), (min-width: 2160px) calc(100vw - 240px), 88.888vw"
             alt="A team discussing a project together in a sunlit studio."
             decoding="async"
           />

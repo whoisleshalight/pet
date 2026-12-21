@@ -1,21 +1,16 @@
 @use "../../styles/variables" as *;
 
 .article {
-  --article-section-gap: clamp(64px, 6.945vw, 120px);
-
   display: flex;
   flex-direction: column;
-  gap: var(--article-section-gap);
-  padding-top: clamp(120px, 11.12vw, 200px);
-
-  padding-bottom: var(--article-section-gap);
+  gap: var(--section-spacing);
+  padding-top: var(--page-padding-top);
+  padding-bottom: var(--section-spacing);
   color: $colorInk;
   background: $colorPaper;
 }
 
 .container {
-  --container-padding-inline: clamp(20px, 5.556vw, 120px);
-
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -32,15 +27,5 @@
 @media (max-width: $tabletBreakpoint) {
   .column {
     width: 100%;
-  }
-}
-
-@media (max-width: $mobileBreakpoint) {
-  .article {
-    padding-top: 64px;
-  }
-
-  .container {
-    --container-padding-inline: #{$pageMargin};
   }
 }

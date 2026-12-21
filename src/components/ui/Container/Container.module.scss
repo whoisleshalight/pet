@@ -1,5 +1,5 @@
 .container {
-  --container-padding-inline: 80px;
+  --container-padding-inline: var(--layout-gutter);
 
   width: 100%;
   min-width: 0;

@@ -15,8 +15,8 @@ export function ContactDetails() {
   useContactDetailsAnimation(sectionReference, imageReference);
 
   return (
-    <Section ref={sectionReference} className={styles.contactDetails}>
-      <Container className={styles.container}>
+    <Section ref={sectionReference}>
+      <Container>
         <div className={styles.scene}>
           <Image
             frameClassName={styles.imageFrame}

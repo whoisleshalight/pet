@@ -6,7 +6,7 @@
   --select-menu-background: #{$colorSurfaceControl};
   --select-option-active-background: #{$colorSurfaceControlActive};
   --select-color: #{$colorInk};
-  --select-padding: 18px;
+  --select-padding: var(--control-padding);
   --select-menu-gap: 8px;
   --select-duration: 220ms;
 
@@ -40,7 +40,7 @@
   justify-content: space-between;
   gap: 16px;
   width: 100%;
-  min-height: 68px;
+  min-height: var(--control-height);
   padding: var(--select-padding);
   border-radius: 0;
   outline: none;
@@ -89,7 +89,7 @@
   max-height: 260px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 6px;
+  padding: 8px;
   background: var(--select-menu-background);
   box-shadow: 0 8px 24px $colorShadowSoft;
   list-style: none;

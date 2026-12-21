@@ -2,14 +2,12 @@
 
 .partners {
   isolation: isolate;
-  padding-bottom: 0;
-  padding-top: 0;
 }
 
 .sequence {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--content-spacing);
 }
 
 .introduction {
@@ -17,7 +15,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: var(--text-spacing);
 }
 
 .title {
@@ -135,7 +133,7 @@
   position: relative;
   z-index: 2;
   height: 100svh;
-  margin: 40px 0 0;
+  margin: var(--content-spacing) 0 0;
   overflow: hidden;
   background: $colorPaper;
 }
@@ -148,6 +146,10 @@
 }
 
 @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .partners {
+    --section-padding-block: 0px;
+  }
+
   .sequence {
     // Both layers stay in normal flow; the logo stage defines the scroll distance.
     display: grid;
@@ -228,10 +230,6 @@
   .title {
     font-size: clamp(32px, calc((100vw - 2 * var(--container-padding-inline)) * 0.23), 64px);
     letter-spacing: -0.04em;
-  }
-
-  .sequence {
-    gap: 0;
   }
 
   .logoList {

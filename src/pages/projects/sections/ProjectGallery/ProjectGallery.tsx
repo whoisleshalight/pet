@@ -41,7 +41,7 @@ export function ProjectGallery() {
                       className={styles.projectImage}
                       src={project.image}
                       srcSet={`${project.image} 768w, ${project.imageLarge} 1536w`}
-                      sizes="(min-width: 1200px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) 120svh, min(760px, 100vw - 160px)"
+                      sizes="(min-width: 1200px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) 120svh, (max-width: 660px) calc(100vw - 40px), min(760px, 88.888vw)"
                       alt={project.imageAlt}
                       priority={projectIndex === 0}
                       decoding="async"

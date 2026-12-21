@@ -1,21 +1,21 @@
 @use "../../../../styles/variables" as *;
 
 .body {
-  gap: var(--article-section-gap);
+  gap: var(--section-spacing);
 }
 
 .textRow {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 40px;
+  gap: var(--group-spacing);
 }
 
 .paragraphs {
   display: flex;
   flex: 0 1 52ch;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--text-spacing);
   min-width: 0;
   font-size: clamp(16px, 1.12vw, 18px);
   font-weight: 500;
@@ -62,16 +62,11 @@
 @media (max-width: $mobileBreakpoint) {
   .textRow {
     flex-direction: column-reverse;
-    gap: 24px;
   }
 
   .paragraphs,
   .sectionMarker {
     flex: none;
-  }
-
-  .paragraphs {
-    gap: 24px;
   }
 
   .sectionMarker {

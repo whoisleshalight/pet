@@ -5,8 +5,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: clamp(40px, 4.45vw, 72px);
+  gap: var(--group-spacing);
+  margin-bottom: var(--content-spacing);
 }
 
 .title {
@@ -19,7 +19,7 @@
 .cards {
   display: flex;
   align-items: flex-start;
-  gap: 40px;
+  gap: var(--group-spacing);
 }
 
 .card {
@@ -30,7 +30,7 @@
 .cardLink {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--text-spacing);
 
   &:focus-visible {
     outline: 2px solid currentColor;
@@ -140,7 +140,7 @@
   }
 
   .card {
-    flex: 0 1 calc((100% - 40px) / 2);
+    flex: 0 1 calc((100% - var(--group-spacing)) / 2);
   }
 }
 
@@ -152,15 +152,11 @@
   .cards {
     flex-direction: column;
     align-items: stretch;
-    gap: 56px;
+    gap: var(--content-spacing);
   }
 
   .card {
     flex: none;
-  }
-
-  .cardLink {
-    gap: 24px;
   }
 
   .cardTitle {

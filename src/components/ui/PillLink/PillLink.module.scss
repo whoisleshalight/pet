@@ -1,7 +1,7 @@
 @use "../../../styles/variables" as *;
 
 .pillLink {
-  --pill-link-unit: max(12px, 1.111111vw);
+  --pill-link-unit: var(--action-unit);
 
   display: inline-flex;
   flex-shrink: 0;
@@ -41,12 +41,6 @@
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
-}
-
-@media (max-width: $tabletBreakpoint) {
-  .pillLink {
-    --pill-link-unit: 16px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

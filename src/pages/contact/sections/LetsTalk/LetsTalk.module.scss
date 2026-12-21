@@ -2,13 +2,11 @@
 
 .letsTalk {
   --section-padding-block: 0px;
-  --action-unit: max(12px, 1.111111vw);
-
-  padding-top: clamp(120px, 11.12vw, 200px);
+  padding-top: var(--page-padding-top);
 }
 
 .title {
-  margin-bottom: clamp(40px, 4.45vw, 72px);
+  margin-bottom: var(--content-spacing);
   font-size: clamp(80px, 9.73vw, 168px);
   font-weight: 700;
   line-height: 0.95;
@@ -19,7 +17,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(40px, 4.45vw, 72px);
+  gap: var(--content-spacing);
   min-width: 0;
   font-size: clamp(16px, 1.12vw, 18px);
   font-weight: 500;
@@ -41,7 +39,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px 6px;
+  gap: 16px 8px;
   width: 100%;
   min-width: 0;
 }
@@ -52,8 +50,8 @@
   max-width: 100%;
   border-radius: 0;
   outline: none;
-  padding: 18px;
-  min-height: 68px;
+  padding: var(--control-padding);
+  min-height: var(--control-height);
   color: $colorInk;
   background: $colorSurfaceControl;
   font-family: inherit;
@@ -110,7 +108,7 @@
 .closing {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--text-spacing);
 }
 
 .legalNotice {
@@ -154,9 +152,13 @@
 }
 
 .submissionNotice {
-  min-height: 21px;
   font-size: 14px;
   line-height: 1.5;
+
+  // Keep the live region mounted without adding an empty row to the form.
+  &:empty {
+    position: absolute;
+  }
 
   &[data-error="true"] {
     color: $colorError;
@@ -172,23 +174,7 @@
   stroke-width: 1.8;
 }
 
-@media (max-width: 1199px) {
-  .sentence {
-    row-gap: 16px;
-  }
-}
-
-@media (max-width: $tabletBreakpoint) {
-  .letsTalk {
-    --action-unit: 16px;
-  }
-}
-
 @media (max-width: $mobileBreakpoint) {
-  .letsTalk {
-    padding-top: 64px;
-  }
-
   .title {
     font-size: clamp(48px, 12vw, 76px);
   }

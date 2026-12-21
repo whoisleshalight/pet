@@ -3,25 +3,25 @@
 footer.footer {
   color: $colorPaper;
   padding-top: 0;
-  padding-bottom: 0px;
+  padding-bottom: 0;
 }
 
 .footerInner {
-  padding-top: 100px;
-  padding-bottom: 40px;
+  padding-top: var(--section-spacing);
+  padding-bottom: var(--group-spacing);
   background: $colorCharcoal;
 }
 
 .footerContainer {
   display: flex;
   flex-direction: column;
-  gap: 80px;
+  gap: var(--content-spacing);
 }
 
 .masthead {
   display: flex;
   align-items: flex-start;
-  gap: 40px;
+  gap: var(--group-spacing);
 }
 
 .brand {
@@ -59,19 +59,19 @@ footer.footer {
 }
 
 .columns {
-  --footer-column-size: calc((100% - 80px) / 3);
+  --footer-column-size: calc((100% - 2 * var(--group-spacing)) / 3);
 
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 40px;
+  gap: var(--content-spacing) var(--group-spacing);
 }
 
 .linkGroup {
   flex: 0 0 var(--footer-column-size);
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: var(--text-spacing);
   min-width: 0;
 }
 
@@ -151,18 +151,8 @@ footer.footer {
 }
 
 @media (min-width: 661px) and (max-width: 1199px) {
-  .masthead {
-    gap: 30px;
-  }
-
   .columns {
-    --footer-column-size: calc((100% - 30px) / 2);
-
-    gap: 30px;
-  }
-
-  .linkGroup {
-    gap: 24px;
+    --footer-column-size: calc((100% - var(--group-spacing)) / 2);
   }
 
   .footerLink {
@@ -171,14 +161,9 @@ footer.footer {
 }
 
 @media (max-width: $mobileBreakpoint) {
-  .footerContainer {
-    gap: 64px;
-  }
-
   .masthead {
     flex-direction: column;
     align-items: stretch;
-    gap: 32px;
   }
 
   .brand {
@@ -187,12 +172,6 @@ footer.footer {
 
   .columns {
     --footer-column-size: 100%;
-
-    gap: 48px;
-  }
-
-  .linkGroup {
-    gap: 24px;
   }
 
   .footerLink {

@@ -11,7 +11,7 @@ export function Services() {
   useServicesAnimation(sectionReference);
 
   return (
-    <Section ref={sectionReference} id="services" className={styles.services}>
+    <Section ref={sectionReference} id="services">
       <Container className={styles.layout}>
         <div className={styles.introductionColumn}>
           <div className={styles.introduction}>

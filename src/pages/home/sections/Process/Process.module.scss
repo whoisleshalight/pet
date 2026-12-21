@@ -2,28 +2,23 @@
 
 .process {
   --process-step-columns: 4;
-  --process-step-gap: clamp(24px, 2.78vw, 48px);
+  --process-step-gap: var(--group-spacing);
   --timeline-divisions: 12;
   --timeline-row-height: clamp(48px, 4.2vw, 64px);
   --timeline-row-gap: 12px;
-  --section-padding-block: clamp(64px, 6.945vw, 120px);
-  padding-bottom: 0;
 }
 
 .processContainer {
-  --container-padding-inline: clamp(20px, 5.556vw, 120px);
-
   display: flex;
   flex-direction: column;
-  gap: clamp(40px, 4.45vw, 72px);
-  padding-bottom: 0;
+  gap: var(--content-spacing);
 }
 
 .introduction {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 40px;
+  gap: var(--group-spacing);
 }
 
 .title {
@@ -74,8 +69,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding-top: 28px;
+  gap: 24px;
+  padding-top: 24px;
   isolation: isolate;
 }
 
@@ -115,7 +110,7 @@
 .playhead {
   position: absolute;
   z-index: 2;
-  top: -28px;
+  top: -24px;
   bottom: 0;
   right: 0;
   width: 1px;
@@ -188,7 +183,7 @@
   inset: 0;
   display: flex;
   align-items: center;
-  gap: clamp(10px, 1.4vw, 24px);
+  gap: clamp(8px, 1.4vw, 24px);
   min-width: 0;
   padding-left: 20px;
   padding-right: 20px;
@@ -249,7 +244,7 @@
 .steps {
   display: flex;
   flex-wrap: wrap;
-  gap: 40px var(--process-step-gap);
+  gap: var(--content-spacing) var(--process-step-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -261,7 +256,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
   padding-top: 20px;
 }
@@ -277,7 +272,6 @@
 }
 
 .stepNumber {
-  margin-bottom: 6px;
   font-size: 12px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -306,7 +300,6 @@
   .introduction {
     flex-direction: column;
     align-items: flex-start;
-    gap: 24px;
   }
 
   .introductionCopy {
@@ -320,8 +313,8 @@
   }
 
   .barLabel {
-    padding-left: 14px;
-    padding-right: 14px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .barNumber {
@@ -338,11 +331,6 @@
     --process-step-columns: 1;
     --timeline-divisions: 4;
     --timeline-row-height: 46px;
-    --timeline-row-gap: 10px;
-  }
-
-  .processContainer {
-    --container-padding-inline: #{$pageMargin};
   }
 
   .title {
@@ -391,10 +379,6 @@
 
   .guide:nth-child(4) {
     border-right: 1px dashed $colorBorderChart;
-  }
-
-  .step {
-    gap: 12px;
   }
 
   .stepTitle {

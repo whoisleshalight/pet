@@ -3,10 +3,9 @@
 .newsFeed {
   --news-columns: 3;
   --news-gap: 40px;
-  --news-padding: 40px;
 
   position: relative;
-  padding: 140px var(--news-padding) 100px;
+  padding: var(--page-padding-top) var(--news-gap) var(--section-spacing);
   color: $colorInk;
   background: $colorPaper;
 }
@@ -16,8 +15,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  column-gap: var(--news-gap);
-  row-gap: 100px;
+  gap: var(--news-gap);
 }
 
 .card {
@@ -73,11 +71,10 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding-top: 40px;
+  padding-top: var(--text-spacing);
 }
 
 .date {
-  margin-bottom: 4px;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -147,7 +144,7 @@
     position: absolute;
     top: 0;
     width: calc((100% - 2 * var(--news-gap)) / 3);
-    padding-bottom: 120px;
+    padding-bottom: var(--news-gap);
 
     &[data-news-column="1"] {
       left: calc((100% + var(--news-gap)) / 3);
@@ -172,27 +169,11 @@
   .newsFeed {
     --news-columns: 2;
   }
-
-  .gallery {
-    row-gap: 72px;
-  }
 }
 
 @media (max-width: $mobileBreakpoint) {
   .newsFeed {
     --news-columns: 1;
-    --news-padding: 20px;
-
-    padding-top: 40px;
-    padding-bottom: 80px;
-  }
-
-  .gallery {
-    row-gap: 64px;
-  }
-
-  .cardText {
-    padding-top: 24px;
   }
 
   .cardTitle {
