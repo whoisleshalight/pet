@@ -1,27 +1,53 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import { routePaths } from "../../../../app/router/routePaths";
 import { Container } from "../../../../components/ui/Container/index";
 import { Section } from "../../../../components/ui/Section/index";
 import { Select } from "../../../../components/ui/Select/index";
+import { budgetOptions, contactFieldLimits, parseContactSubmission, timeframeOptions } from "../../../../features/contact/contactForm";
+import { submitContactForm } from "../../../../features/contact/submitContactForm";
+import type { FormEvent } from "react";
 import styles from "./LetsTalk.module.scss";
 
-const budgetOptions = [
-  { value: "5000-10000", label: "$5,000 – $10,000" },
-  { value: "10000-20000", label: "$10,000 – $20,000" },
-  { value: "20000-plus", label: "$20,000 +" },
-];
-
-const timeframeOptions = [
-  { value: "as-soon-as-possible", label: "As soon as possible" },
-  { value: "next-month", label: "Next month" },
-  { value: "whenever-available", label: "Whenever you’re available" },
-];
+type SubmissionState = { status: "idle" } | { status: "submitting" } | { status: "success" } | { status: "error"; message: string };
 
 export function LetsTalk() {
   const [budget, setBudget] = useState("");
   const [timeframe, setTimeframe] = useState("");
-  const [isPreviewValidated, setIsPreviewValidated] = useState(false);
+  const [submissionState, setSubmissionState] = useState<SubmissionState>({ status: "idle" });
+  const isSubmittingReference = useRef(false);
+  const isSubmitting = submissionState.status === "submitting";
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+    event.preventDefault();
+
+    if (isSubmittingReference.current) {
+      return;
+    }
+
+    const form = event.currentTarget;
+    const submission = parseContactSubmission(Object.fromEntries(new FormData(form)));
+
+    if (!submission) {
+      setSubmissionState({ status: "error", message: "Please check all fields and enter a valid email address." });
+      return;
+    }
+
+    isSubmittingReference.current = true;
+    setSubmissionState({ status: "submitting" });
+
+    try {
+      await submitContactForm(submission);
+      form.reset();
+      setBudget("");
+      setTimeframe("");
+      setSubmissionState({ status: "success" });
+    } catch {
+      setSubmissionState({ status: "error", message: "Your message could not be sent. Please try again later or contact me by email." });
+    } finally {
+      isSubmittingReference.current = false;
+    }
+  }
 
   return (
     <Section className={styles.letsTalk}>
@@ -32,79 +58,116 @@ export function LetsTalk() {
 
             <form
               className={styles.form}
-              onSubmit={(event) => {
-                event.preventDefault();
-                setIsPreviewValidated(true);
+              onSubmit={handleSubmit}
+              onChange={() => {
+                if (submissionState.status === "success" || submissionState.status === "error") {
+                  setSubmissionState({ status: "idle" });
+                }
               }}
             >
-              <p className={styles.sentence}>
-                <span>Hey Oleksii, my name is</span>
-                <input className={styles.textInput} type="text" name="name" autoComplete="name" placeholder="Your Name *" required />
-                <span>and I’m writing from</span>
-                <input className={styles.textInput} type="text" name="company" autoComplete="organization" placeholder="Company Name" />
-                <span>.</span>
-                <label htmlFor="contact-message">I’m getting in touch because I’d like to</label>
-                <textarea id="contact-message" className={styles.messageInput} name="message" placeholder="Message *" required />
-              </p>
-
-              <div className={styles.sentence}>
-                <label htmlFor="contact-budget">My budget is roughly</label>
-                <Select
-                  id="contact-budget"
-                  className={styles.budgetInput}
-                  name="budget"
-                  placeholder="Select a Budget *"
-                  options={budgetOptions}
-                  value={budget}
-                  onChange={setBudget}
-                  required
-                />
-                <label htmlFor="contact-timeframe">and I’d like to start</label>
-                <Select
-                  id="contact-timeframe"
-                  className={styles.timeframeInput}
-                  name="timeframe"
-                  placeholder="Choose a Timeframe *"
-                  options={timeframeOptions}
-                  value={timeframe}
-                  onChange={setTimeframe}
-                  required
-                />
-                <span>.</span>
-                <label htmlFor="contact-email">You can contact me at</label>
-                <input
-                  id="contact-email"
-                  className={styles.textInput}
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  placeholder="Email *"
-                  required
-                />
-                <span>.</span>
-              </div>
-
-              <div className={styles.closing}>
-                <p>Looking forward to your reply!</p>
-                <p className={styles.legalNotice}>
-                  By submitting, you agree to our{" "}
-                  <Link viewTransition className={styles.legalText} to={routePaths.termsOfService}>
-                    Terms
-                  </Link>{" "}
-                  and{" "}
-                  <Link viewTransition className={styles.legalText} to={routePaths.privacyPolicy}>
-                    Privacy Policy
-                  </Link>
-                  .
+              <fieldset className={styles.fields} disabled={isSubmitting}>
+                <p className={styles.sentence}>
+                  <label htmlFor="contact-name">Hey Oleksii, my name is</label>
+                  <input
+                    id="contact-name"
+                    className={styles.textInput}
+                    type="text"
+                    name="name"
+                    autoComplete="name"
+                    placeholder="Your Name *"
+                    maxLength={contactFieldLimits.name}
+                    required
+                  />
+                  <label htmlFor="contact-company">and I’m writing from</label>
+                  <input
+                    id="contact-company"
+                    className={styles.textInput}
+                    type="text"
+                    name="company"
+                    autoComplete="organization"
+                    placeholder="Company Name"
+                    maxLength={contactFieldLimits.company}
+                  />
+                  <span>.</span>
+                  <label htmlFor="contact-message">I’m getting in touch because I’d like to</label>
+                  <textarea
+                    id="contact-message"
+                    className={styles.messageInput}
+                    name="message"
+                    placeholder="Message *"
+                    maxLength={contactFieldLimits.message}
+                    required
+                  />
                 </p>
-              </div>
 
-              <p className={styles.previewNotice}>
-                {isPreviewValidated ? "The form is complete. Sending is not connected yet." : "Form preview. Messages are not sent yet."}
-              </p>
-              <button className={styles.submitButton} type="submit">
-                <span>Get in Touch</span>
-                <svg className={styles.submitArrow} viewBox="0 0 24 24" focusable="false">
+                <div className={styles.sentence}>
+                  <label htmlFor="contact-budget">My budget is roughly</label>
+                  <Select
+                    id="contact-budget"
+                    className={styles.budgetInput}
+                    name="budget"
+                    placeholder="Select a Budget *"
+                    options={budgetOptions}
+                    value={budget}
+                    onChange={setBudget}
+                    required
+                  />
+                  <label htmlFor="contact-timeframe">and I’d like to start</label>
+                  <Select
+                    id="contact-timeframe"
+                    className={styles.timeframeInput}
+                    name="timeframe"
+                    placeholder="Choose a Timeframe *"
+                    options={timeframeOptions}
+                    value={timeframe}
+                    onChange={setTimeframe}
+                    required
+                  />
+                  <span>.</span>
+                  <label htmlFor="contact-email">You can contact me at</label>
+                  <input
+                    id="contact-email"
+                    className={styles.textInput}
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    placeholder="Email *"
+                    maxLength={contactFieldLimits.email}
+                    required
+                  />
+                  <span>.</span>
+                </div>
+
+                <div className={styles.closing}>
+                  <p>Looking forward to your reply!</p>
+                  <p className={styles.legalNotice}>
+                    By submitting, you agree to our{" "}
+                    <Link viewTransition className={styles.legalText} to={routePaths.termsOfService}>
+                      Terms
+                    </Link>{" "}
+                    and{" "}
+                    <Link viewTransition className={styles.legalText} to={routePaths.privacyPolicy}>
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
+                </div>
+              </fieldset>
+
+              <div
+                className={styles.submissionNotice}
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                data-error={submissionState.status === "error"}
+              >
+                {isSubmitting && <p>Sending your message…</p>}
+                {submissionState.status === "success" && <p>Thank you! Your message has been sent. I’ll be in touch soon.</p>}
+                {submissionState.status === "error" && <p>{submissionState.message}</p>}
+              </div>
+              <button className={styles.submitButton} type="submit" disabled={isSubmitting}>
+                <span>{isSubmitting ? "Sending…" : "Get in Touch"}</span>
+                <svg className={styles.submitArrow} viewBox="0 0 24 24" focusable="false" aria-hidden="true">
                   <path d="M4 12h15M12 5l7 7-7 7" />
                 </svg>
               </button>

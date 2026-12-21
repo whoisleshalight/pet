@@ -43,6 +43,17 @@
   line-height: 1.6;
 }
 
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
 .sentence {
   display: flex;
   flex-wrap: wrap;
@@ -148,15 +159,25 @@
   opacity: 1;
   cursor: pointer;
 
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
   &:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
   }
 }
 
-.previewNotice {
+.submissionNotice {
+  min-height: 21px;
   font-size: 14px;
   line-height: 1.5;
+
+  &[data-error="true"] {
+    color: $colorError;
+  }
 }
 
 .submitArrow {

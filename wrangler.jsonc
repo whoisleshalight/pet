@@ -1,7 +1,10 @@
 {
   "name": "pet",
+  "main": "server/index.ts",
   "compatibility_date": "2026-11-02",
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "directory": "./dist",
     "not_found_handling": "single-page-application",
   },

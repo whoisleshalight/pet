@@ -1,8 +1,7 @@
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useCallback, useContext, useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router";
 import { InitialLoadingContext } from "../resourceLoading/InitialLoadingContext";
 import { routePaths } from "../../app/router/routePaths";
-import { portfolio } from "../../config/portfolio";
 import { cookieSettingsEvent, readCookieConsent, saveCookieConsent } from "./cookieConsentStorage";
 import { useCookieConsentAnimation } from "./useCookieConsentAnimation";
 import type { CookieConsentView } from "./useCookieConsentAnimation";
@@ -11,6 +10,8 @@ import styles from "./CookieConsent.module.scss";
 const cookieBannerDelayMs = 300;
 
 export function CookieConsent() {
+  const analyticsLabelId = useId();
+  const analyticsDescriptionId = useId();
   const isLoading = useContext(InitialLoadingContext);
   const isReady = !isLoading;
   const [choice, setChoice] = useState(readCookieConsent);
@@ -94,7 +95,7 @@ export function CookieConsent() {
     <div className={styles.overlay}>
       <div ref={rootReference} className={styles.consent} inert={!isReady || view === "closed"}>
         <div className={styles.bar} data-consent-bar inert={view !== "bar"}>
-          <p className={styles.message}>Can we use analytics cookies?</p>
+          <p className={styles.message}>Allow optional analytics?</p>
           <div className={styles.choice}>
             <button type="button" className={styles.textButton} onClick={openPreferences}>
               Manage
@@ -115,7 +116,7 @@ export function CookieConsent() {
           <div className={styles.scroll}>
             <div className={styles.heading}>
               <h2 ref={headingReference} tabIndex={-1} className={styles.title}>
-                Cookies
+                Privacy preferences
               </h2>
               <button type="button" className={styles.textButton} onClick={closePreferences}>
                 Hide details
@@ -123,32 +124,41 @@ export function CookieConsent() {
             </div>
 
             <p className={styles.description}>
-              Your choice for {portfolio.shortName}. Change it any time using Cookie settings in the Privacy Policy.
+              Choose whether to allow optional analytics. You can change your choice anytime in Privacy settings.
             </p>
 
             <div className={styles.group}>
               <div className={styles.groupHeading}>
-                <h3 className={styles.name}>Necessary</h3>
+                <h3 className={styles.name}>Essential storage</h3>
                 <span className={styles.state}>Always on</span>
               </div>
-              <p className={styles.description}>
-                Remembers your cookie choice and supports navigation. Your preference is stored on this device for 180 days.
-              </p>
+              <p className={styles.description}>Saves your privacy preferences on this device for 180 days.</p>
             </div>
 
             <hr className={styles.divider} />
 
             <div className={styles.group}>
               <div className={styles.groupHeading}>
-                <h3 className={styles.name}>Analytics</h3>
-                <button type="button" className={styles.toggle} data-checked={analytics} onClick={() => setAnalytics(!analytics)}>
+                <h3 id={analyticsLabelId} className={styles.name}>
+                  Cloudflare Web Analytics
+                </h3>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={analytics}
+                  aria-labelledby={analyticsLabelId}
+                  aria-describedby={analyticsDescriptionId}
+                  className={styles.toggle}
+                  data-checked={analytics}
+                  onClick={() => setAnalytics(!analytics)}
+                >
                   <span className={styles.toggleFill} />
                   <span className={styles.toggleKnob} />
                 </button>
               </div>
-              <p className={styles.description}>
-                Optional statistics to understand visits and improve the portfolio. No analytics service is currently connected, so this
-                choice does not start tracking.
+              <p id={analyticsDescriptionId} className={styles.description}>
+                Optional visit and page performance statistics. Cloudflare Web Analytics is not connected yet; saving this preference does
+                not start data collection.
               </p>
             </div>
 
@@ -160,7 +170,7 @@ export function CookieConsent() {
                 className={`${styles.button} ${styles.actionButton} ${styles.secondaryButton}`}
                 onClick={() => saveChoice(analytics)}
               >
-                Save choices
+                Save preferences
               </button>
               <div className={styles.buttons}>
                 <button
@@ -168,14 +178,14 @@ export function CookieConsent() {
                   className={`${styles.button} ${styles.actionButton} ${styles.allButton}`}
                   onClick={() => saveChoice(false)}
                 >
-                  Reject all
+                  Reject
                 </button>
                 <button
                   type="button"
                   className={`${styles.button} ${styles.actionButton} ${styles.allButton}`}
                   onClick={() => saveChoice(true)}
                 >
-                  Accept all
+                  Accept
                 </button>
               </div>
             </div>
@@ -183,9 +193,6 @@ export function CookieConsent() {
             <div className={styles.policies}>
               <Link viewTransition className={styles.policyLink} to={routePaths.privacyPolicy}>
                 Privacy Policy
-              </Link>
-              <Link viewTransition className={styles.policyLink} to={routePaths.termsOfService}>
-                Terms of Service
               </Link>
             </div>
           </div>

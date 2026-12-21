@@ -3,6 +3,7 @@ import type { MouseEvent } from "react";
 import { Link, matchPath, useLocation } from "react-router";
 import { Container } from "../../../components/ui/Container/index";
 import { portfolio } from "../../../config/portfolio";
+import { CookieSettingsButton } from "../../../features/cookieConsent/CookieSettingsButton";
 import { scrollToTop } from "../../../lib/scroll";
 import { routePaths } from "../../../app/router/routePaths";
 import { useFooterAnimation } from "./hooks/useFooterAnimation";
@@ -112,6 +113,9 @@ export function Footer() {
                     </li>
                   );
                 })}
+                <li>
+                  <CookieSettingsButton className={styles.footerLink} />
+                </li>
               </ul>
             </nav>
           </div>

@@ -84,8 +84,23 @@ GSAP-плагіни реєструються у `lib/animation.ts`. Анімац
 
 ## Контактна форма
 
-Форма працює як локальний фронтенд: обов’язкові поля та Select проходять перевірку, після якої показується повідомлення про заповнення. API та надсилання повідомлень ще не підключені.
+Форма надсилає `POST /api/contact`. Cloudflare Worker перевіряє поля й передає повідомлення через [Telegram Bot API](https://core.telegram.org/bots/api#sendmessage). Успіх показується лише після підтвердження Telegram; при помилці заповнені поля зберігаються.
+
+У Cloudflare відкрийте Worker → Settings → Variables and Secrets і додайте дві **runtime Secrets**:
+
+- `TELEGRAM_BOT_TOKEN` — токен бота.
+- `TELEGRAM_CHAT_ID` — ID чату отримувача.
+
+Це серверні значення, без префікса `VITE_`. Build variables самі по собі не передаються у Worker під час запиту. Бот має мати доступ до чату: відкрийте розмову з ботом і натисніть Start або додайте його у потрібну групу з правом надсилання повідомлень.
+
+Для локальної розробки скопіюйте `.env.example` у `.env.local`, заповніть значення й запустіть `npm run dev`. Можна також передати змінні через оточення процесу. Локальний API використовує той самий обробник, що й Worker. Файли з локальними секретами виключені з Git.
+
+Перевірка серверного обробника без справжніх запитів у Telegram:
+
+```sh
+node --experimental-strip-types --test server/contact.test.ts
+```
 
 ## Хостинг
 
-Хостинг має повертати `index.html` для шляхів SPA, які не відповідають статичним файлам. У `wrangler.jsonc` налаштовано `single-page-application` для Cloudflare assets.
+Хостинг має повертати `index.html` для шляхів SPA, які не відповідають статичним файлам. У `wrangler.jsonc` налаштовано `single-page-application` для Cloudflare assets і `server/index.ts` як Worker entry point. Запити `/api/*` спочатку обробляє Worker, решту — статичний сайт. Збирайте сайт через `npm run build` і розгортайте весь проєкт через Wrangler (`wrangler deploy`), а не лише вміст `dist`. `npm run preview` показує лише статичну збірку без API.

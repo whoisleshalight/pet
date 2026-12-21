@@ -1,10 +1,14 @@
 import { openCookieSettings } from "./cookieConsentStorage";
 import styles from "./CookieConsent.module.scss";
 
-export function CookieSettingsButton() {
+interface CookieSettingsButtonProps {
+  className?: string;
+}
+
+export function CookieSettingsButton({ className = styles.textButton }: CookieSettingsButtonProps) {
   return (
-    <button type="button" className={styles.textButton} onClick={openCookieSettings}>
-      Cookie settings
+    <button type="button" className={className} onClick={openCookieSettings}>
+      Privacy settings
     </button>
   );
 }
