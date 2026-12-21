@@ -1,0 +1,22 @@
+@use "../../../styles/variables" as *;
+
+.container {
+  --page-container-gutter: clamp(20px, 5.556vw, 120px);
+
+  width: calc((100% - 2 * var(--page-container-gutter)) * 0.75);
+  min-width: 0;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 1199px) {
+  .container {
+    width: calc(100% - 2 * var(--page-container-gutter));
+  }
+}
+
+@media (max-width: $mobileBreakpoint) {
+  .container {
+    --page-container-gutter: #{$pageMargin};
+  }
+}
