@@ -1,4 +1,4 @@
-import { budgetOptions, parseContactSubmission, timeframeOptions } from "../src/features/contact/contactForm.ts";
+import { parseContactSubmission } from "../src/features/contact/contactForm.ts";
 
 export interface TelegramEnvironment {
   TELEGRAM_BOT_TOKEN?: string;
@@ -95,16 +95,11 @@ export async function handleContactRequest(
     return jsonResponse({ error: "Contact delivery is temporarily unavailable." }, 503);
   }
 
-  const budgetLabel = budgetOptions.find((option) => option.value === submission.budget)?.label;
-  const timeframeLabel = timeframeOptions.find((option) => option.value === submission.timeframe)?.label;
   const message = [
     "New website enquiry",
     "",
     `Name: ${submission.name}`,
-    `Company: ${submission.company || "Not provided"}`,
-    `Email: ${submission.email}`,
-    `Budget: ${budgetLabel}`,
-    `Timeframe: ${timeframeLabel}`,
+    `Contact: ${submission.contact}`,
     "",
     "Message:",
     submission.message,

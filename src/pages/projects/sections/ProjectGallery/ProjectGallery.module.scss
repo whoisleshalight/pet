@@ -1,30 +1,19 @@
 @use "../../../../styles/variables" as *;
 
 .projectGallery {
-  --section-padding-block: 0px;
-
-  position: relative;
-  padding-top: var(--page-padding-top);
-  padding-bottom: var(--section-spacing);
-  color: $colorInk;
-  background: $colorPaper;
-}
-
-.viewport {
-  position: relative;
-  overflow: clip;
-}
-
-.track {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--content-spacing);
+  min-width: 0;
+  padding: 0 var(--layout-gutter) var(--section-spacing);
+  color: $colorInk;
+  background: $colorPaper;
 }
 
 .introduction {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -32,10 +21,10 @@
 }
 
 .title {
-  font-size: clamp(80px, 12vw, 160px);
-  font-weight: 400;
-  line-height: 0.85;
-  letter-spacing: -0.065em;
+  font-size: clamp(64px, 12vw, 120px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
   text-align: center;
   text-transform: uppercase;
 }
@@ -77,11 +66,6 @@
   aspect-ratio: 19 / 14;
   overflow: clip;
   background: $colorProjectPlaceholder;
-
-  &:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: -6px;
-  }
 }
 
 .projectMedia {
@@ -102,7 +86,7 @@
 
 .projectDetails {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -114,13 +98,14 @@
 .projectText {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .category {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.7;
+  text-transform: uppercase;
 }
 
 .projectTitle {
@@ -145,21 +130,13 @@
 
 @media (min-width: 1200px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
   .projectGallery {
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-
-  .viewport {
-    height: 100svh;
-  }
-
-  .track {
     flex-direction: row;
+    flex: 0 0 auto;
     align-items: center;
     gap: 0;
     width: max-content;
     height: 100%;
-    will-change: transform;
+    padding: 0 240px 0 0;
   }
 
   .introduction {
@@ -168,7 +145,7 @@
   }
 
   .title {
-    font-size: clamp(128px, 12.5vw, 180px);
+    font-size: 180px;
   }
 
   .projectCount {
@@ -216,9 +193,9 @@
       content: "";
       position: absolute;
       z-index: -1;
-      top: -48px;
+      top: -64px;
       right: -64px;
-      bottom: -48px;
+      bottom: -64px;
       left: -64px;
       background: $colorPaper;
       pointer-events: none;

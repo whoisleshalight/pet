@@ -40,49 +40,17 @@ export function useHeaderAnimation({
       return;
     }
 
-    const documentElement = document.documentElement;
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const releaseBackground = () => {
-      if (isHeaderExpanded) {
-        documentElement.removeAttribute("data-header-entering");
-      }
-    };
-    const synchronizeBackground = () => {
-      if (
-        isHeaderExpanded &&
-        motionPreference.matches &&
-        documentElement.dataset.pageReady !== "true" &&
-        !header.hasAttribute("data-header-entrance-complete")
-      ) {
-        documentElement.setAttribute("data-header-entering", "");
-      } else {
-        releaseBackground();
-      }
-    };
-    const handleNavigationTransitionStart = (event: TransitionEvent) => {
-      if (event.propertyName === "transform" && event.target instanceof Element && navigation.contains(event.target)) {
-        // Let the background initialize once the CSS entrance reaches the menu.
-        releaseBackground();
-      }
-    };
     const revealHeaderOnFocus = () => {
       header.setAttribute("data-header-entrance-complete", "");
-      releaseBackground();
     };
 
-    synchronizeBackground();
-    navigation.addEventListener("transitionstart", handleNavigationTransitionStart);
     navigation.addEventListener("focusin", revealHeaderOnFocus);
-    motionPreference.addEventListener("change", synchronizeBackground);
 
     return () => {
-      navigation.removeEventListener("transitionstart", handleNavigationTransitionStart);
       navigation.removeEventListener("focusin", revealHeaderOnFocus);
-      motionPreference.removeEventListener("change", synchronizeBackground);
       header.removeAttribute("data-header-entrance-complete");
-      releaseBackground();
     };
-  }, [headerReference, navigationReference, isHeaderExpanded]);
+  }, [headerReference, navigationReference]);
 
   useGSAP(
     () => {

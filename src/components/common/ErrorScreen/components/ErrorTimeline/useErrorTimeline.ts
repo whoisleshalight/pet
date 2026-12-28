@@ -1,16 +1,16 @@
 import type { RefObject } from "react";
 import { gsap, useGSAP } from "../../../../../lib/animation";
-import { formatTimelineTime, getTimelineDisplacement } from "./timelinePlayback";
+import { formatTimelineCounter, getTimelineDisplacement } from "./timelinePlayback";
 import styles from "./ErrorTimeline.module.scss";
 
-export function useErrorTimeline(timelineReference: RefObject<HTMLDivElement | null>, restingTime: number) {
+export function useErrorTimeline(timelineReference: RefObject<HTMLDivElement | null>, statusCode: 404 | 500) {
   useGSAP(
     () => {
       const timeline = timelineReference.current;
       const track = timeline?.querySelector<HTMLElement>(`.${styles.track}`);
-      const timecode = timeline?.querySelector<HTMLElement>(`.${styles.timecode}`);
+      const counter = timeline?.querySelector<HTMLElement>(`.${styles.timecode}`);
 
-      if (!timeline || !track || !timecode) {
+      if (!timeline || !track || !counter) {
         return;
       }
 
@@ -20,19 +20,19 @@ export function useErrorTimeline(timelineReference: RefObject<HTMLDivElement | n
         let elapsedSeconds = 0;
         let isIntersecting = false;
         let isPlaying = false;
-        let previousLabel = timecode.textContent;
+        let previousCounterValue = String(statusCode);
 
         const advanceTimeline = (_time: number, deltaMilliseconds: number) => {
           elapsedSeconds += Math.min(deltaMilliseconds, 100) / 1000;
 
           const displacement = getTimelineDisplacement(elapsedSeconds);
-          const label = formatTimelineTime(displacement, restingTime);
+          const counterValue = formatTimelineCounter(displacement, statusCode);
 
           track.style.setProperty("--played", displacement.toFixed(4));
 
-          if (label !== previousLabel) {
-            timecode.textContent = label;
-            previousLabel = label;
+          if (counterValue !== previousCounterValue) {
+            counter.textContent = counterValue;
+            previousCounterValue = counterValue;
           }
         };
 
@@ -65,7 +65,7 @@ export function useErrorTimeline(timelineReference: RefObject<HTMLDivElement | n
           intersectionObserver.disconnect();
           document.removeEventListener("visibilitychange", updatePlayback);
           track.style.removeProperty("--played");
-          timecode.textContent = formatTimelineTime(0, restingTime);
+          counter.textContent = String(statusCode);
         };
       });
 
@@ -73,7 +73,7 @@ export function useErrorTimeline(timelineReference: RefObject<HTMLDivElement | n
     },
     {
       scope: timelineReference,
-      dependencies: [restingTime],
+      dependencies: [statusCode],
       revertOnUpdate: true,
     },
   );

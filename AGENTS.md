@@ -75,6 +75,33 @@ Unless explicitly requested.
 
 Use modern APIs supported by the project's installed versions.
 
+## Existing Shared Mechanisms
+
+### GSAP
+
+* Import `gsap`, `useGSAP`, and `ScrollTrigger` from `src/lib/animation.ts`, using the appropriate relative path.
+* Keep shared plugin registration and global GSAP configuration in that module.
+* Register any additional required GSAP plugins there instead of repeating registration in components.
+* Do not change `gsap.defaults()`, `gsap.config()`, ticker timing, or global timeline settings inside pages, sections, or components.
+* Keep component animations scoped and clean up any component-owned ticker callbacks.
+
+### Smooth Scrolling
+
+* Reuse the existing Lenis integration in `src/layouts/SiteLayout/SmoothScroll/hooks/useSmoothScroll.ts`.
+* That hook owns the document's Lenis instance, its GSAP ticker callback, and its ScrollTrigger synchronization.
+* Do not create another document scroll instance or a second animation loop for Lenis. Its `autoRaf` is disabled because GSAP drives it.
+* Use `scrollToPosition()` and `scrollToTop()` from `src/lib/scroll.ts` for application-level programmatic scrolling.
+* Use `getLenis()` when direct access is necessary. Keep `setLenis()` calls inside the owning lifecycle.
+* Preserve native document coordinates, responsive activation, reduced-motion behavior, route scroll resets, and transition scroll locking.
+* Do not introduce a parallel smooth-scroll mechanism or replace Lenis without an explicit request.
+
+### React Compiler
+
+* React Compiler is enabled through `reactCompilerPreset()` in `vite.config.ts`.
+* Preserve that integration and keep components and hooks compatible with the Rules of React.
+* Do not add `useMemo()`, `useCallback()`, or `React.memo()` automatically. Require a concrete computational cost, measured performance issue, or stable-reference requirement.
+* Fix the underlying code when compiler-related issues occur instead of disabling the compiler or suppressing lint rules.
+
 ---
 
 # 3. CODE READABILITY — HIGHEST PRIORITY
@@ -772,7 +799,7 @@ Use GSAP for advanced animations.
 
 * Use `@gsap/react`.
 * Prefer `useGSAP()` for React animations.
-* Register plugins before use.
+* Import the shared GSAP exports from `src/lib/animation.ts`; it registers plugins before use.
 * Never create animations during rendering.
 * Scope animations to components.
 * Prefer refs for individual elements.
@@ -786,12 +813,9 @@ Use GSAP for advanced animations.
 
 ```tsx
 import { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
+import { gsap, useGSAP } from '../../../lib/animation';
 
 import styles from './AnimatedTitle.module.scss';
-
-gsap.registerPlugin(useGSAP);
 
 export const AnimatedTitle = () => {
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -837,7 +861,7 @@ Use ScrollTrigger for scroll-driven animations.
 
 ## Rules
 
-* Register ScrollTrigger.
+* Use ScrollTrigger registered and exported by `src/lib/animation.ts`.
 * Initialize triggers inside `useGSAP()`.
 * Scope triggers to components.
 * Avoid unnecessary instances.

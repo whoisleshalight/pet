@@ -51,7 +51,6 @@ export function HeaderBrand({ isExpanded, textReference }: HeaderBrandProps) {
           ))}
         </span>
       </span>
-      <span className={styles.focusLabel}>{portfolio.shortName}</span>
     </Link>
   );
 }

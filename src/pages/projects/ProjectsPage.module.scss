@@ -1,0 +1,27 @@
+.viewport {
+  width: 100%;
+  min-width: 0;
+  overflow: clip;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-spacing);
+  min-width: 0;
+}
+
+@media (min-width: 1200px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .viewport {
+    height: 100svh;
+  }
+
+  .track {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    width: max-content;
+    height: 100%;
+    will-change: transform;
+  }
+}

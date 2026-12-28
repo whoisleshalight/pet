@@ -11,11 +11,8 @@ const environment = {
 
 const validSubmission = {
   name: "Ada Lovelace",
-  company: "Example Studio",
-  email: "ada@example.com",
+  contact: "ada@example.com",
   message: "I would like a new portfolio.\nPlease contact me.",
-  budget: "5000-10000",
-  timeframe: "next-month",
 };
 
 function createRequest(payload: unknown = validSubmission): Request {
@@ -37,10 +34,8 @@ test("sends all fields to the configured Telegram chat and confirms delivery", a
     const payload = JSON.parse(String(options?.body));
     assert.equal(payload.chat_id, environment.TELEGRAM_CHAT_ID);
     assert.match(payload.text, /Name: Ada Lovelace/);
-    assert.match(payload.text, /Company: Example Studio/);
-    assert.match(payload.text, /Email: ada@example.com/);
-    assert.match(payload.text, /Budget: \$5,000 – \$10,000/);
-    assert.match(payload.text, /Timeframe: Next month/);
+    assert.doesNotMatch(payload.text, /^(Company|Budget|Timeframe):/m);
+    assert.match(payload.text, /Contact: ada@example.com/);
     assert.ok(payload.text.endsWith(validSubmission.message));
     assert.equal(payload.parse_mode, undefined);
     assert.deepEqual(payload.link_preview_options, { is_disabled: true });
@@ -53,19 +48,37 @@ test("sends all fields to the configured Telegram chat and confirms delivery", a
   assert.deepEqual(await response.json(), { success: true });
 });
 
-test("allows an empty company and keeps maximum-length messages within Telegram's limit", async () => {
+test("accepts email, phone, Telegram and free-form contact details", async () => {
+  const contactDetails = [
+    "ada@example.com",
+    "+38 (099) 197 31 52",
+    "  @ada_lovelace  ",
+    "https://t.me/ada_lovelace",
+    "Telegram: @ada_lovelace or call +380991973152 in the evening",
+  ];
+
+  for (const contact of contactDetails) {
+    const response = await handleContactRequest(createRequest({ ...validSubmission, contact }), environment, async (_url, options) => {
+      const payload = JSON.parse(String(options?.body));
+      assert.ok(payload.text.includes(`Contact: ${contact.trim()}`));
+      return Response.json({ ok: true });
+    });
+
+    assert.equal(response.status, 200);
+  }
+});
+
+test("keeps maximum-length messages within Telegram's limit", async () => {
   const response = await handleContactRequest(
     createRequest({
       ...validSubmission,
       name: "N".repeat(contactFieldLimits.name),
-      company: "",
-      email: `${"e".repeat(contactFieldLimits.email - 12)}@example.com`,
+      contact: "C".repeat(contactFieldLimits.contact),
       message: "🙂".repeat(contactFieldLimits.message / 2),
     }),
     environment,
     async (_url, options) => {
       const payload = JSON.parse(String(options?.body));
-      assert.match(payload.text, /Company: Not provided/);
       assert.ok(payload.text.length <= 4096);
       return Response.json({ ok: true });
     },
@@ -81,13 +94,13 @@ test("rejects invalid and oversized fields before contacting Telegram", async ()
     {},
     { ...validSubmission, name: "   " },
     { ...validSubmission, name: "N".repeat(contactFieldLimits.name + 1) },
-    { ...validSubmission, company: 123 },
-    { ...validSubmission, company: "C".repeat(contactFieldLimits.company + 1) },
-    { ...validSubmission, email: "invalid-email" },
+    { ...validSubmission, contact: "" },
+    { ...validSubmission, contact: "  \n " },
+    { ...validSubmission, contact: undefined },
+    { ...validSubmission, contact: 123 },
+    { ...validSubmission, contact: "C".repeat(contactFieldLimits.contact + 1) },
     { ...validSubmission, message: "\n " },
     { ...validSubmission, message: "M".repeat(contactFieldLimits.message + 1) },
-    { ...validSubmission, budget: "free" },
-    { ...validSubmission, timeframe: "yesterday" },
   ];
 
   for (const payload of invalidPayloads) {

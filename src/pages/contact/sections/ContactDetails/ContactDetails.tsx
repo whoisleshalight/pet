@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Container } from "../../../../components/ui/Container/index";
+import { CopyButton } from "../../../../components/ui/CopyButton";
 import { Image } from "../../../../components/ui/Image/index";
 import { Section } from "../../../../components/ui/Section/index";
 import { portfolio } from "../../../../config/portfolio";
@@ -36,15 +37,24 @@ export function ContactDetails() {
               <div className={styles.contactGroup}>
                 <dt className={styles.label}>Email</dt>
                 <dd className={styles.value}>
-                  <a className={styles.contactLink} href={`mailto:${portfolio.emailAddress}`}>
-                    {portfolio.emailAddress}
-                  </a>
+                  <CopyButton
+                    className={styles.contactLink}
+                    value={portfolio.emailAddress}
+                    label={`Copy email address ${portfolio.emailAddress}`}
+                  />
                 </dd>
               </div>
 
               <div className={styles.contactGroup}>
                 <dt className={styles.label}>Phone</dt>
-                <dd className={styles.value}>+38 (099) 197 31 52</dd>
+                <dd className={styles.value}>
+                  <CopyButton
+                    className={styles.contactLink}
+                    value="+380991973152"
+                    displayValue="+38 (099) 197 31 52"
+                    label="Copy phone number +38 (099) 197 31 52"
+                  />
+                </dd>
               </div>
 
               <div className={styles.contactGroup}>

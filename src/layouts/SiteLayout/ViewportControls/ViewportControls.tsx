@@ -17,16 +17,14 @@ export function ViewportControls({ contentReference, navigationKey, isScrollbarV
   const isLoading = useContext(InitialLoadingContext);
   const controlsReference = useRef<HTMLDivElement>(null);
   const bottomBarReference = useRef<HTMLDivElement>(null);
-  const cookieSlotReference = useRef<HTMLDivElement>(null);
   const cookieLayerReference = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const controls = controlsReference.current;
     const bottomBar = bottomBarReference.current;
-    const cookieSlot = cookieSlotReference.current;
     const cookieLayer = cookieLayerReference.current;
 
-    if (!controls || !bottomBar || !cookieSlot || !cookieLayer) {
+    if (!controls || !bottomBar || !cookieLayer) {
       return;
     }
 
@@ -34,31 +32,24 @@ export function ViewportControls({ contentReference, navigationKey, isScrollbarV
 
     const updateControlsLayout = () => {
       const controlsStyles = getComputedStyle(controls);
-      const cookieContent = cookieLayer.firstElementChild;
-      const cookieBounds = cookieContent?.getBoundingClientRect();
-      const cookieWidth = cookieBounds?.width ?? 0;
-      const cookieHeight = cookieBounds?.height ?? 0;
       const clockWidth = clock?.offsetWidth ?? 0;
       const clockHeight = clock?.offsetHeight ?? 0;
       const availableCookieWidth = Math.max(0, bottomBar.clientWidth - clockWidth);
-      const bottomBarHeight = Math.max(cookieHeight, clockHeight, parseFloat(getComputedStyle(bottomBar).minHeight));
+      const bottomBarHeight = Math.max(clockHeight, parseFloat(getComputedStyle(bottomBar).minHeight));
       const availableHeight =
         controls.clientHeight - parseFloat(controlsStyles.paddingTop) - parseFloat(controlsStyles.paddingBottom) - bottomBarHeight;
       const topPadding = Math.min(bottomBarHeight, Math.max(0, availableHeight));
 
-      // Keep the cookie's layout space while rendering its colors outside the blended layer.
+      // The floating cookie panel must not reduce the scrollbar's available height.
       cookieLayer.style.left = controlsStyles.paddingLeft;
       cookieLayer.style.bottom = controlsStyles.paddingBottom;
       cookieLayer.style.maxWidth = `${availableCookieWidth}px`;
-      cookieSlot.style.width = `${cookieWidth}px`;
-      cookieSlot.style.height = `${cookieHeight}px`;
       controls.style.setProperty("--scrollbar-top-padding", `${topPadding}px`);
     };
 
     const resizeObserver = new ResizeObserver(updateControlsLayout);
     resizeObserver.observe(controls);
     resizeObserver.observe(bottomBar);
-    resizeObserver.observe(cookieLayer);
     if (clock) {
       resizeObserver.observe(clock);
     }
@@ -77,7 +68,6 @@ export function ViewportControls({ contentReference, navigationKey, isScrollbarV
           {isScrollbarVisible && <Scrollbar contentReference={contentReference} navigationKey={navigationKey} />}
         </div>
         <div ref={bottomBarReference} className={styles.bottomBar}>
-          <div ref={cookieSlotReference} className={styles.cookieSlot} aria-hidden="true" />
           <LocalClock className={styles.localClock} />
         </div>
       </div>

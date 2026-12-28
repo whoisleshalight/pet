@@ -1,6 +1,5 @@
 export const timelineFrameCount = 10;
 export const timelineLeadingFrameCount = 9;
-export const timelineRestingTime = 4.04;
 
 const holdDuration = 2;
 const smoothingDuration = 1.5;
@@ -33,11 +32,11 @@ export function getTimelineDisplacement(elapsedSeconds: number): number {
   return travelTime - smoothingDuration / 2;
 }
 
-export function formatTimelineTime(displacement: number, restingTime = timelineRestingTime): string {
-  const currentSeconds = wrap(restingTime + displacement, timelineFrameCount);
-  const hundredths = Math.round(currentSeconds * 100);
-  const seconds = Math.floor(hundredths / 100);
-  const fraction = hundredths % 100;
+export function formatTimelineCounter(displacement: number, statusCode: 404 | 500): string {
+  const counterRange = 1000;
+  // One full strip loop returns the counter to the error code during the hold.
+  const counterProgress = Math.round((displacement / timelineFrameCount) * counterRange);
+  const counterValue = wrap(statusCode + counterProgress, counterRange);
 
-  return `0:${String(seconds).padStart(2, "0")}.${String(fraction).padStart(2, "0")}`;
+  return String(counterValue).padStart(3, "0");
 }

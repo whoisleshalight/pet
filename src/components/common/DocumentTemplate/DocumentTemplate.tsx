@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CopyButton } from "../../ui/CopyButton";
 import { PageContainer } from "../../ui/PageContainer/index";
 import type { DocumentContent } from "./DocumentTemplate.types";
 import styles from "./DocumentTemplate.module.scss";
@@ -51,9 +52,11 @@ export function DocumentTemplate({ document, actions }: DocumentTemplateProps) {
             <h2 className={styles.sectionTitle}>Contact</h2>
             <p className={styles.paragraph}>
               For questions about this document, contact {document.contactName} at{" "}
-              <a className={styles.contactLink} href={`mailto:${document.contactEmail}`}>
-                {document.contactEmail}
-              </a>
+              <CopyButton
+                className={styles.contactLink}
+                value={document.contactEmail}
+                label={`Copy email address ${document.contactEmail}`}
+              />
               .
             </p>
           </section>

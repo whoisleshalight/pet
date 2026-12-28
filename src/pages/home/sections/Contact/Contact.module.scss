@@ -100,11 +100,6 @@
   transition: background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.actionLink:focus-visible {
-  outline: 2px solid $colorCharcoal;
-  outline-offset: 3px;
-}
-
 .primaryLink {
   color: $colorPaper;
   background: $colorCharcoal;
@@ -153,16 +148,16 @@
   transform: translateX(-12px);
 }
 
-.actionLink:is(:hover, :focus-visible) .leadingArrow {
+.actionLink:hover .leadingArrow {
   opacity: 1;
   transform: translateX(0);
 }
 
-.actionLink:is(:hover, :focus-visible) .actionLabel {
+.actionLink:hover .actionLabel {
   transform: translateX(calc(1.25 * var(--contact-unit)));
 }
 
-.actionLink:is(:hover, :focus-visible) .trailingArrow {
+.actionLink:hover .trailingArrow {
   opacity: 0;
   transform: translateX(12px);
 }

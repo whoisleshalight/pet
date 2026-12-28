@@ -1,0 +1,53 @@
+@use "../../../styles/variables" as *;
+
+.button {
+	padding: 0;
+	border: 0;
+	color: inherit;
+	background: $colorTransparent;
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: inherit;
+	cursor: pointer;
+}
+
+.feedback {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 1100;
+	max-width: calc(100vw - 16px);
+	padding: 8px 12px;
+	border-radius: 33px;
+	color: $colorPaper;
+	background: $colorCharcoal;
+	font-size: 14px;
+	letter-spacing: 1px;
+	// text-transform: uppercase;
+	font-weight: 500;
+	line-height: 120%;
+	pointer-events: none;
+	animation: feedbackLifetime 1.2s linear both;
+}
+
+@keyframes feedbackLifetime {
+	0% {
+		opacity: 0;
+	}
+
+	// Keep the label visible until one second, then fade out over 200ms.
+	10%,
+	83.3333% {
+		opacity: 1;
+	}
+
+	100% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.feedback {
+		animation-timing-function: step-end;
+	}
+}

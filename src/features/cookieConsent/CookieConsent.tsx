@@ -87,8 +87,36 @@ export function CookieConsent() {
       }
     }
 
+    function collapsePreferences() {
+      setView("bar");
+    }
+
+    function handleOutsideInteraction(event: Event) {
+      if (!(event.target instanceof Node) || rootReference.current?.contains(event.target)) {
+        return;
+      }
+
+      if (event.type === "pointerdown") {
+        // Let the clicked element receive focus instead of restoring the opener.
+        openerReference.current = null;
+      }
+
+      collapsePreferences();
+    }
+
     window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
+    window.addEventListener("scroll", collapsePreferences, { passive: true });
+    document.addEventListener("pointerdown", handleOutsideInteraction, true);
+    document.addEventListener("wheel", handleOutsideInteraction, { capture: true, passive: true });
+    document.addEventListener("touchmove", handleOutsideInteraction, { capture: true, passive: true });
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+      window.removeEventListener("scroll", collapsePreferences);
+      document.removeEventListener("pointerdown", handleOutsideInteraction, true);
+      document.removeEventListener("wheel", handleOutsideInteraction, true);
+      document.removeEventListener("touchmove", handleOutsideInteraction, true);
+    };
   }, [view, closePreferences]);
 
   return (

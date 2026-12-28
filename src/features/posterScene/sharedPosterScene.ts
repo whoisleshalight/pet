@@ -40,7 +40,6 @@ function createSharedPosterScene(onEmpty: () => void): SharedPosterScene {
   let shouldSkipFirstDelta = false;
   let renderedWidth = 0;
   let renderedHeight = 0;
-  let isHeaderEntering = document.documentElement.hasAttribute("data-header-entering");
 
   function stopTicker() {
     gsap.ticker.remove(renderFrame);
@@ -112,7 +111,7 @@ function createSharedPosterScene(onEmpty: () => void): SharedPosterScene {
     const canPlay = (scene: SceneRegistration) => scene.isInViewport && scene.isPlaybackRequested;
     let nextScene: SceneRegistration | null = null;
 
-    if (!document.hidden && !isHeaderEntering && !isContextLost && !hasFailed) {
+    if (!document.hidden && !isContextLost && !hasFailed) {
       if (activeScene && canPlay(activeScene)) {
         nextScene = activeScene;
       } else {
@@ -180,12 +179,6 @@ function createSharedPosterScene(onEmpty: () => void): SharedPosterScene {
     renderer.render(activeScene.elapsed, activeScene.direction);
   });
 
-  const headerEntranceObserver = new MutationObserver(() => {
-    isHeaderEntering = document.documentElement.hasAttribute("data-header-entering");
-    synchronizePlayback();
-  });
-  headerEntranceObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-header-entering"] });
-
   const handlePointerMove = (event: PointerEvent) => {
     if (!isTicking) {
       return;
@@ -231,7 +224,6 @@ function createSharedPosterScene(onEmpty: () => void): SharedPosterScene {
     stopTicker();
     viewportObserver.disconnect();
     resizeObserver.disconnect();
-    headerEntranceObserver.disconnect();
     canvas.removeEventListener("webglcontextlost", handleContextLost);
     canvas.removeEventListener("webglcontextrestored", handleContextRestored);
     window.removeEventListener("pointermove", handlePointerMove);

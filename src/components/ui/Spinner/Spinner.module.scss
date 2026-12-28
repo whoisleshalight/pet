@@ -1,0 +1,21 @@
+.spinner {
+  display: block;
+  flex-shrink: 0;
+  animation: spinnerRotation 1s linear infinite;
+}
+
+.track {
+  opacity: 0.15;
+}
+
+@keyframes spinnerRotation {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

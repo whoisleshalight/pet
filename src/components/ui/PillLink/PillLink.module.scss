@@ -27,11 +27,6 @@
   &:hover {
     background: $colorInk;
   }
-
-  &:focus-visible {
-    outline: 2px solid $colorCharcoal;
-    outline-offset: 3px;
-  }
 }
 
 .arrow {

@@ -1,12 +1,11 @@
 import { useRef } from "react";
 import { posterSources } from "../../../../../features/posterScene/posterItems";
-import { formatTimelineTime, timelineFrameCount, timelineLeadingFrameCount } from "./timelinePlayback";
+import { timelineFrameCount, timelineLeadingFrameCount } from "./timelinePlayback";
 import { useErrorTimeline } from "./useErrorTimeline";
 import styles from "./ErrorTimeline.module.scss";
 
 interface ErrorTimelineProps {
   statusCode: 404 | 500;
-  restingTime: number;
 }
 
 // Start with Signal so the tenth frame is the error frame. The strip
@@ -17,14 +16,16 @@ const repeatedFrames = Array.from({ length: timelineLeadingFrameCount * 2 + time
   source: timelineFrames[frameIndex % timelineFrameCount],
 }));
 
-export function ErrorTimeline({ statusCode, restingTime }: ErrorTimelineProps) {
+export function ErrorTimeline({ statusCode }: ErrorTimelineProps) {
   const timelineReference = useRef<HTMLDivElement>(null);
 
-  useErrorTimeline(timelineReference, restingTime);
+  useErrorTimeline(timelineReference, statusCode);
 
   return (
     <div ref={timelineReference} className={styles.timeline}>
-      <span className={styles.timecode}>{formatTimelineTime(0, restingTime)}</span>
+      <span className={styles.timecode} aria-hidden="true">
+        {statusCode}
+      </span>
       <span className={styles.playhead} />
       <div className={styles.track}>
         <div className={styles.ruler} />

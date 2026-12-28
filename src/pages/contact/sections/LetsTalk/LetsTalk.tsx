@@ -3,17 +3,15 @@ import { Link } from "react-router";
 import { routePaths } from "../../../../app/router/routePaths";
 import { PageContainer } from "../../../../components/ui/PageContainer/index";
 import { Section } from "../../../../components/ui/Section/index";
-import { Select } from "../../../../components/ui/Select/index";
-import { budgetOptions, contactFieldLimits, parseContactSubmission, timeframeOptions } from "../../../../features/contact/contactForm";
+import { contactFieldLimits, parseContactSubmission } from "../../../../features/contact/contactForm";
 import { submitContactForm } from "../../../../features/contact/submitContactForm";
+import { Spinner } from "../../../../components/ui/Spinner";
 import type { FormEvent } from "react";
 import styles from "./LetsTalk.module.scss";
 
 type SubmissionState = { status: "idle" } | { status: "submitting" } | { status: "success" } | { status: "error"; message: string };
 
 export function LetsTalk() {
-  const [budget, setBudget] = useState("");
-  const [timeframe, setTimeframe] = useState("");
   const [submissionState, setSubmissionState] = useState<SubmissionState>({ status: "idle" });
   const isSubmittingReference = useRef(false);
   const isSubmitting = submissionState.status === "submitting";
@@ -29,7 +27,7 @@ export function LetsTalk() {
     const submission = parseContactSubmission(Object.fromEntries(new FormData(form)));
 
     if (!submission) {
-      setSubmissionState({ status: "error", message: "Please check all fields and enter a valid email address." });
+      setSubmissionState({ status: "error", message: "Please check all fields and provide your contact details." });
       return;
     }
 
@@ -39,8 +37,6 @@ export function LetsTalk() {
     try {
       await submitContactForm(submission);
       form.reset();
-      setBudget("");
-      setTimeframe("");
       setSubmissionState({ status: "success" });
     } catch {
       setSubmissionState({ status: "error", message: "Your message could not be sent. Please try again later or contact me by email." });
@@ -55,7 +51,8 @@ export function LetsTalk() {
         <h1 className={styles.title}>Let’s Talk!</h1>
 
         <form
-          className={styles.form}
+          className={`${styles.form}${isSubmitting ? ` ${styles.isSubmitting}` : ""}`}
+          aria-busy={isSubmitting}
           onSubmit={handleSubmit}
           onChange={() => {
             if (submissionState.status === "success" || submissionState.status === "error") {
@@ -63,6 +60,9 @@ export function LetsTalk() {
             }
           }}
         >
+          <div className={styles.loader} aria-hidden="true">
+            <Spinner size={32} />
+          </div>
           <fieldset className={styles.fields} disabled={isSubmitting}>
             <p className={styles.sentence}>
               <label htmlFor="contact-name">Hey Oleksii, my name is</label>
@@ -76,18 +76,7 @@ export function LetsTalk() {
                 maxLength={contactFieldLimits.name}
                 required
               />
-              <label htmlFor="contact-company">and I’m writing from</label>
-              <input
-                id="contact-company"
-                className={styles.textInput}
-                type="text"
-                name="company"
-                autoComplete="organization"
-                placeholder="Company Name"
-                maxLength={contactFieldLimits.company}
-              />
               <span>.</span>
-              <label htmlFor="contact-message">I’m getting in touch because I’d like to</label>
               <textarea
                 id="contact-message"
                 className={styles.messageInput}
@@ -99,45 +88,24 @@ export function LetsTalk() {
             </p>
 
             <div className={styles.sentence}>
-              <label htmlFor="contact-budget">My budget is roughly</label>
-              <Select
-                id="contact-budget"
-                className={styles.budgetInput}
-                name="budget"
-                placeholder="Select a Budget *"
-                options={budgetOptions}
-                value={budget}
-                onChange={setBudget}
-                required
-              />
-              <label htmlFor="contact-timeframe">and I’d like to start</label>
-              <Select
-                id="contact-timeframe"
-                className={styles.timeframeInput}
-                name="timeframe"
-                placeholder="Choose a Timeframe *"
-                options={timeframeOptions}
-                value={timeframe}
-                onChange={setTimeframe}
-                required
-              />
-              <span>.</span>
-              <label htmlFor="contact-email">You can contact me at</label>
+              <label htmlFor="contact-details">You can contact me at</label>
               <input
-                id="contact-email"
+                id="contact-details"
                 className={styles.textInput}
-                type="email"
-                name="email"
-                autoComplete="email"
-                placeholder="Email *"
-                maxLength={contactFieldLimits.email}
+                type="text"
+                name="contact"
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="Any contact that works for you *"
+                aria-describedby="contact-details-hint"
+                maxLength={contactFieldLimits.contact}
                 required
               />
-              <span>.</span>
+              <span id="contact-details-hint">(Email, phone, Telegram or any other way you prefer).</span>
             </div>
 
             <div className={styles.closing}>
-              <p>Looking forward to your reply!</p>
               <p className={styles.legalNotice}>
                 By submitting, you agree to our{" "}
                 <Link viewTransition className={styles.legalText} to={routePaths.termsOfService}>

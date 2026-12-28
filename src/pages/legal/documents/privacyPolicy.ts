@@ -22,7 +22,7 @@ export const privacyPolicy: DocumentContent = {
       title: "Information You Share",
       paragraphs: [
         "Browsing the portfolio does not require you to provide your name or contact details. If you choose to send an email, that message may include your email address, name, company, project description, and any attachments you decide to include.",
-        "The contact form is currently a visual preview. Its submit button is disabled, and entering text does not send that information to a server or save it in an application database. An email link opens your own email application; a message is only sent when you send it yourself.",
+        "The contact form is currently a visual preview. Its submit button is disabled, and entering text does not send that information to a server or save it in an application database. Clicking an email address copies it to your clipboard; a message is only sent when you send it yourself through your email application.",
       ],
     },
     {

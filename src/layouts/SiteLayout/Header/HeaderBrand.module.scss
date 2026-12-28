@@ -43,22 +43,6 @@
   display: block;
 }
 
-.focusLabel {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: none;
-  white-space: nowrap;
-}
-
-.siteHeaderBrand:focus-visible .brandAnimation {
-  visibility: hidden;
-}
-
-.siteHeaderBrand:focus-visible .focusLabel {
-  display: block;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .brandAnimation {
     opacity: 0;

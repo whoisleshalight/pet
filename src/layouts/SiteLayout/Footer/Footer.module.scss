@@ -108,14 +108,8 @@ footer.footer {
 }
 
 .footerLink:hover,
-.footerLink:focus-visible,
 .footerLink[data-active="true"] {
   background-size: 100% 2px;
-}
-
-.footerLink:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 6px;
 }
 
 .bottom {

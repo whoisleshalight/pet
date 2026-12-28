@@ -1,6 +1,6 @@
 # Portfolio
 
-React + TypeScript + Vite, SCSS Modules, React Router та GSAP.
+React + TypeScript + Vite, SCSS Modules, React Router, GSAP та Lenis. React Compiler увімкнено через `reactCompilerPreset()` у `vite.config.ts`; ручну мемоізацію додавайте лише за конкретної потреби.
 
 ## Запуск і перевірки
 
@@ -32,7 +32,7 @@ src/
   layouts/SiteLayout/
     Header/                    Шапка сайту
     Footer/                    Підвал сайту
-    SmoothScroll/              ScrollSmoother та відновлення позиції
+    SmoothScroll/              Lenis та скидання позиції між маршрутами
     PageTransition/            Стилі переходів і керування фокусом
   components/
     ui/                        Container, Section, Image, Select та посилання
@@ -46,6 +46,9 @@ src/
     posterScene/               WebGL-сцена та статичний fallback
     resourceLoading/           Контексти завантаження ресурсів
   pages/                       Сторінки та їхні локальні sections, hooks і assets
+  lib/
+    animation.ts               Спільні експорти, плагіни та глобальні налаштування GSAP
+    scroll.ts                  Доступ до Lenis і програмна прокрутка
   styles/                      Глобальні стилі, токени та функції Sass
 ```
 
@@ -76,11 +79,15 @@ Flexbox використовується для звичайних рядків,
 
 ## Анімації та прокрутка
 
-GSAP-плагіни реєструються у `lib/animation.ts`. Анімації працюють через `useGSAP`, мають локальну область та очищають слухачі, observers і timelines. Враховується `prefers-reduced-motion`.
+Імпортуйте `gsap`, `useGSAP` та `ScrollTrigger` зі спільного модуля `src/lib/animation.ts`. Тут реєструються плагіни та задаються глобальні налаштування GSAP; компоненти не дублюють реєстрацію й не змінюють глобальні параметри. Анімації працюють через `useGSAP`, мають локальну область та очищають слухачі, observers, timelines і власні ticker callbacks. Враховується `prefers-reduced-motion`.
 
 Збережено попередній механізм `createBrowserRouter` та `RouterProvider`, щоб переходи між сторінками й Back/Forward використовували знімки всього viewport. Стилі ефекту містяться у `PageTransition.module.scss`: затемнення попередньої сторінки та відкриття нової знизу за 800 мс.
 
-`ScrollSmoother` працює від 1025px за відсутності reduced motion. Шапка, курсор, годинник і cookieConsent розташовані поза трансформованим контейнером. `RouteScrollRestoration` відновлює позиції Back/Forward та зберігає їх у `sessionStorage`. Нові переходи відкривають початок сторінки; посилання з якорем ведуть до відповідного елемента.
+`Lenis` працює від 992px за відсутності reduced motion. Єдиним екземпляром керує `useSmoothScroll`: `autoRaf` вимкнено, а кадри надходять із GSAP ticker. Той самий hook синхронізує Lenis зі `ScrollTrigger` та очищає екземпляр і підписки. Прокрутка використовує `window` і координати документа без трансформації контейнера. На менших екранах та за reduced motion залишається нативна прокрутка.
+
+Для програмної прокрутки використовуйте `scrollToPosition()` і `scrollToTop()` із `src/lib/scroll.ts`; для необхідного прямого доступу — `getLenis()`. Не створюйте додаткові екземпляри прокрутки чи дубльовані цикли оновлення Lenis. Під час переходів `usePageTransition` призупиняє Lenis і блокує ввід прокрутки, а після завершення відновлює їх.
+
+`RouteScrollReset` скидає позицію на початок при зміні ключа навігації, зокрема під час Back/Forward. Автоматичне відновлення позиції браузером вимкнено в `src/main.tsx`.
 
 ## Контактна форма
 

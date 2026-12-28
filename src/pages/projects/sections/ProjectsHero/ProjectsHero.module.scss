@@ -1,0 +1,175 @@
+@use "../../../../styles/variables" as *;
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--content-spacing);
+  min-width: 0;
+  padding-top: var(--page-padding-top);
+  color: $colorInk;
+  background: $colorPaper;
+  isolation: isolate;
+}
+
+.introduction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 32px;
+  width: min(695px, calc(100% - 2 * var(--layout-gutter)));
+}
+
+.heading {
+  width: 100%;
+}
+
+.lead {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: clamp(24px, 5.2vw, 60px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.wordViewport {
+  position: relative;
+  width: 5.5em;
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.changingWord {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+
+  &:first-child {
+    opacity: 1;
+  }
+}
+
+.together {
+  display: block;
+  margin-top: 16px;
+  font-size: clamp(64px, 14vw, 160px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.055em;
+  text-align: right;
+}
+
+.description {
+  max-width: 420px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: $colorChartMarker;
+
+  strong {
+    color: $colorInk;
+    font-weight: 700;
+  }
+}
+
+.reel {
+  position: relative;
+  width: calc(100% - 2 * var(--layout-gutter));
+}
+
+.reelArtwork {
+  position: relative;
+  display: block;
+  width: 100%;
+  color: $colorInk;
+  background: $colorPaper;
+  transform: rotate(-4deg);
+  isolation: isolate;
+}
+
+.wordmark {
+  display: block;
+  font-family: $fontFamilyWordmark;
+  font-size: 23.7vw;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.065em;
+  text-align: center;
+}
+
+.preview {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: lighten;
+  pointer-events: none;
+}
+
+@media (min-width: 1200px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .hero {
+    display: block;
+    flex: 0 0 2000px;
+    width: 2000px;
+    height: 100%;
+    padding-top: 0;
+    overflow: hidden;
+  }
+
+  .introduction {
+    position: absolute;
+    top: calc(33.75% - 92px);
+    left: 160px;
+    width: 695px;
+  }
+
+  .lead {
+    font-size: 64px;
+  }
+
+  .together {
+    font-size: 160px;
+  }
+
+  .reel {
+    position: absolute;
+    top: 84%;
+    left: 160px;
+    width: 1700px;
+    translate: 0 -50%;
+  }
+
+  .wordmark {
+    font-size: 430px;
+  }
+}
+
+@media (max-width: $mobileBreakpoint) {
+  .introduction {
+    gap: 24px;
+  }
+
+  .description {
+    max-width: 32ch;
+    font-size: 15px;
+  }
+
+  .together {
+    margin-top: 8px;
+  }
+}
+
+@media (forced-colors: active) {
+  .preview {
+    display: none;
+  }
+}

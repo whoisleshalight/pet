@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Spinner } from "../../components/ui/Spinner";
 import { getInitialPageResources } from "../../features/resourceLoading/initialPageResources";
 import styles from "./Preloader.module.scss";
 
@@ -11,7 +12,6 @@ interface PreloaderProps {
 
 export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
   const preloaderReference = useRef<HTMLDivElement>(null);
-  const [percentage, setPercentage] = useState(1);
   const [isLeaving, setIsLeaving] = useState(false);
 
   useEffect(() => {
@@ -32,8 +32,6 @@ export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
     }
 
     const abortController = new AbortController();
-    let resources: Promise<unknown>[] = [];
-    let settledResources = 0;
 
     const finishLoading = () => {
       if (abortController.signal.aborted) {
@@ -41,7 +39,6 @@ export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
       }
 
       window.clearTimeout(resourceTimeout);
-      setPercentage(100);
       setIsLeaving(true);
       abortController.abort();
     };
@@ -52,34 +49,12 @@ export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
       finishLoading();
     }, maximumResourceWaitMs);
 
-    const handleSettledResource = () => {
-      if (abortController.signal.aborted) {
-        return;
-      }
-
-      settledResources += 1;
-
-      if (settledResources === resources.length) {
-        finishLoading();
-        return;
-      }
-
-      const nextPercentage = Math.max(1, Math.min(99, Math.round((settledResources / resources.length) * 100)));
-      setPercentage(nextPercentage);
-    };
-
     const frameIdentifier = window.requestAnimationFrame(() => {
       // Viewport image refs must attach their sources before collecting critical resources.
-      resources = getInitialPageResources(abortController.signal);
+      const resources = getInitialPageResources(abortController.signal);
 
-      if (resources.length === 0) {
-        finishLoading();
-      } else {
-        resources.forEach((resource) => {
-          // Failed assets settle as well, so their fallbacks can be displayed.
-          void resource.then(handleSettledResource, handleSettledResource);
-        });
-      }
+      // Failed assets settle as well, so their fallbacks can be displayed.
+      void Promise.allSettled(resources).then(finishLoading);
     });
 
     return () => {
@@ -97,7 +72,8 @@ export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
     }
 
     let isDisposed = false;
-    const transitions = preloader.getAnimations();
+    // Exclude the spinner's infinite animation when waiting for the overlay fade.
+    const transitions = preloader.getAnimations({ subtree: false });
 
     // Also settles when reduced motion removes the transition or it is cancelled.
     void Promise.allSettled(transitions.map((transition) => transition.finished)).then(() => {
@@ -113,18 +89,8 @@ export function Preloader({ isPageReady, onComplete }: PreloaderProps) {
 
   return (
     <div ref={preloaderReference} className={styles.preloader} data-leaving={isLeaving || undefined}>
-      <div
-        className={styles.meter}
-        role="progressbar"
-        aria-label="Loading page"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={percentage}
-      >
-        <div className={styles.counter} aria-hidden="true">
-          <span>{percentage}</span>
-          <span>%</span>
-        </div>
+      <div className={styles.indicator} role="progressbar" aria-label="Loading page">
+        <Spinner size={40} />
       </div>
     </div>
   );
