@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { routePaths } from "../../../../app/router/routePaths";
 import { PageContainer } from "../../../../components/ui/PageContainer/index";
@@ -15,11 +15,33 @@ export function LetsTalk() {
   const [submissionState, setSubmissionState] = useState<SubmissionState>({ status: "idle" });
   const isSubmittingReference = useRef(false);
   const isSubmitting = submissionState.status === "submitting";
+  const isSuccess = submissionState.status === "success";
+  let formClassName = styles.form;
+
+  if (isSubmitting) {
+    formClassName += ` ${styles.isSubmitting}`;
+  }
+
+  if (isSuccess) {
+    formClassName += ` ${styles.isSuccess}`;
+  }
+
+  useEffect(() => {
+    if (!isSuccess) {
+      return;
+    }
+
+    const successTimeout = window.setTimeout(() => {
+      setSubmissionState({ status: "idle" });
+    }, 3000);
+
+    return () => window.clearTimeout(successTimeout);
+  }, [isSuccess]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
 
-    if (isSubmittingReference.current) {
+    if (isSubmittingReference.current || isSuccess) {
       return;
     }
 
@@ -51,7 +73,7 @@ export function LetsTalk() {
         <h1 className={styles.title}>Let’s Talk!</h1>
 
         <form
-          className={`${styles.form}${isSubmitting ? ` ${styles.isSubmitting}` : ""}`}
+          className={formClassName}
           aria-busy={isSubmitting}
           onSubmit={handleSubmit}
           onChange={() => {
@@ -61,9 +83,10 @@ export function LetsTalk() {
           }}
         >
           <div className={styles.loader} aria-hidden="true">
-            <Spinner size={32} />
+            <Spinner size={32} className={styles.spinner} />
+            <p className={styles.result}>Thank you! Your message has been sent. I’ll be in touch soon.</p>
           </div>
-          <fieldset className={styles.fields} disabled={isSubmitting}>
+          <fieldset className={styles.fields} disabled={isSubmitting || isSuccess}>
             <p className={styles.sentence}>
               <label htmlFor="contact-name">Hey Oleksii, my name is</label>
               <input
@@ -131,7 +154,7 @@ export function LetsTalk() {
             {submissionState.status === "success" && <p>Thank you! Your message has been sent. I’ll be in touch soon.</p>}
             {submissionState.status === "error" && <p>{submissionState.message}</p>}
           </div>
-          <button className={styles.submitButton} type="submit" disabled={isSubmitting}>
+          <button className={styles.submitButton} type="submit" disabled={isSubmitting || isSuccess}>
             <span>{isSubmitting ? "Sending…" : "Get in Touch"}</span>
             <svg className={styles.submitArrow} viewBox="0 0 24 24" focusable="false" aria-hidden="true">
               <path d="M4 12h15M12 5l7 7-7 7" />

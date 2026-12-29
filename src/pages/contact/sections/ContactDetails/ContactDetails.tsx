@@ -67,7 +67,7 @@ export function ContactDetails() {
               </div>
               <div className={styles.contactGroup}>
                 <dt className={styles.label}>Social</dt>
-                <dd className={styles.value}>
+                <dd className={`${styles.value} ${styles.socialLinks}`}>
                   <a className={styles.contactLink} href="#">
                     Upwork
                   </a>

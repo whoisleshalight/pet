@@ -44,8 +44,46 @@
 	transition: all 0.3s;
 }
 
-.isSubmitting .loader {
+.result {
+	font-weight: 500;
+	font-size: 24px;
+	max-width: 100%;
+	padding: 0 24px;
+	text-align: center;
+	transform: translateY(30px);
+	opacity: 0;
+	visibility: hidden;
+	transition: all 0.4s;
+}
+
+.spinner {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	margin: auto;
+	opacity: 0;
+	visibility: hidden;
+	animation-play-state: paused;
+	transition: opacity 0.2s, visibility 0.2s;
+}
+
+.isSubmitting .loader,
+.isSuccess .loader {
 	pointer-events: auto;
+	opacity: 1;
+	visibility: visible;
+}
+
+.isSubmitting .spinner {
+	opacity: 1;
+	visibility: visible;
+	animation-play-state: running;
+}
+
+.isSuccess .result {
+	transform: translateY(0);
 	opacity: 1;
 	visibility: visible;
 }
@@ -162,9 +200,14 @@
 	font-size: 14px;
 	line-height: 1.5;
 
-	// Keep the live region mounted without adding an empty row to the form.
-	&:empty {
+	// Loading and success are displayed in the overlay and announced here.
+	&[data-error="false"] {
 		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 
 	&[data-error="true"] {
@@ -200,7 +243,14 @@
 @media (prefers-reduced-motion: reduce) {
 
 	.textInput,
-	.messageInput {
+	.messageInput,
+	.loader,
+	.spinner,
+	.result {
 		transition: none;
+	}
+
+	.result {
+		transform: none;
 	}
 }
