@@ -153,6 +153,11 @@
 	&:focus::placeholder {
 		opacity: 0;
 	}
+
+	&[aria-invalid="true"] {
+		background-image: linear-gradient($colorError, $colorError);
+		background-size: 100% 2px;
+	}
 }
 
 .textInput {
@@ -208,10 +213,6 @@
 	opacity: 1;
 	cursor: pointer;
 
-	&:disabled {
-		opacity: 0.6;
-		cursor: wait;
-	}
 }
 
 .submissionNotice {

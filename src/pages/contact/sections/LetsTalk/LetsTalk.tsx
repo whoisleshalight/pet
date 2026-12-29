@@ -4,15 +4,28 @@ import { routePaths } from "../../../../app/router/routePaths";
 import { PageContainer } from "../../../../components/ui/PageContainer/index";
 import { Section } from "../../../../components/ui/Section/index";
 import { contactFieldLimits, parseContactSubmission } from "../../../../features/contact/contactForm";
+import type { ContactSubmission } from "../../../../features/contact/contactForm";
 import { submitContactForm } from "../../../../features/contact/submitContactForm";
 import { Spinner } from "../../../../components/ui/Spinner";
 import type { FormEvent } from "react";
 import styles from "./LetsTalk.module.scss";
 
 type SubmissionState = { status: "idle" } | { status: "submitting" } | { status: "success" } | { status: "error"; message: string };
+type ContactField = keyof ContactSubmission;
+type ContactFieldErrors = Partial<Record<ContactField, boolean>>;
+
+function isContactFieldInvalid(field: ContactField, value: unknown): boolean {
+  if (typeof value !== "string") {
+    return true;
+  }
+
+  const length = value.trim().length;
+  return length === 0 || length > contactFieldLimits[field];
+}
 
 export function LetsTalk() {
   const [submissionState, setSubmissionState] = useState<SubmissionState>({ status: "idle" });
+  const [fieldErrors, setFieldErrors] = useState<ContactFieldErrors>({});
   const isSubmittingReference = useRef(false);
   const isSubmitting = submissionState.status === "submitting";
   const isSuccess = submissionState.status === "success";
@@ -38,6 +51,22 @@ export function LetsTalk() {
     return () => window.clearTimeout(successTimeout);
   }, [isSuccess]);
 
+  function handleFieldChange(field: ContactField, value: string): void {
+    setFieldErrors((previousErrors) => {
+      if (previousErrors[field] === undefined) {
+        return previousErrors;
+      }
+
+      const hasError = isContactFieldInvalid(field, value);
+
+      if (previousErrors[field] === hasError) {
+        return previousErrors;
+      }
+
+      return { ...previousErrors, [field]: hasError };
+    });
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
 
@@ -46,10 +75,26 @@ export function LetsTalk() {
     }
 
     const form = event.currentTarget;
-    const submission = parseContactSubmission(Object.fromEntries(new FormData(form)));
+    const values = Object.fromEntries(new FormData(form));
+    const nextFieldErrors = {
+      name: isContactFieldInvalid("name", values.name),
+      message: isContactFieldInvalid("message", values.message),
+      contact: isContactFieldInvalid("contact", values.contact),
+    };
+    setFieldErrors(nextFieldErrors);
+    const submission = parseContactSubmission(values);
 
     if (!submission) {
-      setSubmissionState({ status: "error", message: "Please check all fields and provide your contact details." });
+      setSubmissionState({ status: "idle" });
+
+      const fieldOrder = ["name", "message", "contact"] as const;
+      const firstInvalidField = fieldOrder.find((field) => nextFieldErrors[field]);
+      const control = firstInvalidField ? form.elements.namedItem(firstInvalidField) : null;
+
+      if (control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement) {
+        control.focus();
+      }
+
       return;
     }
 
@@ -59,6 +104,7 @@ export function LetsTalk() {
     try {
       await submitContactForm(submission);
       form.reset();
+      setFieldErrors({});
       setSubmissionState({ status: "success" });
     } catch {
       setSubmissionState({ status: "error", message: "Your message could not be sent. Please try again later or contact me by email." });
@@ -75,6 +121,7 @@ export function LetsTalk() {
         <form
           className={formClassName}
           aria-busy={isSubmitting}
+          noValidate
           onSubmit={handleSubmit}
           onChange={() => {
             if (submissionState.status === "success" || submissionState.status === "error") {
@@ -97,6 +144,8 @@ export function LetsTalk() {
                 autoComplete="name"
                 placeholder="Your Name *"
                 maxLength={contactFieldLimits.name}
+                aria-invalid={fieldErrors.name || undefined}
+                onChange={(event) => handleFieldChange("name", event.currentTarget.value)}
                 required
               />
               <span>.</span>
@@ -106,6 +155,9 @@ export function LetsTalk() {
                 name="message"
                 placeholder="Message *"
                 maxLength={contactFieldLimits.message}
+                aria-label="Message"
+                aria-invalid={fieldErrors.message || undefined}
+                onChange={(event) => handleFieldChange("message", event.currentTarget.value)}
                 required
               />
             </p>
@@ -123,6 +175,8 @@ export function LetsTalk() {
                 placeholder="Any contact that works for you *"
                 aria-describedby="contact-details-hint"
                 maxLength={contactFieldLimits.contact}
+                aria-invalid={fieldErrors.contact || undefined}
+                onChange={(event) => handleFieldChange("contact", event.currentTarget.value)}
                 required
               />
               <span id="contact-details-hint">(Email, phone, Telegram or any other way you prefer).</span>
@@ -155,7 +209,7 @@ export function LetsTalk() {
             {submissionState.status === "error" && <p>{submissionState.message}</p>}
           </div>
           <button className={styles.submitButton} type="submit" disabled={isSubmitting || isSuccess}>
-            <span>{isSubmitting ? "Sending…" : "Get in Touch"}</span>
+            <span>Get in Touch</span>
             <svg className={styles.submitArrow} viewBox="0 0 24 24" focusable="false" aria-hidden="true">
               <path d="M4 12h15M12 5l7 7-7 7" />
             </svg>
